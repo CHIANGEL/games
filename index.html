@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GameSwarm Playtest Arcade</title>
+  <style>
+    :root { --bg: #0b1120; --card: #162033; --border: #26344d; --text: #f8fafc; --muted: #94a3b8; --accent: #38bdf8; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); padding: 24px 16px 48px; }
+    .wrap { max-width: 960px; margin: 0 auto; }
+    header { margin-bottom: 24px; }
+    h1 { margin: 0 0 6px; font-size: 1.75rem; }
+    .sub { color: var(--muted); font-size: 0.9rem; margin: 0; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+    .card { display: flex; flex-direction: column; text-decoration: none; color: inherit; background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px; transition: transform 0.15s ease, border-color 0.15s ease; }
+    .card:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .card-top { display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    .badge { background: rgba(56, 189, 248, 0.15); color: var(--accent); padding: 3px 8px; border-radius: 999px; }
+    .verdict { color: var(--muted); }
+    h2 { margin: 0 0 6px; font-size: 1.15rem; }
+    .meta { margin: 0 0 16px; color: var(--muted); font-size: 0.85rem; }
+    .cta { margin-top: auto; color: var(--accent); font-weight: 600; font-size: 0.9rem; }
+    .empty { grid-column: 1 / -1; background: var(--card); border: 1px dashed var(--border); border-radius: 14px; padding: 32px; text-align: center; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>GameSwarm Playtest Arcade</h1>
+      <p class="sub">AI Combinatorial H5 Game Factory · Updated 2026-12-27 23:51 UTC</p>
+    </header>
+    <main class="grid">
+      <div class="empty">No built games yet. Dispatch your first prototype from GameSwarm HQ!</div>
+    </main>
+  </div>
+</body>
+</html>
