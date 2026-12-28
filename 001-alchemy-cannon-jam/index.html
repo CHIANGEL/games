@@ -23,10 +23,12 @@
         padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
       }
       canvas { display: block; -webkit-tap-highlight-color: transparent; }
+      #voxel-3d-canvas { display: none; pointer-events: none; background: transparent; }
     </style>
-    <script type="module" crossorigin src="./assets/index-BsXlC_Lj.js"></script>
+    <script type="module" crossorigin src="./assets/index-CzE8zEdS.js"></script>
   </head>
   <body>
-    <canvas id="game-canvas" aria-label="Juicy Critter Jam. Tap a fruit block or drag it to a gate of the same color."></canvas>
+    <canvas id="game-canvas" aria-label="Juicy Critter Jam. Tap a fruit block or drag it to a gate of the same color. Drag the sculpture to aim."></canvas>
+    <canvas id="voxel-3d-canvas" aria-hidden="true"></canvas>
   </body>
 </html>
