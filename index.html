@@ -1,127 +1,257 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GameSwarm Playtest Arcade</title>
-  <style>
-    :root { --bg: #0b1120; --card: #162033; --border: #26344d; --text: #f8fafc; --muted: #94a3b8; --accent: #38bdf8; }
-    * { box-sizing: border-box; }
-    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); padding: 24px 16px 48px; }
-    .wrap { max-width: 960px; margin: 0 auto; }
-    header { margin-bottom: 24px; }
-    h1 { margin: 0 0 6px; font-size: 1.75rem; }
-    .sub { color: var(--muted); font-size: 0.9rem; margin: 0; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
-    .card { display: flex; flex-direction: column; text-decoration: none; color: inherit; background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px; transition: transform 0.15s ease, border-color 0.15s ease; }
-    .card:hover { transform: translateY(-2px); border-color: var(--accent); }
-    .card-top { display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; }
-    .badge { background: rgba(56, 189, 248, 0.15); color: var(--accent); padding: 3px 8px; border-radius: 999px; }
-    .verdict { color: var(--muted); }
-    h2 { margin: 0 0 6px; font-size: 1.15rem; }
-    .meta { margin: 0 0 16px; color: var(--muted); font-size: 0.85rem; }
-    .cta { margin-top: auto; color: var(--accent); font-weight: 600; font-size: 0.9rem; }
-    .empty { grid-column: 1 / -1; background: var(--card); border: 1px dashed var(--border); border-radius: 14px; padding: 32px; text-align: center; color: var(--muted); }
-  </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>GameSwarm Arcade</title>
+  <style>:root {
+  color-scheme: dark;
+  --bg: #10101e;
+  --panel: #1e1e32;
+  --line: #323248;
+  --gold: #ffda4c;
+  font: 16px/1.4 system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: #faf9ff;
+  background: var(--bg);
+}
+* { box-sizing: border-box }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(ellipse 70% 460px at 15% 0, #29234477, transparent);
+}
+.wrap { width: min(1180px, 92%); margin-inline: auto }
+.icon { width: 1.2em; height: 1.2em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; flex: none }
+header { background: #181829; border-bottom: 1px solid #ffffff12 }
+.bar, .library, h1, .chip, .sort, .actions, .genre, .play, .titles, .rating, .levels {
+  display: flex; align-items: center; gap: 8px;
+}
+.bar { min-height: 76px }
+h1 { margin: 0 auto 0 0; gap: 10px; font-size: 27px; font-weight: 900; letter-spacing: -1.4px; line-height: 1 }
+h1 b { color: var(--gold); font-weight: inherit }
+.bee { width: 48px; filter: drop-shadow(0 3px 0 #0004) }
+.library { font-size: 14px; color: #c5c5db; margin-right: 18px; font-weight: 600 }
+.library .icon { color: #a79af8; width: 22px; height: 22px }
+.sort, .chip {
+  position: relative; padding: 0 16px; min-height: 40px; white-space: nowrap; cursor: pointer;
+  border-radius: 24px; font-size: 14px; font-weight: 650; color: #d8d7ea;
+  transition: background .16s, color .16s;
+}
+input { position: absolute; width: 1px; height: 1px; opacity: 0; margin: 0 }
+.sort { border: 1px solid #434259; background: #26263c }
+.sort .icon { color: var(--gold); width: 16px }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 28px 0 22px }
+.chip { background: #222238; padding-inline: 18px }
+.chip .icon, .genre .icon { color: var(--tone) }
+.chip:first-child .icon { fill: currentColor; stroke-width: 1 }
+label:hover { background: #373653; color: white }
+label:has(:checked) { background: var(--gold); color: #1e1723; border-color: transparent }
+label:has(:checked) .icon { color: inherit }
+label:has(:focus-visible), .card:focus-visible { outline: 3px solid #fff; outline-offset: 4px }
+.grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 24px 22px; padding-bottom: 54px }
+body:has(#rated:checked) .card { order: var(--rank) }
+.card {
+  display: flex; flex-direction: column; text-decoration: none; color: inherit;
+  background: var(--panel); border-radius: 20px; overflow: hidden;
+  box-shadow: 0 0 0 1px #ffffff15, 0 6px 20px #07071150;
+  transition: box-shadow .2s, transform .2s;
+}
+.cover { position: relative; isolation: isolate; overflow: hidden; aspect-ratio: 16 / 9; background: #292943 }
+.cover img, .inset, .cover::after, .placeholder {
+  position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: center;
+}
+.cover img { transition: transform .38s cubic-bezier(.2,.6,.3,1) }
+.cover .backdrop { transform: scale(1.14); filter: blur(11px) saturate(1.2) brightness(.76) }
+.inset {
+  background: radial-gradient(circle, #ffffff29 1px, transparent 1.3px) 0 0 / 7px 7px,
+              linear-gradient(90deg, #14132e44, transparent 28% 72%, #14132e44);
+}
+.inset img { object-fit: contain; filter: drop-shadow(0 0 13px #100a2680) }
+.cover::after { content: ""; background: linear-gradient(transparent 64%, #06061712 75%, #06061780); pointer-events: none }
+.placeholder {
+  display: grid; place-items: center;
+  background: radial-gradient(circle at 23% 0, #ffffff26, transparent 55%), linear-gradient(135deg, var(--tone), #5744b9 57%, #291f61);
+}
+.placeholder .icon { width: 34%; height: 50%; stroke-width: 1.5; filter: drop-shadow(3px 6px #1a073c66); transform: rotate(-12deg) }
+.rating, .levels {
+  position: absolute; z-index: 1; gap: 5px; border-radius: 10px; padding: 6px 10px;
+  background: #0e0e20e6; color: #fff; font-weight: 750; font-size: 13px; line-height: 1.2;
+  box-shadow: 0 1px 3px #0002, inset 0 0 0 1px #ffffff21;
+}
+.rating { left: 12px; top: 12px; font-variant-numeric: tabular-nums }
+.rating .icon { color: var(--gold) }
+.levels { right: 12px; bottom: 12px; font-size: 12px; font-weight: 650 }
+.levels .icon { color: #d7d5ff }
+.details { flex: 1; display: flex; flex-direction: column; padding: 15px 18px 17px; overflow-wrap: anywhere }
+.titles { flex-wrap: wrap; align-items: baseline; gap: 3px 10px }
+h2 { font-size: clamp(17px, 1.58vw, 20px); letter-spacing: -.5px; margin: 0; font-weight: 800; line-height: 1.32 }
+.cn-title { font-size: 14px; color: #b6b4cf; font-weight: 550 }
+.tagline { font-size: 14px; color: #d1cfe1; margin: 6px 0 0; line-height: 1.6 }
+.actions { margin-top: auto; padding-top: 16px; justify-content: space-between }
+.genre { font-size: 12px; font-weight: 700; color: var(--tone); gap: 6px; padding: 6px 10px; border-radius: 9px; background: color-mix(in srgb, var(--tone) 12%, transparent) }
+.genre .icon { width: 16px; height: 16px }
+.play {
+  justify-content: center; font-weight: 800; font-size: 15px; color: #211729;
+  background: linear-gradient(#ffe265, #ffd137); min-width: 100px; height: 38px;
+  border-radius: 12px; box-shadow: 0 3px 0 #db9821; margin-bottom: 3px;
+}
+.play .icon { width: 15px; height: 15px }
+@media (hover: hover) {
+  .card:hover { box-shadow: 0 0 0 2px #ffda4cc9, 0 10px 36px #0004; transform: translateY(-3px) }
+  .card:hover .cover > img:not(.backdrop) { transform: scale(1.045) }
+  .card:hover .backdrop { transform: scale(1.2) }
+  .card:hover .play { background: #ffe87a }
+}
+.card:active .play { transform: translateY(2px); box-shadow: 0 1px 0 #db9821 }
+@media (max-width: 1030px) {
+  .grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px }
+  h2 { font-size: 19px }
+}
+@media (max-width: 780px) {
+  .filters { gap: 6px; margin: 18px 0 }
+  .chip, .sort { font-size: 13px; min-height: 37px; padding-inline: 13px; gap: 6px }
+  .library { display: none }
+  .details { padding: 14px 15px 16px }
+  .titles { column-gap: 8px }
+  .bar { min-height: 64px }
+  h1 { font-size: 22px; gap: 7px; letter-spacing: -1px }
+  .bee { width: 39px }
+}
+@media (max-width: 650px) {
+  .grid { grid-template-columns: minmax(0,1fr) }
+  .filters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-block: 16px }
+  .chip { justify-content: center; padding: 4px 3px; white-space: normal; overflow-wrap: anywhere }
+  .card { border-radius: 17px }
+}
+@media (max-width: 360px) {
+  h1 { font-size: 19px }
+  .bee { width: 32px }
+  .sort { font-size: 12px; padding-inline: 10px }
+  .chip { font-size: 12px; gap: 4px }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, .card, .cover img { transition: none }
+  .card:hover, .card:hover .cover > img:not(.backdrop) { transform: none }
+}
+
+  .g1{--tone:#b199ff}body:has(.g1 input:checked) .card:not(.g1){display:none}.g2{--tone:#ff8287}body:has(.g2 input:checked) .card:not(.g2){display:none}.g3{--tone:#52e3b1}body:has(.g3 input:checked) .card:not(.g3){display:none}.g4{--tone:#76baff}body:has(.g4 input:checked) .card:not(.g4){display:none}.g5{--tone:#ffa95e}body:has(.g5 input:checked) .card:not(.g5){display:none}</style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <h1>GameSwarm Playtest Arcade</h1>
-      <p class="sub">AI Combinatorial H5 Game Factory · Updated 2026-12-29 06:36 UTC</p>
-    </header>
-    <main class="grid">
-      
-        <a class="card" href="./001-alchemy-cannon-jam/">
-          <div class="card-top">
-            <span class="badge">playtest_certified</span>
-            <span class="verdict">READY_FOR_BOSS</span>
-          </div>
-          <h2>Juicy Critter Jam (v5 1:1 Waves &amp; 3D)</h2>
-          <p class="meta">001-alchemy-cannon-jam · 2026-12-28</p>
-          <span class="cta">Play Now →</span>
-        </a>
-
-        <a class="card" href="./005-firefly-canals/">
-          <div class="card-top">
-            <span class="badge">playtest_certified</span>
-            <span class="verdict">READY_FOR_BOSS</span>
-          </div>
-          <h2>Firefly Canals (v2 Silky Drag &amp; 4-Ops)</h2>
-          <p class="meta">005-firefly-canals · 2026-12-28</p>
-          <span class="cta">Play Now →</span>
-        </a>
-
-        <a class="card" href="./012-dead-track-reload/">
-          <div class="card-top">
-            <span class="badge">playtest_certified</span>
-            <span class="verdict">READY_FOR_BOSS</span>
-          </div>
-          <h2>Dead-Track Reload</h2>
-          <p class="meta">012-dead-track-reload · 2026-12-28</p>
-          <span class="cta">Play Now →</span>
-        </a>
-
-        <a class="card" href="./015-pinwheel-pack-jam/">
-          <div class="card-top">
-            <span class="badge">published</span>
-            <span class="verdict">PLAYTEST_CERTIFIED</span>
-          </div>
-          <h2>Pinwheel Pack Jam</h2>
-          <p class="meta">015-pinwheel-pack-jam · 2026-12-29</p>
-          <span class="cta">Play Now →</span>
-        </a>
-
-        <a class="card" href="./016-amber-sand-gulp/">
-          <div class="card-top">
-            <span class="badge">published</span>
-            <span class="verdict">PLAYTEST_CERTIFIED</span>
-          </div>
-          <h2>Amber Sand Gulp</h2>
-          <p class="meta">016-amber-sand-gulp · 2026-12-29</p>
-          <span class="cta">Play Now →</span>
-        </a>
-
-        <a class="card" href="./017-windup-camp-defense/">
-          <div class="card-top">
-            <span class="badge">published</span>
-            <span class="verdict">PLAYTEST_CERTIFIED</span>
-          </div>
-          <h2>Windup Camp</h2>
-          <p class="meta">017-windup-camp-defense · 2026-12-29</p>
-          <span class="cta">Play Now →</span>
-        </a>
-
-        <a class="card" href="./018-sky-tether-survivors/">
-          <div class="card-top">
-            <span class="badge">published</span>
-            <span class="verdict">PLAYTEST_CERTIFIED</span>
-          </div>
-          <h2>Sky Tether Survivors</h2>
-          <p class="meta">018-sky-tether-survivors · 2026-12-29</p>
-          <span class="cta">Play Now →</span>
-        </a>
-
-        <a class="card" href="./019-kite-harbor-clash/">
-          <div class="card-top">
-            <span class="badge">published</span>
-            <span class="verdict">PLAYTEST_CERTIFIED</span>
-          </div>
-          <h2>Kite Harbor Clash</h2>
-          <p class="meta">019-kite-harbor-clash · 2026-12-29</p>
-          <span class="cta">Play Now →</span>
-        </a>
-
-        <a class="card" href="./020-jelly-jukebox-ricochet/">
-          <div class="card-top">
-            <span class="badge">published</span>
-            <span class="verdict">PLAYTEST_CERTIFIED</span>
-          </div>
-          <h2>Jelly Jukebox</h2>
-          <p class="meta">020-jelly-jukebox-ricochet · 2026-12-29</p>
-          <span class="cta">Play Now →</span>
-        </a>
-    </main>
-  </div>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-All" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></symbol><symbol id="i-Puzzle" viewBox="0 0 24 24"><path d="M4 4h5a3 3 0 1 1 6 0h5v5a3 3 0 1 0 0 6v5h-5a3 3 0 1 0-6 0H4v-5a3 3 0 1 1 0-6z"/></symbol><symbol id="i-Action" viewBox="0 0 24 24"><path d="M12 2C14 8 3 9 5 17a8 8 0 0 0 15-5l-2-4c0 3-2 4-3 4 1-5-1-8-3-10Z"/><path d="m12 15-1 4 3-1"/></symbol><symbol id="i-Defense" viewBox="0 0 24 24"><path d="m12 2 8 3v6q0 6-8 11-8-5-8-11V5Z"/><path d="M12 7v9m-3-6h6"/></symbol><symbol id="i-Strategy" viewBox="0 0 24 24"><path d="M5 20h14l-2-4H7Zm2-4 2-7H6V4h3v2h3V4h1v2h3V4h2v5h-3l2 7M9 9h6"/></symbol><symbol id="i-Arcade" viewBox="0 0 24 24"><path d="M4 14h16l2 4v3H2v-3l2-4Z M12 14V8m4 3h2"/><circle cx="12" cy="5" r="3"/></symbol><symbol id="i-gamepad" viewBox="0 0 24 24"><path d="M7 5h10c3 0 4 5 5 12 .3 3-2 4-4 2l-3-3H9l-3 3c-2 2-4.3 1-4-2C3 10 4 5 7 5Z"/><path d="M6 11h4M8 9v4m7-2h.1M18 9h.1"/></symbol><symbol id="i-levels" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5Zm0 5 10 5 10-5M2 17l10 5 10-5"/></symbol><symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" d="m12 2 3 6.4 7 1-5 5 .9 7-5.9-3.3-6 3.3 1-7-5-5 7-1Z"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4q0-2 2-1l13 8q1.5 1 0 2L8 21q-2 1-2-1Z"/></symbol></svg>
+  <header><div class="wrap bar">
+    <h1><svg class="bee" viewBox="0 0 54 42" aria-hidden="true" fill="currentColor">
+<path fill="#9aaaff" d="M8 12V6h4V3h10v3h4v8h-4v3H12v-5Zm22 0V5h4V2h9v4h3v6h-5v3h-8v-3Z"/>
+<path fill="#e2ecff" d="M12 6h9v3h-6v4h-3ZM34 5h7v3h-5v4h-2Z"/>
+<path fill="#ffc228" d="M13 16h5v-3h24v3h5v4h4v13h-5v4h-5v3H19v-3h-5v-5h-4v-5H3v-3h7v-4h3Z"/>
+<path fill="#ffe564" d="M16 17h4v-2h20v3h6v4H13v-2h3Z"/>
+<path fill="#1a1432" d="M17 13h6v6h-3v14h3v6h-6v-5h-3V19h3Zm13 9h4v6h-4Zm13 0h4v6h-4Zm-8 8h7v3h-7Z"/>
+<path fill="#ff8f51" d="M26 29h6v3h-6Zm19 0h5v3h-5Z"/>
+<path fill="#ffe564" d="M2 15h5v3H2Zm2 18h5v3H4Z"/></svg><span>Game<b>Swarm</b></span></h1>
+    <div class="library"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-gamepad"/></svg>9 games</div>
+    <label class="sort"><input type="checkbox" id="rated"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-star"/></svg>Top rated</label>
+  </div></header>
+  <main class="wrap">
+    <div class="filters" role="radiogroup" aria-label="Game category"><label class="chip g0"><input type="radio" name="genre" value="0" checked><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-All"/></svg>All games</label><label class="chip g1"><input type="radio" name="genre" value="1"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-Puzzle"/></svg>Puzzle</label><label class="chip g2"><input type="radio" name="genre" value="2"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-Action"/></svg>Action</label><label class="chip g3"><input type="radio" name="genre" value="3"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-Defense"/></svg>Defense</label><label class="chip g4"><input type="radio" name="genre" value="4"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-Strategy"/></svg>Strategy</label><label class="chip g5"><input type="radio" name="genre" value="5"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-Arcade"/></svg>Arcade</label></div>
+    <div class="grid">
+    <a class="card g1" href="./001-alchemy-cannon-jam/" style="--rank:4">
+      <div class="cover"><img alt="" src="./001-alchemy-cannon-jam/cover.jpg" loading="lazy" decoding="async"><span class="rating" title="Playtest score"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-star"/></svg>8.77</span><span class="levels"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-levels"/></svg>20 levels</span></div>
+      <div class="details">
+        <div class="titles"><h2>Juicy Critter Jam</h2><span class="cn-title" lang="zh-CN">鲜果萌宠炮</span></div>
+        <p class="tagline" lang="zh-CN">滑出同色果冻，给萌宠装弹，轰碎彩色雕像！</p>
+        <div class="actions">
+          <span class="genre"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-Puzzle"/></svg>Puzzle</span>
+          <span class="play"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-play"/></svg>Play</span>
+        </div>
+      </div>
+    </a>
+    <a class="card g1" href="./005-firefly-canals/" style="--rank:5">
+      <div class="cover"><img alt="" src="./005-firefly-canals/cover.jpg" loading="lazy" decoding="async"><span class="rating" title="Playtest score"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-star"/></svg>8.75</span><span class="levels"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-levels"/></svg>20 levels</span></div>
+      <div class="details">
+        <div class="titles"><h2>Firefly Canals</h2><span class="cn-title" lang="zh-CN">萤河灯船</span></div>
+        <p class="tagline" lang="zh-CN">一笔划遍运河，换个过桥顺序能多拿几分？</p>
+        <div class="actions">
+          <span class="genre"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-Puzzle"/></svg>Puzzle</span>
+          <span class="play"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-play"/></svg>Play</span>
+        </div>
+      </div>
+    </a>
+    <a class="card g2" href="./012-dead-track-reload/" style="--rank:8">
+      <div class="cover"><img alt="" src="./012-dead-track-reload/cover.jpg" loading="lazy" decoding="async"><span class="rating" title="Playtest score"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-star"/></svg>8.69</span><span class="levels"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-levels"/></svg>20 levels</span></div>
+      <div class="details">
+        <div class="titles"><h2>Dead-Track Reload</h2><span class="cn-title" lang="zh-CN">三道突围</span></div>
+        <p class="tagline" lang="zh-CN">驾车闪过尸群，瞄准金晶柱，一枪横扫三车道！</p>
+        <div class="actions">
+          <span class="genre"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-Action"/></svg>Action</span>
+          <span class="play"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-play"/></svg>Play</span>
+        </div>
+      </div>
+    </a>
+    <a class="card g1" href="./015-pinwheel-pack-jam/" style="--rank:0">
+      <div class="cover"><img class="backdrop" aria-hidden="true" alt="" src="./015-pinwheel-pack-jam/cover.jpg" loading="lazy"><span class="inset"><img alt="" src="./015-pinwheel-pack-jam/cover.jpg" loading="lazy" decoding="async"></span><span class="rating" title="Playtest score"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-star"/></svg>8.86</span><span class="levels"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-levels"/></svg>20 levels</span></div>
+      <div class="details">
+        <div class="titles"><h2>Pinwheel Pack Jam</h2><span class="cn-title" lang="zh-CN">翻堆彩扣箱</span></div>
+        <p class="tagline" lang="zh-CN">拨开玩具堆，凑齐六枚同款，连锁打包出货！</p>
+        <div class="actions">
+          <span class="genre"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-Puzzle"/></svg>Puzzle</span>
+          <span class="play"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-play"/></svg>Play</span>
+        </div>
+      </div>
+    </a>
+    <a class="card g1" href="./016-amber-sand-gulp/" style="--rank:2">
+      <div class="cover"><img class="backdrop" aria-hidden="true" alt="" src="./016-amber-sand-gulp/cover.jpg" loading="lazy"><span class="inset"><img alt="" src="./016-amber-sand-gulp/cover.jpg" loading="lazy" decoding="async"></span><span class="rating" title="Playtest score"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-star"/></svg>8.79</span><span class="levels"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-levels"/></svg>20 levels</span></div>
+      <div class="details">
+        <div class="titles"><h2>Amber Sand Gulp</h2><span class="cn-title" lang="zh-CN">晴湾挖沙大嘴龙</span></div>
+        <p class="tagline" lang="zh-CN">挖条沙道喂小翼龙，等它张大嘴再放巨蛋！</p>
+        <div class="actions">
+          <span class="genre"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-Puzzle"/></svg>Puzzle</span>
+          <span class="play"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-play"/></svg>Play</span>
+        </div>
+      </div>
+    </a>
+    <a class="card g3" href="./017-windup-camp-defense/" style="--rank:7">
+      <div class="cover"><img class="backdrop" aria-hidden="true" alt="" src="./017-windup-camp-defense/cover.jpg" loading="lazy"><span class="inset"><img alt="" src="./017-windup-camp-defense/cover.jpg" loading="lazy" decoding="async"></span><span class="rating" title="Playtest score"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-star"/></svg>8.70</span><span class="levels"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-levels"/></svg>20 levels</span></div>
+      <div class="details">
+        <div class="titles"><h2>Windup Camp</h2><span class="cn-title" lang="zh-CN">发条露营</span></div>
+        <p class="tagline" lang="zh-CN">背包里拼炮台，摆好骰子，守住八波夜袭！</p>
+        <div class="actions">
+          <span class="genre"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-Defense"/></svg>Defense</span>
+          <span class="play"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-play"/></svg>Play</span>
+        </div>
+      </div>
+    </a>
+    <a class="card g2" href="./018-sky-tether-survivors/" style="--rank:1">
+      <div class="cover"><img class="backdrop" aria-hidden="true" alt="" src="./018-sky-tether-survivors/cover.jpg" loading="lazy"><span class="inset"><img alt="" src="./018-sky-tether-survivors/cover.jpg" loading="lazy" decoding="async"></span><span class="rating" title="Playtest score"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-star"/></svg>8.82</span><span class="levels"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-levels"/></svg>20 levels</span></div>
+      <div class="details">
+        <div class="titles"><h2>Sky Tether Survivors</h2><span class="cn-title" lang="zh-CN">追日滑翔</span></div>
+        <p class="tagline" lang="zh-CN">抓住星锚，松手弹射，冲出泡泡怪的包围圈！</p>
+        <div class="actions">
+          <span class="genre"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-Action"/></svg>Action</span>
+          <span class="play"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-play"/></svg>Play</span>
+        </div>
+      </div>
+    </a>
+    <a class="card g4" href="./019-kite-harbor-clash/" style="--rank:3">
+      <div class="cover"><img class="backdrop" aria-hidden="true" alt="" src="./019-kite-harbor-clash/cover.jpg" loading="lazy"><span class="inset"><img alt="" src="./019-kite-harbor-clash/cover.jpg" loading="lazy" decoding="async"></span><span class="rating" title="Playtest score"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-star"/></svg>8.78</span><span class="levels"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-levels"/></svg>20 levels</span></div>
+      <div class="details">
+        <div class="titles"><h2>Kite Harbor Clash</h2><span class="cn-title" lang="zh-CN">风筝港</span></div>
+        <p class="tagline" lang="zh-CN">解开风筝线，借风门让鱼群翻倍，攻破红塔！</p>
+        <div class="actions">
+          <span class="genre"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-Strategy"/></svg>Strategy</span>
+          <span class="play"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-play"/></svg>Play</span>
+        </div>
+      </div>
+    </a>
+    <a class="card g5" href="./020-jelly-jukebox-ricochet/" style="--rank:6">
+      <div class="cover"><img class="backdrop" aria-hidden="true" alt="" src="./020-jelly-jukebox-ricochet/cover.jpg" loading="lazy"><span class="inset"><img alt="" src="./020-jelly-jukebox-ricochet/cover.jpg" loading="lazy" decoding="async"></span><span class="rating" title="Playtest score"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-star"/></svg>8.75</span><span class="levels"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-levels"/></svg>20 levels</span></div>
+      <div class="details">
+        <div class="titles"><h2>Jelly Jukebox</h2><span class="cn-title" lang="zh-CN">果冻唱机</span></div>
+        <p class="tagline" lang="zh-CN">瞄准星钉打出双倍伤害，一串弹珠震碎果冻！</p>
+        <div class="actions">
+          <span class="genre"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-Arcade"/></svg>Arcade</span>
+          <span class="play"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-play"/></svg>Play</span>
+        </div>
+      </div>
+    </a></div>
+  </main>
 </body>
 </html>
