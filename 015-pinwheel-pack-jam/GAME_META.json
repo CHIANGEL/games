@@ -5,11 +5,16 @@
   "created_at": "2026-12-29",
   "brief": "ideation/pitches/015-pinwheel-pack-jam/PITCH.md",
   "verdict": "PLAYTEST_CERTIFIED",
-  "internal_playtest_score": 8.86,
-  "playtest_rounds": 2,
-  "bundle_kb": 103.5,
-  "bundle_bytes": 105979,
-  "playtest_score": 8.86,
+  "internal_playtest_score": 8.825,
+  "playtest_rounds": 1,
+  "bundle_kb": 118.9,
+  "bundle_bytes": 121705,
+  "playtest_score": 8.825,
   "live_url": "https://linjianghao.com/games/015-pinwheel-pack-jam/",
-  "updated_at": "2026-12-29T06:05:42Z"
+  "updated_at": "2026-12-29T09:55:51Z",
+  "cover": "cover.jpg",
+  "cn_title": "翻堆彩扣箱",
+  "genre": "物理翻堆装箱",
+  "tagline": "翻出彩扣，腾一格连发三盒",
+  "levels": 50
 }
