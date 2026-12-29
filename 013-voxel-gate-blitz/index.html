@@ -5,16 +5,248 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
     <meta name="theme-color" content="#48b4ff" />
     <link rel="icon" href="data:," />
+    <style>
+      html, body, #app {
+        margin: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: linear-gradient(180deg, #5dc7ff 0%, #c8ecff 46%, #2468d6 46%, #184db0 100%);
+      }
+      #app { position: relative; }
+      #game-canvas { display: block; width: 100%; height: 100%; }
+      #screen { position: absolute; inset: 0; }
+      .boot-splash {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        pointer-events: none;
+        background: linear-gradient(180deg, #4dbdff 0%, #98dcff 42%, #def6ff 62%, #7ec9ff 100%);
+      }
+      .boot-art {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+      .boot-brand {
+        position: absolute;
+        left: max(3.5vw, env(safe-area-inset-left));
+        top: 50%;
+        transform: translateY(-56%);
+        width: min(39vw, 82vh);
+        display: grid;
+        justify-items: center;
+        gap: clamp(14px, 3vh, 26px);
+      }
+      .boot-brand svg {
+        width: 100%;
+        display: block;
+        transform: rotate(-3deg);
+        filter: drop-shadow(0 5px 0 #fff9);
+      }
+      .boot-pill {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        min-width: 180px;
+        height: 48px;
+        padding: 0 24px;
+        border-radius: 18px;
+        border: 3px solid #9d4d0b;
+        background: linear-gradient(#fff77c, #ffbf14 70%);
+        box-shadow: inset 0 3px 0 #fffe, 0 5px 0 #eb7b06, 0 8px 0 #9d4d0b;
+      }
+      .boot-dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: #123568;
+      }
+      .boot-stage { transform: translateX(178px); }
+      @media (max-aspect-ratio: 11/10) {
+        .boot-stage {
+          transform-origin: 640px 390px;
+          transform: translate(0, 62px) scale(.64);
+        }
+        .boot-brand {
+          left: 0;
+          right: 0;
+          top: max(54px, calc(env(safe-area-inset-top) + 46px));
+          bottom: max(96px, calc(env(safe-area-inset-bottom) + 92px));
+          width: auto;
+          transform: none;
+          align-content: space-between;
+          padding: 0 24px;
+        }
+        .boot-brand > svg { width: min(86vw, 37vh); }
+        .boot-pill { min-width: 210px; height: 52px; }
+      }
+    </style>
     <title>Voxel Gate Blitz</title>
-    <script type="module" crossorigin src="./assets/index-BMKWvQWf.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-B-SSUV9H.css">
+    <script type="module" crossorigin src="./assets/index-BLGXBpmY.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-rhIHoC_O.css">
   </head>
   <body>
     <main id="app" data-status="title">
       <canvas id="game-canvas" aria-label="Voxel Gate Blitz. Slide to aim or use the arrow keys. Press H for help."></canvas>
       <div id="hud"></div>
       <div id="guide"></div>
-      <div id="screen"></div>
+      <div id="screen">
+        <section class="boot-splash" aria-hidden="true">
+          <svg class="boot-art" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <linearGradient id="b-sky" x2="0" y2="1">
+                <stop offset="0" stop-color="#48b8ff"/>
+                <stop offset=".54" stop-color="#b8e8ff"/>
+                <stop offset="1" stop-color="#eef9ff"/>
+              </linearGradient>
+              <linearGradient id="b-deck" x2="0" y2="1">
+                <stop offset="0" stop-color="#1e63db"/>
+                <stop offset="1" stop-color="#0f3f9e"/>
+              </linearGradient>
+              <linearGradient id="b-rail" x2="0" y2="1">
+                <stop offset="0" stop-color="#ffe75a"/>
+                <stop offset="1" stop-color="#f2a20c"/>
+              </linearGradient>
+              <linearGradient id="b-blue" x2="0" y2="1">
+                <stop offset="0" stop-color="#53dbff"/>
+                <stop offset="1" stop-color="#1d7af2"/>
+              </linearGradient>
+              <linearGradient id="b-red" x2="0" y2="1">
+                <stop offset="0" stop-color="#ff8d80"/>
+                <stop offset="1" stop-color="#ec354c"/>
+              </linearGradient>
+            </defs>
+            <rect width="1280" height="720" fill="url(#b-sky)"/>
+            <!-- Blocky clouds -->
+            <g fill="#fff" opacity=".92">
+              <rect x="78" y="96" width="120" height="34" rx="4"/><rect x="108" y="72" width="66" height="30" rx="4"/>
+              <rect x="470" y="64" width="136" height="32" rx="4"/><rect x="510" y="42" width="70" height="28" rx="4"/>
+              <rect x="1040" y="88" width="140" height="34" rx="4"/><rect x="1084" y="62" width="66" height="30" rx="4"/>
+              <rect x="260" y="340" width="110" height="28" rx="4"/><rect x="1120" y="320" width="118" height="30" rx="4"/>
+            </g>
+            <!-- Floating soda factories -->
+            <g transform="translate(530 226) scale(.62)">
+              <polygon points="0,78 130,78 106,120 24,120" fill="#89a8c9"/>
+              <rect x="14" y="28" width="102" height="50" fill="#ffd23d" stroke="#18437a" stroke-width="5"/>
+              <rect x="30" y="0" width="24" height="30" fill="#ff545d" stroke="#18437a" stroke-width="5"/>
+              <rect x="74" y="-8" width="24" height="38" fill="#35c4ff" stroke="#18437a" stroke-width="5"/>
+              <rect x="32" y="44" width="20" height="20" fill="#7beeff"/><rect x="76" y="44" width="20" height="20" fill="#7beeff"/>
+            </g>
+            <g transform="translate(1078 214) scale(.76)">
+              <polygon points="0,84 146,84 120,130 26,130" fill="#7d9fc5"/>
+              <rect x="12" y="26" width="122" height="58" fill="#46a8ff" stroke="#163c73" stroke-width="5"/>
+              <rect x="32" y="-12" width="24" height="40" fill="#ff535c" stroke="#163c73" stroke-width="5"/>
+              <rect x="82" y="-22" width="24" height="50" fill="#ffca2c" stroke="#163c73" stroke-width="5"/>
+              <rect x="34" y="44" width="24" height="22" fill="#9ef6ff"/><rect x="84" y="44" width="24" height="22" fill="#9ef6ff"/>
+            </g>
+            <!-- Sunlit perspective skyway bridge (offset right for desktop title harmony, centered on portrait) -->
+            <g class="boot-stage">
+              <polygon points="564,296 716,296 1122,920 158,920" fill="url(#b-deck)"/>
+              <g stroke="#4aa5ff" stroke-opacity=".35" stroke-width="3">
+                <line x1="640" y1="296" x2="640" y2="920"/>
+                <line x1="602" y1="296" x2="399" y2="920"/>
+                <line x1="678" y1="296" x2="881" y2="920"/>
+                <line x1="518" y1="366" x2="762" y2="366"/>
+                <line x1="468" y1="444" x2="812" y2="444"/>
+                <line x1="410" y1="534" x2="870" y2="534"/>
+                <line x1="346" y1="632" x2="934" y2="632"/>
+                <line x1="276" y1="740" x2="1004" y2="740"/>
+              </g>
+              <polygon points="550,296 568,296 172,920 128,920" fill="url(#b-rail)" stroke="#9a5508" stroke-width="4"/>
+              <polygon points="712,296 730,296 1152,920 1108,920" fill="url(#b-rail)" stroke="#9a5508" stroke-width="4"/>
+              <!-- Horned Voxel Soda-Bot Boss -->
+              <g transform="translate(640 250)">
+                <rect x="-54" y="-114" width="108" height="72" rx="6" fill="#6f3ce0" stroke="#182a59" stroke-width="5"/>
+                <rect x="-46" y="-138" width="18" height="28" fill="#ffb81c" stroke="#182a59" stroke-width="4"/>
+                <rect x="28" y="-138" width="18" height="28" fill="#ffb81c" stroke="#182a59" stroke-width="4"/>
+                <rect x="-38" y="-96" width="76" height="34" rx="4" fill="#132b54"/>
+                <rect x="-26" y="-86" width="18" height="14" rx="2" fill="#5dfbff"/>
+                <rect x="8" y="-86" width="18" height="14" rx="2" fill="#5dfbff"/>
+                <rect x="-78" y="-42" width="156" height="92" rx="6" fill="#8d50f2" stroke="#182a59" stroke-width="5"/>
+                <rect x="-24" y="-22" width="48" height="44" rx="4" fill="#2185ff" stroke="#182a59" stroke-width="4"/>
+                <polygon points="0,-16 14,0 0,16 -14,0" fill="#77ffff"/>
+                <!-- Voxel arms -->
+                <rect x="-126" y="-24" width="48" height="96" rx="5" fill="#ff545d" stroke="#182a59" stroke-width="5"/>
+                <rect x="-120" y="20" width="36" height="36" fill="#ffca28"/>
+                <rect x="78" y="-24" width="48" height="96" rx="5" fill="#ff545d" stroke="#182a59" stroke-width="5"/>
+                <rect x="84" y="20" width="36" height="36" fill="#ffca28"/>
+              </g>
+              <!-- Gold weapon barrel -->
+              <g transform="translate(744 374)">
+                <rect x="-28" y="-24" width="56" height="48" rx="10" fill="#ffc41c" stroke="#7c3e08" stroke-width="4"/>
+                <rect x="-24" y="-8" width="48" height="10" fill="#3b7ae0"/>
+                <polygon points="0,-18 5,-6 17,-4 8,4 10,16 0,10 -10,16 -8,4 -17,-4 -5,-6" fill="#fff7b8"/>
+              </g>
+              <!-- Split +14 Blue / -2 Red gates -->
+              <g transform="translate(640 454)">
+                <rect x="-188" y="-58" width="210" height="114" rx="6" fill="url(#b-blue)" fill-opacity=".88" stroke="#e9fcff" stroke-width="6"/>
+                <rect x="26" y="-58" width="162" height="114" rx="6" fill="url(#b-red)" fill-opacity=".88" stroke="#ffe5e5" stroke-width="6"/>
+                <rect x="-196" y="-66" width="16" height="130" rx="4" fill="#2aa8ff" stroke="#103d85" stroke-width="4"/>
+                <rect x="16" y="-66" width="16" height="130" rx="4" fill="#ffca28" stroke="#8f4a07" stroke-width="4"/>
+                <rect x="180" y="-66" width="16" height="130" rx="4" fill="#ff5460" stroke="#8f1e35" stroke-width="4"/>
+                <!-- Stroke numerals +14 and -2 (works even on fontless headless Chromium) -->
+                <g fill="none" stroke="#123262" stroke-width="14" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M-142 0h28m-14-14v28M-92-16l10-8v48m-12 0h24M-42-24l-20 30h30m-6-30v48"/>
+                  <path d="M74 0h24M114-14c4-16 32-14 28 2c-2 10-28 20-28 36h30"/>
+                </g>
+                <g fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M-142 0h28m-14-14v28M-92-16l10-8v48m-12 0h24M-42-24l-20 30h30m-6-30v48"/>
+                  <path d="M74 0h24M114-14c4-16 32-14 28 2c-2 10-28 20-28 36h30"/>
+                </g>
+              </g>
+              <!-- Captain & 4 hovering guard drones -->
+              <g transform="translate(612 612)">
+                <rect x="-34" y="-44" width="68" height="58" rx="14" fill="#2184ff" stroke="#10336c" stroke-width="5"/>
+                <rect x="-26" y="-26" width="52" height="22" rx="6" fill="#112e58"/>
+                <rect x="-16" y="-20" width="12" height="10" rx="2" fill="#77faff"/>
+                <rect x="4" y="-20" width="12" height="10" rx="2" fill="#77faff"/>
+                <rect x="-10" y="-52" width="20" height="14" rx="3" fill="#ffca28" stroke="#10336c" stroke-width="3"/>
+                <rect x="26" y="-22" width="42" height="24" rx="6" fill="#ff545e" stroke="#10336c" stroke-width="4"/>
+                <rect x="52" y="-18" width="22" height="16" rx="4" fill="#ffcf33" stroke="#10336c" stroke-width="3"/>
+              </g>
+              <g fill="#2592ff" stroke="#10346b" stroke-width="4">
+                <g transform="translate(506 588)"><rect x="-22" y="-18" width="44" height="34" rx="8"/><rect x="-14" y="-8" width="28" height="12" rx="3" fill="#112e58"/><rect x="-8" y="-5" width="16" height="6" fill="#6af8ff" stroke="none"/></g>
+                <g transform="translate(734 588)"><rect x="-22" y="-18" width="44" height="34" rx="8"/><rect x="-14" y="-8" width="28" height="12" rx="3" fill="#112e58"/><rect x="-8" y="-5" width="16" height="6" fill="#6af8ff" stroke="none"/></g>
+                <g transform="translate(462 632) scale(.86)"><rect x="-22" y="-18" width="44" height="34" rx="8"/><rect x="-14" y="-8" width="28" height="12" rx="3" fill="#112e58"/><rect x="-8" y="-5" width="16" height="6" fill="#6af8ff" stroke="none"/></g>
+                <g transform="translate(778 632) scale(.86)"><rect x="-22" y="-18" width="44" height="34" rx="8"/><rect x="-14" y="-8" width="28" height="12" rx="3" fill="#112e58"/><rect x="-8" y="-5" width="16" height="6" fill="#6af8ff" stroke="none"/></g>
+              </g>
+            </g>
+          </svg>
+          <div class="boot-brand">
+            <svg viewBox="-2 -2 69 30" aria-hidden="true">
+              <defs>
+                <linearGradient id="bc-v" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".15" stop-color="#b2ffff"/><stop offset=".5" stop-color="#44d9ff"/><stop offset=".52" stop-color="#1483ea"/><stop offset="1" stop-color="#44d9ff"/></linearGradient>
+                <linearGradient id="bc-g" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".15" stop-color="#fff992"/><stop offset=".5" stop-color="#ffd338"/><stop offset=".52" stop-color="#ff8b11"/><stop offset="1" stop-color="#ffd338"/></linearGradient>
+                <linearGradient id="bc-b" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".15" stop-color="#ffbb8c"/><stop offset=".5" stop-color="#ff6968"/><stop offset=".52" stop-color="#ea2546"/><stop offset="1" stop-color="#ff6968"/></linearGradient>
+                <g id="bw-v"><path d="M0 0H2V5H4V0H6V6H5V7H4V8H2V7H1V6H0Z"/><path transform="translate(7 0)" d="M1 0H5V1H6V7H5V8H1V7H0V1H1ZM2 2V6H4V2Z"/><path transform="translate(14 0)" d="M0 0H2V2H4V0H6V3H5V5H6V8H4V6H2V8H0V5H1V3H0Z"/><path transform="translate(21 0)" d="M0 0H6V2H2V3H5V5H2V6H6V8H0Z"/><path transform="translate(28 0)" d="M0 0H2V6H6V8H0Z"/></g>
+                <g id="bw-g"><path d="M1 0H6V2H2V6H4V5H3V3H6V8H1V7H0V1H1Z"/><path transform="translate(7 0)" d="M1 0H5V1H6V8H4V6H2V8H0V1H1ZM2 2V4H4V2Z"/><path transform="translate(14 0)" d="M0 0H6V2H4V8H2V2H0Z"/><path transform="translate(21 0)" d="M0 0H6V2H2V3H5V5H2V6H6V8H0Z"/></g>
+                <g id="bw-b"><path d="M0 0H5V1H6V3.5H5V4.5H6V7H5V8H0ZM2 1.7V3.2H4V1.7ZM2 4.8V6.3H4V4.8Z"/><path transform="translate(7 0)" d="M0 0H2V6H6V8H0Z"/><path transform="translate(14 0)" d="M.5 0H5.5V2H4V6H5.5V8H.5V6H2V2H.5Z"/><path transform="translate(21 0)" d="M0 0H6V2H4V8H2V2H0Z"/><path transform="translate(28 0)" d="M0 0H6V3H5V4H4V5H3V6H6V8H0V5H1V4H2V3H3V2H0Z"/></g>
+              </defs>
+              <g transform="translate(3 0) scale(1.72 1.63)" stroke-linejoin="round" fill-rule="evenodd">
+                <g stroke="#112d58" stroke-width="1.15" fill="#112d58"><use href="#bw-v" y="1"/><use href="#bw-v"/></g>
+                <use href="#bw-v" y=".83" fill="#1483ea"/><use href="#bw-v" fill="url(#bc-v)" stroke="#fff" stroke-opacity=".65" stroke-width=".16"/>
+              </g>
+              <g transform="translate(0 15.5) scale(1 1.12)" stroke-linejoin="round" fill-rule="evenodd">
+                <g stroke="#112d58" stroke-width="1.15" fill="#112d58"><use href="#bw-g" y="1"/><use href="#bw-g"/></g>
+                <use href="#bw-g" y=".83" fill="#ff8b11"/><use href="#bw-g" fill="url(#bc-g)" stroke="#fff" stroke-opacity=".65" stroke-width=".16"/>
+              </g>
+              <g transform="translate(30 15.5) scale(1 1.12)" stroke-linejoin="round" fill-rule="evenodd">
+                <g stroke="#112d58" stroke-width="1.15" fill="#112d58"><use href="#bw-b" y="1"/><use href="#bw-b"/></g>
+                <use href="#bw-b" y=".83" fill="#ea2546"/><use href="#bw-b" fill="url(#bc-b)" stroke="#fff" stroke-opacity=".65" stroke-width=".16"/>
+              </g>
+            </svg>
+            <div class="boot-pill" aria-hidden="true">
+              <span class="boot-dot"></span>
+              <span class="boot-dot" style="opacity:.65"></span>
+              <span class="boot-dot" style="opacity:.35"></span>
+            </div>
+          </div>
+        </section>
+      </div>
     </main>
     <dialog id="rules" aria-labelledby="rules-heading"></dialog>
   </body>
