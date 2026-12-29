@@ -6,10 +6,11 @@
   <meta name="theme-color" content="#39b7ff">
   <link rel="icon" href="data:,">
   <title>Kite Harbor Clash</title>
-  <script type="module" crossorigin src="./assets/index-D8UBbzzq.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-B8-r365v.css">
+  <script type="module" crossorigin src="./assets/index-D61qp2Lj.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-C62-elwZ.css">
 </head>
-<body>
+<body class="loading">
+  <button id="map" aria-label="Choose stage" title="Choose stage"></button>
   <canvas id="game" aria-label="Kite Harbor Clash. Drag the blue pin into the glowing socket."></canvas>
   <nav id="hud">
     <button id="sound" aria-label="Sound" aria-pressed="true">
@@ -27,6 +28,7 @@
   <dialog id="book">
     <article>
       <h1>How to Play</h1><button class="close" id="close" aria-label="Close rules">×</button>
+      <p id="journey"></p>
       <section id="rules">
         <div>
           <svg viewBox="0 0 150 66">
@@ -38,7 +40,7 @@
             <circle cx="75" cy="50" r="10" fill="#fa5043" stroke="#972c24" stroke-width="2"/>
           </svg>
           <h2>Untangle</h2>
-          Drag blue to gold or tap both. Avoid iron pegs. Knots halve speed.
+          Drag or tap blue to gold. Skip iron. Knots slow fish. Repeat knots double raids.
         </div>
         <div>
           <svg viewBox="0 0 150 66">
@@ -47,7 +49,7 @@
             <path d="M9 23Q20 4 44 11M141 23Q130 4 106 11M36 3L45 11L34 17M116 3L106 11L116 17" fill="none" stroke="#1d86c0" stroke-width="4"/>
           </svg>
           <h2>Ride the wind</h2>
-          Chase ×3. Avoid −5. Flying fish stay on course. Storms add fish.
+          Switch to NEXT before ×3 moves. Old fish stay on course. Avoid −5.
         </div>
         <div>
           <svg viewBox="0 0 150 66">
@@ -56,7 +58,7 @@
             <path d="M44 34H76V23L94 38L76 53V43H44Z" fill="#ffd54c" stroke="#ba6610" stroke-width="2"/>
           </svg>
           <h2>Sink red towers</h2>
-          Birds reaching port drain blue HP. Sink all towers first.
+          Sink all towers before birds drain blue HP. BOSS escorts refill gusts when sunk.
         </div>
         <div>
           <svg viewBox="0 0 150 66">
@@ -68,10 +70,11 @@
             <path d="M64 48Q84 45 95 37" fill="none" stroke="#a6f8ff" stroke-width="5"/>
           </svg>
           <h2>Gust &amp; whale</h2>
-          5 gates charge a gust. Tap lightning to clear a lane. 3 blue rings call a whale.
+          Tap lightning to sweep a lane. 5 boosts refill it. 3 rings call a whale.
         </div>
       </section>
-      <footer><button id="replay" class="secondary">Replay Tutorial</button><button id="resume" class="primary">Resume</button></footer>
+      <p id="guide">Tap STAGE for the map. <b>HARD</b> winds punish late swaps. <strong>BONUS</strong> adds fish and forgives repeat knots. For 3 stars, keep 68% HP and allow at most one counter.</p>
+      <footer><button id="replay"  class="secondary">Replay Tutorial</button><button id="resume" class="primary">Resume</button></footer>
     </article>
   </dialog>
   <dialog id="finish">
