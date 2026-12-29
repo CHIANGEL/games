@@ -5,16 +5,23 @@
   "created_at": "2026-12-29",
   "brief": "ideation/pitches/016-amber-sand-gulp/PITCH.md",
   "verdict": "PLAYTEST_CERTIFIED",
-  "internal_playtest_score": 8.8,
-  "playtest_rounds": 2,
-  "bundle_kb": 171.55,
-  "playtest_score": 8.8,
-  "bundle_bytes": 175667,
+  "internal_playtest_score": 8.87,
+  "playtest_rounds": 1,
+  "bundle_kb": 181.62,
+  "playtest_score": 8.87,
+  "bundle_bytes": 185980,
   "live_url": "https://linjianghao.com/games/016-amber-sand-gulp/",
-  "updated_at": "2026-12-29T14:57:59Z",
+  "updated_at": "2026-12-29T18:31:31Z",
   "cover": "cover.jpg",
   "cn_title": "晴湾挖沙大嘴龙",
   "genre": "物理挖沙吞噬",
   "tagline": "划开沙道连吞金珠，喂大翼龙吞巨蛋",
-  "levels": 50
+  "levels": 50,
+  "open_beta_verdict": "OPEN_BETA_CERTIFIED",
+  "open_beta_score": 8.8,
+  "open_beta_rounds": 4,
+  "timeToFirstDopamineHitMs": {
+    "desktop": 4209,
+    "mobile": 3641
+  }
 }

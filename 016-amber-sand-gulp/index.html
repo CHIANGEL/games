@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#168cff"/>
   <title>Amber Sand Gulp</title>
   <link rel="icon" href="data:,"/>
-  <script type="module" crossorigin src="./assets/index-4_vSHNYF.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-COL9ftjm.css">
+  <script type="module" crossorigin src="./assets/index-w0EY612a.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-D-kK7YUa.css">
 </head>
 <body aria-busy="true">
   <svg aria-hidden="true" class="library" xmlns="http://www.w3.org/2000/svg">
@@ -45,6 +45,35 @@
       </symbol>
       <symbol id="chevron" viewBox="0 0 24 24"><path d="M9 4L17 12L9 20" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     </defs>
+  </svg>
+  <!-- The initial page background is visible only until the first board
+       is ready. No interstitial, timer, network request or extra tap. -->
+  <svg id="sunrise" viewBox="0 0 400 258" aria-hidden="true">
+    <defs>
+      <linearGradient id="violet" x1=".35" y1="0" x2=".6" y2="1"><stop stop-color="#edc0ff"/><stop offset=".45" stop-color="#ad78fa"/><stop offset="1" stop-color="#7035cb"/></linearGradient>
+      <radialGradient id="throat"><stop stop-color="#291142"/><stop offset="1" stop-color="#a5347d"/></radialGradient>
+    </defs>
+    <path d="M0 220Q101 229 199 152Q298 72 400 64V258H0Z" fill="#ffc261"/>
+    <path d="M0 245Q110 244 222 174T400 88V122Q334 121 234 196T0 258Z" fill="#f58c44"/>
+    <path d="M99 146Q90 225 201 248Q211 217 191 212L211 76Z" fill="url(#throat)"/>
+    <path d="M106 170Q161 156 179 227Q124 231 106 170" fill="#ff829e"/>
+    <path d="M27 145Q22 109 6 85Q8 74 53 79Q68 65 112 85L151 66Q193 12 234 69Q227 78 208 79Q190 88 184 99Q173 98 157 117Q140 130 103 137Q90 190 175 215Q204 218 206 204Q224 228 212 245Q200 263 132 245Q30 218 27 145" fill="url(#violet)" stroke="#713bb2" stroke-width="4"/>
+    <ellipse cx="74" cy="114" rx="26" ry="25" fill="#652ea1"/>
+    <circle cx="75" cy="116" r="22" fill="white"/>
+    <circle cx="82" cy="112" r="16" fill="#30154f"/>
+    <circle cx="88" cy="105" r="6" fill="white"/>
+    <ellipse cx="184" cy="63" rx="7" ry="4" fill="#672687" transform="rotate(-26 184 63)"/>
+    <path d="M46 153Q58 149 63 152M163 53Q185 34 201 45" fill="none" stroke="#edd4ff" stroke-linecap="round" stroke-width="6"/>
+    <circle cx="189" cy="182" r="37" fill="#ffe98350" stroke="#ffed66" stroke-width="8"/>
+    <circle cx="189" cy="182" r="36" fill="none" stroke="white" stroke-width="3"/>
+    <use href="#orb" x="165" y="158" width="48" height="48"/>
+    <use href="#orb" x="207" y="104" width="55" height="55"/>
+    <use href="#orb" x="257" y="71" width="48" height="48"/>
+    <use href="#orb" x="306" y="39" width="54" height="54"/>
+    <use href="#orb" x="345" y="3" width="48" height="48"/>
+    <use href="#orb" x="284" y="4" width="44" height="44"/>
+    <use href="#orb" x="240" y="26" width="51" height="51"/>
+    <path fill="#fff" d="M157 133q2 14 14 15-12 1-14 15-2-14-14-15 12-1 14-15M218 182q2 14 14 15-12 1-14 15-2-14-14-15 12-1 14-15M82 14q2 20 18 21-16 1-18 21-2-20-18-21 16-1 18-21"/>
   </svg>
   <canvas id="game-canvas" aria-label="Drag through sand to feed the pterosaur"></canvas>
   <header>
@@ -263,7 +292,10 @@
     </div>
   </dialog>
   <dialog id="result"><div class="panel">
-    <div id="stars"></div><h1 id="result-title"></h1><p id="tally"></p>
+    <div class="prize"><div id="stars"></div><h1 id="result-title"></h1></div>
+    <canvas id="card" width="1080" height="588" role="img" hidden></canvas>
+    <div class="record"><p id="tally"></p><button id="download" hidden>Save card ↓</button></div>
+    <div id="up-next" hidden></div>
     <footer><button id="again">Retry</button><button id="next" class="primary">Next level</button></footer>
   </div></dialog>
 </body>
