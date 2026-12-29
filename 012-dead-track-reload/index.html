@@ -30,7 +30,6 @@
     body, #app, #hud, #game-canvas, .library { position: absolute; inset: 0; }
     #game-canvas { display: block; touch-action: none; }
     #hud, svg { pointer-events: none; }
-    #hud[inert] :is(.launch, nav) { opacity: .001; }
     button {
       appearance: none; padding: 0; margin: 0; position: relative; color: inherit;
       font: inherit; border: 0; display: inline-flex; align-items: center; justify-content: center;
@@ -257,7 +256,9 @@
     #tutorial { pointer-events: none; will-change: opacity; }
     #tutorial:not(.live) { opacity: 0; }
     #tutorial:not(.live) button { visibility: hidden; }
-    #tutorial:not(.live) *, #tutorial:not(.live) ::before, #tutorial:not(.live) ::after,
+    #tutorial:not(.live) :is(.pulse-ring, .trail i, .chevrons, .coach-hand),
+    #tutorial:not(.live) .gesture-coach::before, #tutorial:not(.live) .gesture-coach::after,
+    #tutorial:not(.live) #coach::before,
     [data-direction=hold] :is(.chevrons, .trail i) { animation-play-state: paused; }
     .veil-layer {
       position: absolute; inset: 0; opacity: 0; will-change: opacity;
@@ -350,6 +351,10 @@
     }
     #boss, #crate-hint { height: 44px; padding: 3px 12px 3px 4px; visibility: hidden; }
     #crate-hint { font-size: 13px; }
+    /* Leave the sky below the portrait progress strip for stacked rewards. */
+    @media (orientation: portrait) {
+      #crate-hint { top: auto; bottom: calc(var(--bottom) + 74px); }
+    }
     #crate-hint.live, .boss-live #boss { visibility: visible; }
     .boss-live #coach { transform: translate(-50%, 57px); }
     #boss { background: linear-gradient(#9d1837, #491129); border-color: #ffb849; width: min(410px, 95%); }
@@ -385,7 +390,7 @@
         0 9px 0 var(--ink), 0 12px 30px #301a155c;
       pointer-events: auto;
     }
-    h2, .divider, .actions, .stats, .awards, .rule-card h3, #rating {
+    h2, .divider, .actions, .stats, .podium, .rule-card h3, #rating {
       display: flex; align-items: center; justify-content: center; gap: 12px;
     }
     h2 { font-size: 29px; color: #612b17; filter: drop-shadow(0 2px 0 #ffb851); }
@@ -423,11 +428,45 @@
     .tile-stars .icon { width: 17px; height: 17px; }
     .tile-stars i:not(.earned) { filter: grayscale(1) brightness(.43); opacity: .38; }
     .tile-stars i.earned { filter: drop-shadow(0 1px #733914); }
-    #rating { height: 88px; margin: 12px 0; gap: 0; }
+    #win-stamp {
+      display: inline-flex; max-width: 100%; padding: 7px 16px; border-radius: 22px;
+      color: #fff4c8; background: #412536; font-size: clamp(12px, 3.8vw, 17px);
+    }
+    .podium { margin: 8px 0; gap: 5%; }
+    #rank {
+      border-radius: 7px; padding: 6px 10px; transform: rotate(-4deg); border: 3px solid;
+      font-size: clamp(12px, 3.8vw, 18px); color: #a12312; background: #fff1b6;
+    }
+    #win-combo {
+      position: relative; isolation: isolate; border: 3px solid #301d24; border-radius: 16px;
+      flex-direction: column; gap: 0; padding: 12px 0 6px; color: #fff9dd; filter: none;
+      font-size: clamp(20px, 6vw, 27px); overflow: hidden;
+      background: radial-gradient(ellipse at 50% 110%, #1888dc, #193675 68%, #17183b);
+      box-shadow: inset 0 0 0 2px #6597ca, 0 2px #fffae4;
+    }
+    #win-combo::before {
+      content: ""; position: absolute; inset: 3px; z-index: -1; border-radius: 11px;
+      background: repeating-conic-gradient(#ffffff19 0 25%, transparent 0 50%) 50% 50% / 36px 36px;
+      mask-image: linear-gradient(90deg, #000, transparent 40% 60%, #000);
+    }
+    #streak { width: min(84%, 286px); }
+    #badges {
+      display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 5px;
+      font-size: clamp(11px, 3.1vw, 14px); margin: 12px 0;
+    }
+    #badges .copy { padding: 7px 6px; border-radius: 15px; color: #fff7dc; background: #583322; }
+    #challenge {
+      padding: 9px 22px; color: #fffbdb; font-size: clamp(16px, 4.8vw, 23px);
+      background: linear-gradient(#bd3717, #951619);
+      clip-path: polygon(0 0, 100% 0, 96% 50%, 100% 100%, 0 100%, 4% 50%);
+    }
+    #won .actions { gap: 12px; }
+    #btn-next { flex: 1.7; min-height: 64px; padding: 8px; font-size: clamp(22px, 6.5vw, 29px); }
+    #rating { height: 62px; gap: 0; padding-inline: 7px; }
     #rating span {
       opacity: .36; filter: grayscale(1); transform: rotate(-12deg);
     }
-    #rating .icon { width: 64px; height: 64px; }
+    #rating .icon { width: min(11vw, 49px); height: min(11vw, 49px); }
     #rating span:nth-child(2) { transform: translateY(-5px) scale(1.25); animation-delay: .11s; }
     #rating span:nth-child(3) { transform: rotate(12deg); animation-delay: .22s; }
     #rating .earned { opacity: 1; filter: drop-shadow(0 3px #aa4d17); animation: earn .38s backwards; }
@@ -440,7 +479,6 @@
     }
     #fail-tip .copy:first-child { font-size: 17px; color: #ffdf57; margin-bottom: 3px; }
     .stats { font-size: 18px; color: var(--ink); gap: 20px; margin-bottom: 15px; }
-    .awards .copy { background: #863715; color: #fff2bb; border-radius: 14px; padding: 6px 12px; font-size: 13px; }
     #btn-try-endless { margin-top: 16px; }
     #rules-modal {
       margin: auto; max-width: 720px; width: calc(100% - 26px);
@@ -616,6 +654,16 @@
       #boss { height: 38px; }
       .boss-live #coach { transform: translate(-50%, 49px); }
       #curtain { padding-top: 14px; }
+      #won { width: min(460px, 100%); padding: 10px 16px 15px; }
+      #win-stamp, #rank, #challenge { font-size: 13px; padding-block: 4px; }
+      #win-combo { flex-direction: row; padding: 0; font-size: 18px; }
+      #streak { width: 155px; }
+      #rating { height: 40px; }
+      #rating .icon { width: 30px; height: 30px; }
+      #badges, .podium { margin: 5px 0; }
+      #won .actions, #btn-try-endless { margin-top: 8px; }
+      #won .action { min-height: 39px; padding: 3px; }
+      #btn-next { font-size: 21px; }
       #rules-modal { max-height: calc(100% - 30px); }
     }
     @media (max-height: 580px) and (min-width: 680px) {
@@ -635,7 +683,7 @@
       *, *::before, *::after { animation: none !important; transition: none !important; }
     }
   </style>
-  <script type="module" crossorigin src="./assets/index-BiNFTQyk.js"></script>
+  <script type="module" crossorigin src="./assets/index-BAQlgAHp.js"></script>
 </head>
 <body>
   <main id="app">

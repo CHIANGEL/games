@@ -24,10 +24,49 @@
       }
       canvas { display: block; -webkit-tap-highlight-color: transparent; }
       #voxel-3d-canvas { display: none; pointer-events: none; background: transparent; }
+      #boot-shell {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        flex-direction: row-reverse;
+        align-items: center;
+        justify-content: space-around;
+        background: radial-gradient(ellipse at top, #fffdf3, #FFF5E4 56%, #ffdfb6);
+      }
+      #boot-shell svg { width: min(45vw, 77vh); }
+      #boot-shell svg + svg { width: min(36vw, 68vh); }
+      @media (max-aspect-ratio: 21/20) {
+        #boot-shell { flex-direction: column; }
+        #boot-shell svg, #boot-shell svg + svg { width: min(88vw, 44vh); }
+      }
     </style>
-    <script type="module" crossorigin src="./assets/index-COOhiIfY.js"></script>
+    <script type="module" crossorigin src="./assets/index-BABEFqy5.js"></script>
   </head>
   <body>
+    <div id="boot-shell" aria-hidden="true">
+      <svg viewBox="0 0 240 240" fill="#fff5d9" stroke="#a85832" stroke-width="3" stroke-linejoin="round">
+        <ellipse cx="120" cy="196" rx="109" ry="32" fill="#e9a766"/>
+        <ellipse cx="120" cy="187" rx="109" ry="32"/>
+        <path d="M42 104H198L176 190Q120 211 64 190Z" fill="#78bcff"/>
+        <path d="M72 130L82 184M104 137L107 189M136 137L133 189M168 130L158 184" stroke="#4685ef" stroke-width="14" stroke-linecap="round"/>
+        <path d="M51 79Q55 49 91 54Q121 15 149 54Q185 48 189 79Q230 127 175 131Q153 155 120 135Q87 155 65 131Q10 127 51 79Z" fill="#ff93ab"/>
+        <path d="M64 78Q77 63 92 68M33 38h24m-12-12v24m139-9h28m-14-14v28" stroke="#fffbd4" stroke-width="7" stroke-linecap="round"/>
+        <circle cx="120" cy="32" r="20" fill="#ff4363"/>
+        <path d="M110 106q10 12 20 0" fill="none"/>
+        <g fill="#532429" stroke="none"><circle cx="88" cy="98" r="7"/><circle cx="152" cy="98" r="7"/></g>
+      </svg>
+      <svg viewBox="0 0 200 200" stroke="#b67041" stroke-width="3" fill="#ff819b">
+        <rect x="3" y="3" width="194" height="194" rx="22" fill="#ffdeb1"/>
+        <rect x="15" y="15" width="170" height="170" rx="15" fill="#fff6e4"/>
+        <path d="M60 9h80" stroke="#ff4363" stroke-width="9"/>
+        <g stroke="#fff5d9" stroke-linejoin="round">
+          <rect x="53" y="48" width="94" height="34" rx="9"/>
+          <path d="M19 48h33v36h48v33H19Z"/>
+          <path d="M19 118h61v30h33v34H49v-30H19ZM101 83h80v65h-33v-31h-47Z" fill="#75bafa"/>
+          <path d="M148 19h33v63h-33ZM114 149h67v33h-67Z" fill="#ffcd4d"/>
+        </g>
+      </svg>
+    </div>
     <canvas id="game-canvas" aria-label="Juicy Critter Jam. Tap a fruit block or drag it to a gate of the same color. Drag the sculpture to aim."></canvas>
     <canvas id="voxel-3d-canvas" aria-hidden="true"></canvas>
   </body>

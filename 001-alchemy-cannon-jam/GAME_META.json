@@ -4,12 +4,15 @@
   "cn_title": "鲜果萌宠3D体素炮",
   "genre": "3D 旋转解谜射击",
   "tagline": "360°转雕剥层，1格4弹狂轰解压",
-  "version": "v7.0",
+  "version": "v7.1",
   "levels": 50,
   "cover": "cover.jpg",
-  "status": "playtest_certified",
-  "playtest_score": 8.87,
+  "status": "dual_certified",
+  "playtest_status": "PLAYTEST_CERTIFIED",
+  "playtest_score": 8.89,
+  "open_beta_status": "OPEN_BETA_CERTIFIED",
+  "open_beta_score": 9.0,
   "created_at": "2026-12-28",
   "brief": "ideation/pitches/001-alchemy-cannon-jam/PITCH.md",
-  "verdict": "PLAYTEST_CERTIFIED"
+  "verdict": "APPROVED"
 }
