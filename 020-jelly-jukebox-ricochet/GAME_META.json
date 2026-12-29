@@ -5,16 +5,23 @@
   "created_at": "2026-12-29",
   "brief": "ideation/pitches/020-jelly-jukebox-ricochet/PITCH.md",
   "verdict": "PLAYTEST_CERTIFIED",
-  "internal_playtest_score": 8.85,
-  "playtest_rounds": 3,
-  "bundle_kb": 120.09,
-  "bundle_bytes": 122976,
-  "playtest_score": 8.85,
+  "internal_playtest_score": 8.92,
+  "playtest_rounds": 1,
+  "bundle_kb": 124.25,
+  "bundle_bytes": 127230,
+  "playtest_score": 8.92,
   "live_url": "https://linjianghao.com/games/020-jelly-jukebox-ricochet/",
-  "updated_at": "2026-12-29T13:17:55Z",
+  "updated_at": "2026-12-29T18:21:42Z",
   "cover": "cover.jpg",
   "cn_title": "果冻唱机：千珠补钉",
   "genre": "弹射音画街机",
   "tagline": "弹珠绕背补星钉，连击爆碎果冻墙",
-  "levels": 50
+  "levels": 50,
+  "open_beta_score": 8.77,
+  "open_beta_verdict": "OPEN_BETA_CERTIFIED",
+  "open_beta_rounds": 2,
+  "time_to_first_dopamine_hit_ms": {
+    "desktop": 3409,
+    "mobile": 3816
+  }
 }

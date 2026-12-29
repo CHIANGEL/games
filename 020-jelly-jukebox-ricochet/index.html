@@ -6,8 +6,8 @@
     <meta name="theme-color" content="#152968">
     <link rel="icon" href="data:,">
     <title>Jelly Jukebox</title>
-    <script type="module" crossorigin src="./assets/index-CvLht_KU.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CNMsJVXY.css">
+    <script type="module" crossorigin src="./assets/index-CODvq9VT.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Ctxzk0Ry.css">
   </head>
   <body>
     <main id="app">
@@ -24,11 +24,14 @@
         <section class="panel small" role="dialog" aria-labelledby="verdict">
           <div id="disc"></div>
           <h1 id="verdict"></h1>
-          <div id="stars"></div>
+          <canvas id="poster" width="960" height="540" role="img"></canvas>
           <p id="summary"></p>
           <p id="tip" hidden></p>
           <button id="advance"></button>
-          <button id="select" class="flat">Wave Select</button>
+          <div id="result-actions">
+            <button id="select" class="flat">Wave Select</button>
+            <button id="save-card" class="flat">Save Card ↓</button>
+          </div>
         </section>
       </div>
       <dialog id="rules" class="panel" aria-labelledby="how">
