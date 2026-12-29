@@ -5,13 +5,15 @@
   "created_at": "2026-12-29",
   "brief": "ideation/pitches/018-sky-tether-survivors/PITCH.md",
   "verdict": "PLAYTEST_CERTIFIED",
-  "playtest_score": 8.7,
-  "bundle_bytes": 219072,
+  "playtest_score": 8.84,
+  "bundle_bytes": 229150,
   "live_url": "https://linjianghao.com/games/018-sky-tether-survivors/",
-  "updated_at": "2026-12-29T13:32:22Z",
+  "updated_at": "2026-12-29T18:41:47Z",
   "cover": "cover.jpg",
   "cn_title": "追日滑翔：星锚割草",
   "genre": "360° 割草肉鸽",
   "tagline": "连锚弹射破重围，吸星进化超武",
-  "levels": 40
+  "levels": 40,
+  "open_beta_verdict": "OPEN_BETA_CERTIFIED",
+  "open_beta_score": 8.9
 }
