@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#5d321c" />
+    <title>Windup Camp</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='2' width='60' height='60' rx='15' fill='%23ff9e1c' stroke='%23653914' stroke-width='4'/%3E%3Cpath d='M19 16v1M45 16v1M19 32v1M45 32v1M19 48v1M45 48v1' stroke='white' stroke-width='10' stroke-linecap='round'/%3E%3C/svg%3E"
+    />
+    <script type="module" crossorigin src="./assets/index-COqAMb5j.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-D9M0_Drx.css">
+  </head>
+  <body>
+    <canvas id="game" aria-label="Windup Camp. Drag toys and a die into the pack. Press H for help."></canvas>
+    <dialog id="rules" aria-labelledby="heading">
+      <header>
+        <h1 id="heading">How to play</h1>
+        <button id="close" aria-label="Close">×</button>
+      </header>
+      <main>
+        <article>
+          <svg viewBox="0 0 154 69" aria-hidden="true">
+            <rect x="81" y="6" width="65" height="58" rx="8" fill="#ad6538" />
+            <path d="M113 6v58M81 35h65" />
+            <g fill="#ff8534">
+              <rect x="4" y="34" width="54" height="27" rx="6" />
+              <rect x="85" y="10" width="57" height="22" rx="5" />
+            </g>
+            <path d="M14 39h12v17H14zM26 43h23v9H26zM94 14h10v14H94zM104 17h27v8h-27z" fill="#fff2be" />
+            <path d="M27 28Q39 2 72 19M66 8l7 12-13 2" fill="none" stroke-width="5" />
+          </svg>
+          <h2>Pack your toys</h2>
+          <p>Drag or tap to pack. Stack identical toys to upgrade. Unpacked toys leave after each wave.</p>
+        </article>
+        <article>
+          <svg viewBox="0 0 154 69" aria-hidden="true">
+            <rect x="57" y="14" width="40" height="40" rx="8" fill="#ffbe25" />
+            <path fill="#58b6f9" d="M4 21h23v27H4zM127 21h23v27h-23z" />
+            <path fill="#ffdf26" d="M57 29H44v-6L30 34l14 11v-6h13zM97 29h13v-6l14 11-14 11v-6H97z" />
+            <path d="M68 24v1m18-1v1M68 34v1m18-1v1M68 44v1m18-1v1" stroke="#fffef3" stroke-width="7" />
+          </svg>
+          <h2>Pick a die</h2>
+          <p>
+            Aim arrows at toys for speed, critical hits or splash. More dots hit harder. Link two dice on rank 3
+            for resonance.
+          </p>
+        </article>
+        <article>
+          <svg viewBox="0 0 154 69" aria-hidden="true">
+            <path d="M9 17l21-9 21 9v17Q49 49 30 59 11 49 9 34z" fill="#ffcd2a" />
+            <path d="M83 8L61 37h12l-6 23 25-33H79z" fill="#be86ff" />
+            <path d="M124 13v43m-19-33 38 22m0-22-38 22" stroke="#1897c7" stroke-width="8" />
+          </svg>
+          <h2>Build a defense</h2>
+          <p>Shields block hits. Coils zap groups. Frost slows bugs. Magnets earn coins for shop toys.</p>
+        </article>
+        <article>
+          <svg viewBox="0 0 154 69" aria-hidden="true">
+            <path d="M5 53Q9 15 32 18 54 16 59 53Z" fill="#c37aef" />
+            <path d="M31 18V7m0 0Q19-3 20 7q1 8 11 0 11-9 11 0t-11 0" fill="#ffda44" />
+            <circle cx="25" cy="35" r="5" fill="white" />
+            <circle cx="42" cy="35" r="5" fill="white" />
+            <path d="M62 51h25l-8-9m8 9-8 8" fill="none" stroke-width="4" />
+            <path d="M92 56l27-43 30 43z" fill="#629bff" />
+            <path d="M111 56l9-25 10 25z" fill="#713b26" />
+            <path d="M81 18C65-2 44 19 81 38 118 17 97-2 81 18Z" fill="#ff4145" />
+          </svg>
+          <h2>Last 8 waves</h2>
+          <p>
+            Tap FIGHT! Toys fire automatically. Escapes and spit cost hearts. Bosses bypass shields. Lose all
+            hearts and retry.
+          </p>
+        </article>
+      </main>
+      <footer>
+        <button id="replay">Replay Tutorial</button><button id="restart">Restart level</button
+        ><button id="resume">Resume</button>
+      </footer>
+    </dialog>
+  </body>
+</html>

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#168cff"/>
+  <title>Amber Sand Gulp</title>
+  <link rel="icon" href="data:,"/>
+  <script type="module" crossorigin src="./assets/index-pbhO054v.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DWOGD7Fa.css">
+</head>
+<body>
+  <svg aria-hidden="true" class="library" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="gold" x2=".3" y2="1"><stop stop-color="#fff8aa"/><stop offset=".5" stop-color="#ffce36"/><stop offset="1" stop-color="#ff8512"/></linearGradient>
+      <radialGradient id="pearl" cx=".3" cy=".25" r=".75"><stop stop-color="#fff"/><stop offset=".6" stop-color="#fff6df"/><stop offset="1" stop-color="#b9948c"/></radialGradient>
+      <radialGradient id="amber" cx=".3" cy=".23" r=".8"><stop stop-color="#ffe866"/><stop offset=".58" stop-color="#ffa211"/><stop offset="1" stop-color="#d54e08"/></radialGradient>
+      <symbol id="sun" viewBox="0 0 36 36"><path d="M18 2 Q20 2 24 11 L33 13 Q36 14 33 18 L27 24 L28 32 Q28 35 24 33 L18 30 L10 34 Q7 35 7 31 L8 24 L2 18 Q0 14 4 13 L12 11 Q16 2 18 2Z" fill="url(#gold)" stroke="#a85219" stroke-width="2"/><path d="m15 12 3-6m-6 9-6 1" stroke="#fffbc7" stroke-width="3" stroke-linecap="round"/></symbol>
+      <symbol id="orb" viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="url(#amber)" stroke="#ae5418" stroke-width="1.8"/><path d="M3 12 Q9 26 26 24 L29 19 Q14 22 4 8Z" fill="#ffdb4b"/><ellipse cx="12" cy="8" rx="5" ry="2.6" fill="#fff5cc"/></symbol>
+      <symbol id="big" viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="#16b7b6" stroke="#126982" stroke-width="2"/><path d="M3 12 Q9 26 26 24 L29 19 Q14 22 4 8Z" fill="#acffcd"/><circle cx="11" cy="9" r="4" fill="#fff"/></symbol>
+      <symbol id="shell" viewBox="0 0 32 36"><path d="M16 2 C29 2 39 34 16 34 C-7 34 4 2 16 2" fill="#ffe5ac" stroke="#964718" stroke-width="2.4"/><path d="M7 11 Q11 9 16 13 T26 12 M4 20 Q10 17 15 22 T29 21 M8 28 Q11 26 16 30 T26 28" fill="none" stroke="#d98942" stroke-width="4"/><ellipse cx="12" cy="8" rx="2" ry="4" fill="#fff"/></symbol>
+      <symbol id="energy" viewBox="0 0 42 42"><circle cx="21" cy="21" r="18" stroke="#58efff" stroke-width="2" fill="#6834bc"/><circle cx="21" cy="21" r="14" stroke="#ffeb59" stroke-width="4" fill="#4b2074"/><circle cx="21" cy="21" r="14" stroke="#fff5bc" stroke-width="2" fill="none"/></symbol>
+      <symbol id="pointer" viewBox="0 0 28 38"><path d="M8 19 V4 Q11 -2 14 4 V13 Q17 11 19 15 Q22 14 23 17 Q31 18 23 34 H9 L2 21 Q1 15 8 19Z" fill="#fff" stroke="#874521" stroke-width="2"/></symbol>
+    </defs>
+  </svg>
+  <canvas id="game-canvas" aria-label="Drag through sand to feed the pterosaur"></canvas>
+  <header>
+    <button id="levels" title="Level select"><svg><use href="#sun"/></svg>LV <span id="level">1</span></button>
+    <div class="progress">
+      <div class="track"><div id="fill"></div><b id="count">0/10</b><svg><use id="goal" href="#orb"/></svg></div>
+      <span id="size">SIZE Lv.1</span>
+    </div>
+    <button id="help" aria-label="How to play">?</button>
+  </header>
+  <div id="guide" hidden><strong id="tip"></strong><button id="skip">Skip</button></div>
+  <div id="timer" hidden></div>
+  <nav>
+    <button id="sound" title="Sound" aria-label="Sound"><svg viewBox="0 0 32 32"><path d="M4 12 H9 L16 5 V27 L9 20 H4Z" fill="currentColor"/><path d="M21 11 Q26 16 21 21 M25 6 Q34 16 25 26"/></svg></button>
+    <button id="buzz" title="Vibration" aria-label="Vibration"><svg viewBox="0 0 32 32"><rect x="10" y="5" width="12" height="22" rx="3"/><path d="M5 10 Q2 16 5 22 M27 10 Q30 16 27 22 M15 23 H17"/></svg></button>
+    <span></span>
+    <button id="hint" title="Show a hint" aria-label="Hint"><svg viewBox="0 0 32 32"><path d="M12 22 C12 17 7 17 7 11 A9 9 0 1 1 25 11 C25 17 20 18 20 22Z" fill="#ffd353"/><path d="M14 27 H18 M16 21 V15 M13 13 L16 16 L19 13"/></svg></button>
+    <button id="undo" title="Undo last dig" aria-label="Undo"><svg viewBox="0 0 32 32"><path d="M11 5 L4 12 L11 19 M5 12 H19 C31 12 30 26 21 26 H15"/></svg></button>
+    <button id="retry" title="Restart level" aria-label="Restart"><svg viewBox="0 0 32 32"><path d="M7 11 A11 11 0 1 1 6 21 M6 4 V12 H14"/></svg></button>
+  </nav>
+
+  <dialog id="rules">
+    <div class="panel">
+      <button class="close" aria-label="Close rules">×</button>
+      <h1>How to play</h1>
+      <div class="cards">
+        <article>
+          <svg viewBox="0 0 154 68"><path d="M0 0H154V68H0" fill="#ffba46"/><path d="M27 0 C26 38 116 29 116 68" fill="none" stroke="#bb6622" stroke-width="33"/><path d="M28 0 C26 38 116 29 116 68" fill="none" stroke="#fffacb" stroke-width="3" stroke-dasharray="4 5"/>
+            <use href="#orb" x="18" y="1" width="21" height="21"/><use href="#orb" x="35" y="16" width="22" height="22"/><circle cx="67" cy="34" r="10" fill="url(#pearl)"/><use href="#pointer" x="86" y="34" width="29" height="35"/></svg>
+          <b>Dig a slope</b><p>Drag gold through white pearls to light them.</p>
+        </article>
+        <article>
+          <svg viewBox="0 0 154 68"><use href="#orb" x="5" y="9" width="23" height="23"/><use href="#big" x="51" y="5" width="29" height="29"/><use href="#shell" x="106" width="36" height="38"/><use href="#energy" x="5" y="38" width="23" height="23"/><use href="#energy" x="50" y="32" width="31" height="33"/><use href="#energy" x="104" y="30" width="40" height="40"/><path d="M29 38h15l-5-5m5 5-5 5m47-5h14l-5-5m5 5-5 5" stroke="#fff" fill="none" stroke-width="3"/></svg>
+          <b>Grow the ring</b><p>Fill the bar in order. Save every egg for last!</p>
+        </article>
+        <article>
+          <svg viewBox="0 0 154 68"><path d="M17 31L26 15L43 13L55 31L46 50L22 49Z" fill="#f35848" stroke="#a63829" stroke-width="3"/><path d="M23 30L29 20L38 18" fill="none" stroke="#ffa697" stroke-width="5"/><circle cx="111" cy="34" r="26" fill="#48234e" stroke="#fe6937" stroke-width="4"/><path d="M92 43l7-21 6 21 7-28 6 28 6-21 6 21Z" fill="#ffc189"/><path d="M75 2L50 24L69 56" stroke="white" stroke-width="3" stroke-dasharray="4 3" fill="none"/></svg>
+          <b>Dodge pits</b><p>Coral bounces. Avoid tides and spikes. Plug lava with stone.</p>
+        </article>
+        <article>
+          <svg viewBox="0 0 154 68"><g fill="#ff6551" stroke="#a6392e" stroke-width="1.6"><path d="M29 33 L19 8 L32 6 L35 29 L56 18 L60 30 L36 35 L51 56 L36 60 L32 39 L10 49 L7 36Z"/><circle fill="#fff78a" cx="32" cy="34" r="6"/></g><g fill="none" stroke-width="4"><circle cx="92" cy="34" r="21" stroke="#ff5765"/><circle cx="92" cy="34" r="17" stroke="#ffdf45"/><circle cx="92" cy="34" r="13" stroke="#62f992"/></g><use href="#orb" x="54" y="25" width="18" height="18"/><use href="#orb" x="119" y="8" width="24" height="24"/><use href="#orb" x="119" y="36" width="24" height="24"/></svg>
+          <b>Boost your haul</b><p>Feeding opens gates. Rainbows double pearls. Beat the clock!</p>
+        </article>
+      </div>
+      <footer><button id="replay">Replay Tutorial</button><button id="resume" class="primary">Resume</button></footer>
+    </div>
+  </dialog>
+  <dialog id="atlas"><div class="panel"><button class="close" aria-label="Close levels">×</button><h1>Sunny Fossil Bay</h1><div id="map"></div><button class="primary close-map">Resume</button></div></dialog>
+  <dialog id="result"><div class="panel">
+    <div id="stars"></div><h1 id="result-title"></h1><p id="tally"></p>
+    <footer><button id="again">Retry</button><button id="next" class="primary">Next level</button></footer>
+  </div></dialog>
+</body>
+</html>
