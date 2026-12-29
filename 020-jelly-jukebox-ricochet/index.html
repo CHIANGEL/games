@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#152968">
+    <link rel="icon" href="data:,">
+    <title>Jelly Jukebox</title>
+    <script type="module" crossorigin src="./assets/index-Z_9Zz9Nt.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-9T8_7JOg.css">
+  </head>
+  <body>
+    <main id="app">
+      <canvas id="game-canvas" aria-label="Jelly Jukebox. Tap to shoot or pull back to aim."></canvas>
+      <nav aria-label="Game controls">
+        <button id="help" aria-label="How to play">?</button>
+        <button id="wave" aria-label="Select wave">Wave</button>
+        <button id="sound" aria-label="Mute sound">Sound</button>
+        <button id="skip">Skip</button>
+        <button id="menu" aria-label="Waves and settings">Menu</button>
+        <button id="retry" aria-label="Restart wave">Restart</button>
+      </nav>
+      <div id="result" hidden>
+        <section class="panel small" role="dialog" aria-labelledby="verdict">
+          <div id="disc"></div>
+          <h1 id="verdict"></h1>
+          <div id="stars"></div>
+          <p id="summary"></p>
+          <button id="advance"></button>
+          <button id="select" class="flat">Wave Select</button>
+        </section>
+      </div>
+      <dialog id="rules" class="panel" aria-labelledby="how">
+        <button class="close" aria-label="Resume game">×</button>
+        <h1 id="how">How to Play</h1>
+        <div class="cards">
+          <article>
+            <svg viewBox="0 0 156 78" aria-hidden="true">
+              <path d="M25 53 102 9 133 40" fill="none" stroke="#fff9de" stroke-width="4" stroke-dasharray="6 5"/>
+              <path d="M19 58 49 41" stroke="#775222" stroke-width="23"/>
+              <path d="M19 58 49 41" stroke="#ffd35e" stroke-width="18"/>
+              <path d="M19 56 48 39" stroke="white" stroke-width="5"/>
+              <circle cx="23" cy="55" r="14" fill="#f99d18" stroke="#ffe99c" stroke-width="4"/>
+              <circle cx="68" cy="28" r="9" fill="#ffad20" stroke="#ffec99" stroke-width="3"/>
+              <path d="M112 41 82 65 M83 48 82 65 98 65" fill="none" stroke="#ffe269" stroke-linecap="round" stroke-width="6"/>
+            </svg>
+            <h2>Aim &amp; fire</h2>
+            Pull down and release, or tap a target. Hold during flight to speed up.
+          </article>
+          <article>
+            <svg viewBox="0 0 156 78" aria-hidden="true">
+              <rect x="18" y="8" width="46" height="46" rx="11" fill="#ff489c" stroke="#ff95c6" stroke-width="4"/>
+              <text x="41" y="42">3</text>
+              <path d="M74 31H88M81 23 90 31 81 39" fill="none" stroke="white" stroke-width="4"/>
+              <rect x="98" y="8" width="46" height="46" rx="11" fill="#ff9617" stroke="#ffcd69" stroke-width="4"/>
+              <text x="121" y="42">2</text>
+              <path d="M8 68H148" stroke="#ff9098" stroke-width="4" stroke-dasharray="10 6"/>
+            </svg>
+            <h2>Beat the line</h2>
+            Each hit lowers a number. Clear all jellies before they reach the line.
+          </article>
+          <article>
+            <svg viewBox="0 0 156 78" aria-hidden="true">
+              <defs>
+                <path id="pin" d="M0 -23 7 -8 23 -6 11 6 15 22 0 14 -15 22 -11 6 -23 -6 -7 -8Z" stroke-linejoin="round" stroke-width="3"/>
+                <linearGradient id="rain"><stop stop-color="#58fba5"/><stop offset=".4" stop-color="#fff378"/><stop offset=".8" stop-color="#fb5ac9"/><stop offset="1" stop-color="#82cdff"/></linearGradient>
+              </defs>
+              <use href="#pin" x="28" y="39" fill="none" stroke="#bad0ff"/>
+              <use href="#pin" x="78" y="39" fill="url(#rain)" stroke="white"/>
+              <use href="#pin" x="128" y="39" fill="#ffbd26" stroke="#fff099"/>
+            </svg>
+            <h2>Power stars</h2>
+            Gold gives 2× damage this shot, then fades. Hit a rainbow to refill stars.
+          </article>
+          <article>
+            <svg viewBox="0 0 156 78" aria-hidden="true">
+              <rect x="5" y="16" width="44" height="44" rx="10" fill="#8749fa" stroke="#f3d9ff" stroke-width="3"/>
+              <circle cx="77" cy="38" r="23" fill="#152358" stroke="#ffcf51" stroke-width="3"/>
+              <circle cx="77" cy="38" r="11" fill="#ff4887"/>
+              <path d="M21 46V25L35 22V42 M114 47V20L128 26" stroke="white" stroke-width="4" fill="none"/>
+              <path d="M21 46h-2 M35 42h-2M114 47h-2" stroke="white" stroke-width="11" stroke-linecap="round"/>
+              <text x="133" y="61" style="font-size:22px">+3</text>
+            </svg>
+            <h2>Track targets</h2>
+            Notes add 3 balls. Later, break purple keys or records within limited shots.
+          </article>
+        </div>
+        <p class="tip">Lightning clears a row. Use 2× to crack ice.</p>
+        <div class="pair">
+          <button id="replay" class="flat">Replay Tutorial</button>
+          <button id="resume">Resume</button>
+        </div>
+      </dialog>
+      <dialog id="waves" class="panel small" aria-labelledby="pick">
+        <button class="close" aria-label="Resume game">×</button>
+        <h1 id="pick">Wave Select</h1>
+        <div id="grid"></div>
+        <button id="endless">Endless Jukebox</button>
+        <p id="best"></p>
+        <div class="pair">
+          <button class="flat" id="haptics"></button>
+          <button class="flat" id="volume"></button>
+        </div>
+      </dialog>
+    </main>
+  </body>
+</html>
