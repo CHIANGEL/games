@@ -19,7 +19,7 @@
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     [hidden] { display: none !important; }
-    body, html, #app, canvas, #hud {
+    body, html, #app, #game-canvas, #hud {
       margin: 0; width: 100%; height: 100%; overflow: hidden;
     }
     body {
@@ -27,14 +27,15 @@
       user-select: none; -webkit-user-select: none; overscroll-behavior: none;
       font-family: system-ui, sans-serif;
     }
-    body, #app, #hud, canvas, .library { position: absolute; inset: 0; }
-    canvas { display: block; touch-action: none; }
+    body, #app, #hud, #game-canvas, .library { position: absolute; inset: 0; }
+    #game-canvas { display: block; touch-action: none; }
     #hud, svg { pointer-events: none; }
+    #hud[inert] :is(.launch, nav) { opacity: .001; }
     button {
       appearance: none; padding: 0; margin: 0; position: relative; color: inherit;
       font: inherit; border: 0; display: inline-flex; align-items: center; justify-content: center;
       cursor: pointer; pointer-events: auto; touch-action: manipulation;
-      transition: transform .1s, filter .12s;
+      transition: transform .1s;
     }
     button:disabled { cursor: default; }
     button:focus-visible { outline: 3px solid white; outline-offset: 3px; }
@@ -115,30 +116,34 @@
     #btn-play .icon { width: 1.05em; }
     #btn-play .copy { filter: drop-shadow(0 2px #ffea7a); }
 
-    /* The second row always reserves space for the moving buggy and flag. */
+    /* Two fixed rows leave the vanishing point clear. */
+    #driving {
+      --row: 42px; --gap: 8px;
+      --callout: calc(var(--top) + var(--row) * 2 + var(--gap) + 14px);
+    }
+    #driving[inert], [data-screen=rules] #driving { opacity: 0; }
+    #driving[inert] *, #driving[inert] ::before, #driving[inert] ::after { animation-play-state: paused; }
     #dash {
-      display: grid; position: absolute; top: var(--top);
-      left: calc(var(--edge) + env(safe-area-inset-left));
-      grid-template-columns: minmax(0,.86fr) minmax(0,1.14fr) 109px; gap: 11px 9px; width: 467px;
-      grid-template-areas: "level weapon armor" "track track score";
+      display: grid; position: absolute; top: var(--top); gap: var(--gap);
+      left: calc(var(--edge) + env(safe-area-inset-left)); width: 500px;
+      grid-template-columns: 154px 80px 1fr 106px; grid-template-rows: repeat(2, var(--row));
+      grid-template-areas: "level armor track score" "loadout loadout loadout loadout";
     }
-    .pill {
-      display: flex; justify-content: center; align-items: center; min-width: 0;
-      height: 48px; border: 2.6px solid var(--ink); border-radius: 28px;
-      background: linear-gradient(#fff6dded, #ffdeb1ef 49%, #e4ac75ef 51%, #fbd5a7f2);
+    .pill, #drive {
+      display: flex; justify-content: center; align-items: center;
+      border: 2px solid var(--ink); border-radius: 24px; min-width: 0;
+      background: linear-gradient(#fff6ddf7, #ffdeb1f7 49%, #e4ac75f5 51%, #fbd5a7fa);
       box-shadow: inset 0 0 0 2px #fffce6ad, inset 0 -3px 0 #b76c36a3,
-        0 2px 0 #592912, 0 5px 5px #341a1645;
-      font-size: 18px; text-shadow: 0 2px #ffffff;
+        0 2px 0 #592912, 0 4px #341a1645;
+      font-size: 15px;
     }
-    #btn-select { grid-area: level; padding: 0 13px 0 0; gap: 9px; }
-    #btn-select i, #weapon i {
-      width: 46px; height: 46px; display: grid; place-items: center;
-      border: 2px solid var(--ink); border-radius: 50%; background: linear-gradient(150deg, #fff6ba, #e49650);
-      flex: none; margin-left: -2px; box-shadow: inset 0 0 0 2px #fff5cdab;
-    }
-    #btn-select .icon { width: 84%; height: 84%; filter: drop-shadow(0 2px #ad551f); }
-    #btn-select.special { gap: 5px; padding: 0 7px 0 10px; }
-    #btn-select.special i { display: none; }
+    .counter { display: flex; overflow: hidden; height: 1.125em; flex: none; }
+    .counter svg { transform: translateY(-100%); height: 1000%; width: .75em; fill: currentColor; }
+    #btn-select { grid-area: level; gap: 7px; padding: 0 10px; }
+    #btn-select.special { gap: 4px; padding: 0 5px; }
+    #btn-select.special .caret { display: none; }
+    .caret { border: 5px solid transparent; border-top: 7px solid currentColor; margin-top: 7px; }
+    #level { min-width: 0; display: flex; }
     #flow-badge { display: flex; min-width: 0; flex: none; }
     .flow-tag {
       display: inline-flex; align-items: center; justify-content: center; gap: 3px;
@@ -150,138 +155,220 @@
     .flow-tag.relief { background: linear-gradient(#009a66, #005943); border-color: #003e2e; }
     .flow-tag.boss { background: var(--gold); color: #462315; }
     #btn-select .flow-tag .icon, .flow-tag .icon { width: 1.3em; height: 1.3em; filter: none; }
-    #level, #points, #ammo, #step, #instruction { min-width: 0; display: flex; }
-    .badge, #instruction { display: flex; align-items: center; gap: .32em; min-width: 0; }
-    .endless .badge { flex-direction: column; font-size: 13px; gap: 1px; }
-    #instruction i { display: flex; }
-    .caret { border: 5px solid transparent; border-top: 7px solid currentColor; margin-top: 7px; }
-    #weapon {
-      grid-area: weapon; padding-right: 14px; gap: 8px; justify-content: start;
-      background: linear-gradient(#fff8eced, #ddebdef7 48%, #a9c8ddf2 51%, #ddecf4ed);
-    }
-    #weapon i { background: linear-gradient(#fff9e6, #b0bcc9); }
-    .weapon-tier { display: flex; align-items: center; gap: inherit; min-width: 0; width: 100%; }
-    .weapon-tier[hidden] { display: none; }
-    #weapon .icon { width: 100%; height: 100%; }
-    #weapon.evolved .icon { animation: upgrade .6s ease-out; }
-    #armor { grid-area: armor; padding: 0 10px; }
-    #armor .icon { width: 36px; height: 36px; }
-    #armor .icon:has([href="#broken"]) { animation: crack .35s ease-out; }
-    #progress { grid-area: track; padding: 0 29px; height: 43px; }
+    #armor { grid-area: armor; }
+    #armor span { display: grid; min-width: 0; }
+    #armor .icon { transform: rotate(0); width: 34px; max-width: 100%; height: 34px; grid-area: 1/1; }
+    #armor span:not(.lost) .icon:last-child, #armor span.lost .icon:first-child { visibility: hidden; }
+    #armor .lost .icon:last-child { animation: crack .35s ease-out; }
+    #progress { grid-area: track; padding: 0 21px; }
     .track {
-      width: 100%; height: 14px; border: 2px solid #352331; border-radius: 12px;
-      background: #303449; box-shadow: inset 0 2px 3px #100f29bf, 0 1px 0 white;
-      position: relative; margin-top: 5px;
+      width: 100%; height: 12px; border: 2px solid #352331; border-radius: 12px;
+      background: #303449; box-shadow: inset 0 2px #100f29bf, 0 1px 0 white;
+      position: relative; margin-top: 4px;
     }
     #distance {
       height: 100%; border-radius: 10px; transform-origin: left; will-change: transform;
       background: linear-gradient(#b6fbff, #46dfff 35%, #1399e9);
     }
     .track .icon {
-      width: 39px; height: 39px; position: absolute; right: 0; top: 50%;
+      width: 31px; height: 31px; position: absolute; right: 0; top: 50%;
       transform: translate(50%, -63%); filter: drop-shadow(0 1px 0 #ffffffc2);
     }
     #track-car { position: absolute; inset: 0; z-index: 1; will-change: transform; }
-    #track-car .icon { width: 49px; height: 49px; transform: translate(43%, -54%); }
-    #score { grid-area: score; min-width: 109px; height: 43px; padding: 1px 12px 2px; flex-direction: column; gap: 2px; }
-    #score > div { display: flex; align-items: center; gap: 6px; font-size: 12px; max-width: 100%; }
-    #points { font-size: 17px; }
-    #combo {
-      color: #6d240d; font-size: 10px; display: flex; max-width: 100%;
-      padding: 1px 6px; border-radius: 12px; background: #ffdf40; box-shadow: 0 0 10px #ff9d00;
+    #track-car .icon { width: 38px; height: 38px; transform: translate(43%, -54%); }
+    #score {
+      grid-area: score; flex-direction: column; align-items: end; padding: 0 12px;
+      color: #fff8d2; background: linear-gradient(#593323, #2b1b1d);
+    }
+    #points { font-size: 13px; transform: translateY(5px); }
+    #combo { display: flex; will-change: opacity; font-size: 9px; color: #ffdb54; opacity: 0; }
+    #combo.live { opacity: 1; }
+    #score:has(.live) #points { transform: translateY(0); }
+    #loadout {
+      grid-area: loadout; display: grid; grid-template-columns: minmax(0,1.45fr) .65fr 1fr; gap: var(--gap);
+    }
+    #weapon { position: relative; background: linear-gradient(#fff8ec, #ddebde 48%, #a9c8dd 51%, #ddecf4); }
+    .weapon-tier {
+      position: absolute; inset: 0; padding-right: 12px; display: flex; align-items: center; gap: 7px;
+      opacity: 0; will-change: opacity;
+    }
+    .weapon-tier.current { opacity: 1; }
+    .weapon-tier i {
+      display: grid; flex: none; place-items: center; width: var(--row); height: var(--row);
+      border: 2px solid var(--ink); border-radius: 50%; background: linear-gradient(#fff9e6, #b0bcc9);
+      margin-left: -2px; box-shadow: inset 0 0 0 2px #fff5cdab;
+    }
+    #weapon .icon { transform: scale(1); width: 100%; height: 100%; }
+    #weapon.evolved .current .icon { animation: upgrade .6s ease-out; }
+    #power { background: var(--gold); padding: 0 7px; }
+    #drive { position: relative; flex-direction: column; gap: 4px; background: #172433f5; color: #85f7ff; padding: 0 9px; }
+    .drive-label { display: grid; width: 100%; font-size: 12px; }
+    .drive-label .copy { grid-area: 1/1; will-change: transform, opacity; }
+    .drive-label .copy:last-child, .fever .drive-label .copy:first-child { opacity: 0; }
+    .gauge { border-radius: 6px; width: 100%; height: 6px; background: #050c16; overflow: hidden; }
+    #charge {
+      display: block; height: 100%; border-radius: inherit; background: linear-gradient(#bcfffe, #00c5fb);
+      transform-origin: left; will-change: transform;
+    }
+    /* Crossfade the meter's two painted states without recoloring the SVG. */
+    #drive::before, #charge::before {
+      content: ""; position: absolute; inset: 0; border-radius: inherit;
+      opacity: 0; will-change: opacity; background: var(--gold);
+    }
+    #drive::before { inset: -2px; background: #4a1a0b; border: 2px solid #ffce26; }
+    .drive-label, .gauge, #charge { position: relative; }
+    .drive-label .copy:last-child { color: #fff3ad; }
+    .fever #drive::before, .fever #charge::before { opacity: 1; }
+    .fever .drive-label .copy:last-child { opacity: 1; animation: surge .46s ease-in-out infinite alternate; }
+    /* Composite only the four narrow strips. The playfield stays transparent. */
+    #fever-glow i {
+      position: absolute; opacity: 0; will-change: opacity;
+      background: linear-gradient(var(--inward), #fff27d, #ffcb21c9 13%, #ff94006b 46%, #ff940000);
+    }
+    #fever-glow i:nth-child(1) { inset: 0 0 auto; height: 44px; --inward: to bottom; }
+    #fever-glow i:nth-child(2) { inset: auto 0 0; height: 44px; --inward: to top; }
+    #fever-glow i:nth-child(3) { inset: 0 auto 0 0; width: 44px; --inward: to right; }
+    #fever-glow i:nth-child(4) { inset: 0 0 0 auto; width: 44px; --inward: to left; }
+    .fever #fever-glow i { opacity: .75; animation: brighten .46s ease-in-out infinite alternate; }
+
+    /* Steering feedback passes through to the full-screen canvas. */
+    #slide-rail {
+      position: absolute; bottom: calc(11px + env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%);
+      width: min(86vw, 344px); padding: 6px 13px 11px; border-radius: 24px; font-size: 13px;
+      background: #0e142bc2; box-shadow: inset 0 0 0 1px #fff8c480; color: #fff;
+      opacity: 0; transition: opacity .55s; pointer-events: none;
+    }
+    #slide-rail.live { opacity: .93; }
+    #slide-rail.live.subtle { opacity: .32; }
+    #slide-rail > div:first-child { display: flex; justify-content: space-between; gap: 5px; align-items: center; }
+    #slide-rail .icon { color: #ffdb4d; }
+    #slide-rail .icon:last-child { transform: scaleX(-1); }
+    .slide-track { height: 3px; margin: 4px 13% 0; border-radius: 4px; background: #ffffff65; }
+    #puck {
+      display: grid; width: 50%; height: 100%; margin: auto; place-items: center;
+      transition: transform .13s cubic-bezier(.18,.75,.3,1);
+    }
+    #puck::before {
+      content: ""; width: 23px; height: 7px; margin-top: -2px; border-radius: 6px;
+      background: white; box-shadow: 0 0 0 2px #4befff, 0 0 0 4px #2edaff70;
     }
 
-    .deck {
-      position: absolute; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom)); transform: translateX(-50%);
-      display: flex; align-items: center; gap: 14px;
+    /* Move the cutout with the camera. Solid-color veil quads avoid huge 150vmax box-shadow layers. */
+    #tutorial { pointer-events: none; will-change: opacity; }
+    #tutorial:not(.live) { opacity: 0; }
+    #tutorial:not(.live) button { visibility: hidden; }
+    #tutorial:not(.live) *, #tutorial:not(.live) ::before, #tutorial:not(.live) ::after,
+    [data-direction=hold] :is(.chevrons, .trail i) { animation-play-state: paused; }
+    .veil-layer {
+      position: absolute; inset: 0; opacity: 0; will-change: opacity;
     }
-    #tray {
-      position: relative; display: flex; gap: 14px; height: 56px; padding: 7px 20px;
-      align-items: center; justify-content: center; border-radius: 20px; color: #fff1b0;
-      border: 3px solid #ffcf64;
-      background: linear-gradient(#885129eb, #4d2612ed);
-      box-shadow: inset 0 2px 0 #ffe8a37a, 0 0 0 3px #351e12, 0 5px 0 #2f1a10, 0 0 20px #ffc24488;
+    .blocking .veil-layer { opacity: 1; }
+    .veil-bar {
+      position: absolute; top: 0; left: 0; width: 1px; height: 1px;
+      background: rgba(8, 12, 22, .56); transform-origin: 0 0; will-change: transform;
     }
-    #rounds { display: flex; gap: 5px; }
-    #rounds svg {
-      width: 20px; height: 36px; border-radius: 6px;
-      background: #311b12; box-shadow: inset 0 3px 3px #0009, 0 1px 1px #ffca5d;
+    .tutorial-spotlight {
+      position: absolute; top: -64px; left: -64px; width: 128px; height: 128px;
+      transform: translate(50vw, 50vh); will-change: transform;
     }
-    #rounds svg:not(.loaded) use { visibility: hidden; }
-    #rounds svg.loaded { filter: drop-shadow(0 0 3px #ffb91f80); }
-    #ammo { font-size: 20px; filter: drop-shadow(0 2px 0 #261015); }
-    #empty {
-      position: absolute; bottom: calc(100% + 9px); background: #a52611; color: #fff3b4;
-      border: 2px solid var(--ink); padding: 6px 9px; border-radius: 15px; width: max-content; font-size: 13px;
+    .spotlight-corners {
+      position: absolute; inset: 0; opacity: 0; will-change: opacity;
+      background: radial-gradient(circle closest-side, transparent 0 92%, rgba(8, 12, 22, .56) 98% 100%);
     }
-    #tray.dry { animation: dry .58s ease-in-out infinite alternate; }
-    .deck .coin { width: 54px; height: 54px; }
-    #btn-right .icon { transform: scaleX(-1); }
-    #btn-fire {
-      position: absolute; right: calc(var(--edge) + env(safe-area-inset-right)); bottom: var(--bottom);
-      flex-direction: column; width: 86px; height: 86px; font-size: 16px; gap: 1px;
-      border: 4px solid var(--ink);
+    .blocking .spotlight-corners { opacity: 1; }
+    .pulse-ring {
+      position: absolute; inset: 0; border-radius: 50%; border: 5px solid #fff29e;
+      background: radial-gradient(closest-side, transparent 75%, #ffb30066 93%, #ffb300);
+      animation: ring .34s ease-out infinite; will-change: transform, opacity;
     }
-    #btn-fire .icon { height: 50%; }
-    #btn-fire:active { transform: translateY(5px) scale(.9); }
-    .hint { animation: pulse .7s infinite alternate; }
-
-    /* Non-intercepting prompts. Only the skip button takes pointer input. */
+    .pulse-ring.cyan {
+      inset: -9px; border: 4px solid #86ffff;
+      background: radial-gradient(closest-side, transparent 80%, #00dfff52 92%, #00dfff); animation-delay: -.17s;
+    }
+    .gesture-coach {
+      --hand: clamp(53px, 10vh, 86px); --travel: clamp(52px, 15vw, 104px);
+      position: absolute; bottom: calc(66px + env(safe-area-inset-bottom)); left: 50%;
+      width: 0; height: var(--hand);
+      transform: translate(var(--offset, 0px), var(--lift, 0px)) scaleX(var(--direction, 1));
+    }
+    .coach-hand {
+      position: absolute; top: 0; width: var(--hand); height: var(--hand); left: calc(var(--hand) * -.36);
+      animation: glide 1.05s ease-in-out -.22s infinite; will-change: transform, opacity;
+    }
+    .trail {
+      position: absolute; top: 16%; left: calc(-1 * var(--travel)); width: calc(var(--travel) * 2);
+      height: 12px; border-radius: 10px; overflow: hidden; background: #180e20a8;
+    }
+    .trail i {
+      position: absolute; inset: 3px -20px; background: repeating-linear-gradient(90deg,#fff99d 0 12px, transparent 12px 20px);
+      animation: flow .27s linear infinite;
+    }
+    .gesture-coach > .chevrons, .lane-edge {
+      position: absolute; width: clamp(36px, 6vh, 54px);
+    }
+    .gesture-coach > .chevrons { left: calc(var(--travel) + 5px); top: -6%; animation: urge .34s ease-out infinite; }
+    .lane-edge { transform: translateX(0); right: var(--edge); top: 56%; width: clamp(38px, 7vw, 74px); }
+    .lane-edge .chevrons { width: 100%; animation: urge .34s ease-out infinite; }
+    [data-direction=left] .lane-edge { transform: translateX(calc(100% - 100vw + 2 * var(--edge))) scaleX(-1); }
+    [data-direction=left] .gesture-coach { --direction: -1; }
+    .hold {
+      display: flex; position: absolute; top: 26%; left: 43px; padding: 8px 12px; width: max-content;
+      background: #24162df2; border: 2px solid #ffdb36; color: #ffec66; border-radius: 20px;
+    }
+    [data-direction=hold] :is(.lane-edge, .trail, .gesture-coach > .chevrons),
+    #tutorial:not([data-direction=hold]) .hold { visibility: hidden; }
+    [data-direction=hold] .coach-hand { animation: press .5s ease-in-out alternate infinite; }
+    .gesture-coach::before, .gesture-coach::after {
+      content: ""; position: absolute; width: 42px; height: 42px; left: -24px; top: calc(16% - 24px);
+      border: 3px solid #fff57b; border-radius: 50%; background: radial-gradient(closest-side, transparent 65%, #ffb00085); animation: ring .6s infinite;
+    }
+    #tutorial:not([data-direction=hold]) .gesture-coach::before,
+    #tutorial:not([data-direction=hold]) .gesture-coach::after { visibility: hidden; animation-play-state: paused; }
+    [data-direction=hold] .gesture-coach::after { animation-delay: -.3s; border-color: #65fbff; }
     #coach, #boss, #crate-hint {
-      position: absolute; left: 50%; transform: translateX(-50%);
-      top: calc(var(--top) + 119px); gap: 10px; padding: 5px 6px;
-      background: linear-gradient(#fff7cf, #ffdc94);
-      width: max-content; max-width: 96%; height: 54px; font-size: 15px;
+      position: absolute; left: 50%; transform: translateX(-50%); top: var(--callout);
+      display: flex; align-items: center; justify-content: center; min-width: 0; width: max-content;
+      max-width: calc(100% - 18px); border-radius: 21px; gap: 10px;
+      background: linear-gradient(#35233b, #15142a); color: #fff; border: 3px solid #ffdf55;
+      box-shadow: 0 0 0 3px #301925, 0 6px 0 #241927, 0 9px #0c081c66;
     }
-    #crate-hint {
-      pointer-events: none; height: 40px; gap: 7px; padding: 0 14px 0 7px;
-      color: #fff2ad; background: linear-gradient(#794222, #45210f);
-      font-size: clamp(11px, 3.4vw, 15px); box-shadow: inset 0 0 0 2px #ffd462, 0 3px 5px #421b0d66;
+    #coach { padding: 7px 9px; width: 484px; }
+    #coach::before {
+      content: ""; position: absolute; inset: -4px; border: 3px solid #fff29c; border-radius: inherit;
+      outline: 3px solid #ffaf1799;
+      animation: brighten .34s ease-in-out infinite alternate; will-change: opacity;
     }
-    #crate-hint .icon { width: 34px; height: 34px; }
-    #step, #boss b {
-      border-radius: 20px; background: #7d371c; color: #fff8cc; padding: 8px; flex: none;
-    }
-    #hand { width: 57px; height: 40px; flex: none; }
-    .finger { animation: swipe 1.3s ease-in-out infinite alternate; }
+    #step { display: flex; flex: none; font-size: 14px; color: #341927; border-radius: 14px; padding: 9px; background: var(--gold); }
+    #step-count { width: 2.05em; height: 1.125em; }
+    .coach-copy { min-width: 0; flex: 1; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 6px; }
+    #instruction, #sub-hint { width: 100%; height: 1.125em; min-width: 0; }
+    #instruction { color: #fff28a; font-size: 17px; }
+    #sub-hint { font-size: 12px; max-width: 22em; }
     #btn-skip-tutorial {
-      min-height: 38px; padding: 0 12px; font-size: 13px; border-radius: 20px; flex: none;
+      min-height: 41px; padding: 0 13px; font-size: 13px; border-radius: 15px; flex: none;
       border-width: 2px; box-shadow: inset 0 0 0 2px #fff2c3, 0 2px #723b1f;
     }
-    #lanes div, #spotlight {
-      position: absolute; top: 0; left: 0; width: 0; height: 0;
+    #boss, #crate-hint { height: 44px; padding: 3px 12px 3px 4px; visibility: hidden; }
+    #crate-hint { font-size: 13px; }
+    #crate-hint.live, .boss-live #boss { visibility: visible; }
+    .boss-live #coach { transform: translate(-50%, 57px); }
+    #boss { background: linear-gradient(#9d1837, #491129); border-color: #ffb849; width: min(410px, 95%); }
+    #boss .icon, #crate-hint .icon { width: 36px; height: 36px; }
+    #boss-phase { display: flex; gap: 2px; }
+    #boss-phase .unused { visibility: hidden; }
+    #boss:not(.weak) #boss-health { transform: translate(-13%, 24%) scaleX(1.28); }
+    #boss:not(.weak) #boss-aim { visibility: hidden; }
+    #boss-phase em { display: flex; background: #2e0d1a; color: #ffca98; border-radius: 6px; padding: 4px; font-size: 10px; }
+    #boss-phase em.lit { color: var(--ink); background: var(--gold); }
+    #boss-health { transform: translate(0); display: grid; grid-template-columns: minmax(0, 1fr); gap: 3px; flex: 1; min-width: 0; }
+    #boss-health div { background: #260c1f; border-radius: 7px; padding: 2px; }
+    #boss-health i {
+      display: block; height: 10px; background: linear-gradient(#fff496, #ff8336, #ff3917);
+      border-radius: inherit; transform: scaleX(1); transform-origin: left; will-change: transform;
     }
-    #lanes .icon {
-      position: absolute; width: 40px; height: 40px; top: -20px; left: -20px;
-      color: #fff8dcb0; filter: drop-shadow(0 2px 2px #27110d99);
-    }
-    #lanes .guide .icon {
-      color: #fff991; filter: drop-shadow(0 0 5px #ff8700) drop-shadow(0 2px 1px #61310c);
-      animation: nudge .7s ease-in-out infinite alternate;
-    }
-    #spotlight svg { position: absolute; }
-    #spotlight .reticle {
-      width: 84px; height: 84px; left: -42px; top: -42px;
-      filter: drop-shadow(0 0 3px #ff7900) drop-shadow(0 0 7px #ffb700);
-      animation: lock .85s ease-in-out infinite alternate;
-    }
-    #spotlight .marker {
-      width: 48px; height: 53px; left: -24px; bottom: 2px; filter: drop-shadow(0 0 8px #ffe837);
-      animation: point .55s ease-in-out infinite alternate;
-    }
-    [data-target=evo_gate] .reticle, #spotlight:not([data-target=evo_gate]) .marker { display: none; }
-    [data-target=barricade] .reticle path { display: none; }
-    #boss { padding: 4px 10px; }
-    #boss .icon { width: 38px; height: 38px; }
-    #boss-phase, #boss-call { display: flex; align-items: center; flex-direction: column; min-width: 0; gap: 3px; }
-    #boss-phase { flex: none; font-size: .86em; }
-    #boss-phase > span:last-child { display: flex; gap: 3px; }
-    #boss-phase em { border: 1px solid #65220e; width: 11px; height: 7px; border-radius: 2px; background: #572114; }
-    #boss-phase em.lit { background: #ffe763; box-shadow: inset 0 1px #fffedc; }
-    #boss-prompt, #boss-aim { display: flex; min-width: 0; max-width: 100%; }
-    #boss-aim { background: #4d1f0a; color: #fff79c; border-radius: 10px; font-size: .86em; padding: 2px 9px; }
-    #boss div { width: 100px; background: #491c14; border-radius: 10px; padding: 3px; }
-    #boss i { display: block; height: 12px; background: linear-gradient(#ff9466, #ec2915); border-radius: inherit; transform-origin: left; }
+    #boss-aim { transform: scale(1); width: 100%; height: 1.125em; font-size: 11px; min-width: 0; }
+    .boss-live .weak #boss-aim { animation: surge .46s ease-in-out alternate infinite; }
+    #boss-hp { font-size: 14px; }
 
     /* Parchment screens and the native, focus-contained rule book. */
     #curtain, #rules-modal::backdrop { background: #301a15a1; }
@@ -385,38 +472,52 @@
     .detail { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11.5px; }
     #rules-modal .actions { margin-top: 14px; }
     #rules-modal .action { font-size: 17px; }
-    @keyframes glint { 35%, 100% { left: 140%; } }
-    @keyframes appear { from { opacity: .5; translate: 0 3px; } }
+    @keyframes glint { 35%, 100% { transform: translateX(760%) skewX(-24deg); } }
+    @keyframes appear { from { opacity: .5; transform: translateY(3px); } }
     @keyframes crack { 25%, 75% { transform: rotate(-16deg) translateX(-4px); } 50% { transform: rotate(17deg) translateX(4px); } }
     @keyframes upgrade { 45% { transform: scale(1.26); } }
-    @keyframes dry { to { border-color: #f25821; background: #a22f12; } }
-    @keyframes pulse { to { filter: drop-shadow(0 0 9px #ffdc06) brightness(1.22); } }
-    @keyframes swipe { from { transform: translateX(-12px); } to { transform: translateX(13px); } }
-    @keyframes point { to { transform: translateY(-10px); } }
-    @keyframes nudge { to { transform: translateX(-7px) scale(1.16); } }
-    @keyframes lock { to { transform: scale(.83); } }
+    @keyframes brighten { from { opacity: .26; } to { opacity: .92; } }
+    @keyframes surge { from { opacity: .78; transform: scale(.93); } to { opacity: 1; transform: scale(1.04); } }
+    @keyframes ring {
+      0% { transform: scale(.9); opacity: .45; }
+      32% { transform: scale(.99); opacity: 1; }
+      100% { transform: scale(1.15); opacity: .16; }
+    }
+    @keyframes glide {
+      0%, 12% { transform: translateX(calc(-1 * var(--travel))) rotate(-9deg); }
+      0%, 100% { opacity: 0; }
+      12%, 80% { opacity: 1; }
+      76%, 100% { transform: translateX(var(--travel)) rotate(9deg); }
+    }
+    @keyframes press { from { transform: scale(.89); } to { transform: scale(1.07); } }
+    @keyframes flow { to { transform: translateX(20px); } }
+    @keyframes urge { from { transform: translateX(-6px) scale(.9); opacity: .45; } to { transform: translateX(4px); opacity: 1; } }
     @keyframes earn { from { scale: .25; opacity: 0; } 67% { scale: 1.18; } }
 
+    /* On wide roads the buggy extends almost to the rail. Coach beside it. */
+    @media (min-aspect-ratio: 6/5) {
+      .gesture-coach { left: 26%; bottom: 15%; --travel: min(8vw, 104px); }
+      #tutorial[data-lane="0"] .gesture-coach { --offset: 48vw; }
+    }
+    @media (min-width: 1160px) and (min-height: 581px) {
+      #coach, .boss-live #coach {
+        left: calc(50% + 128px); top: var(--top); max-width: calc(100% - 840px);
+        transform: translateX(-50%);
+      }
+      #boss { top: calc(var(--top) + 77px); left: calc(50% + 128px); max-width: calc(100% - 840px); }
+    }
     @media (max-width: 840px), (max-height: 580px) {
       :root { --key: 42px; --edge: 12px; }
-      #dash { width: 390px; gap: 8px; grid-template-columns: minmax(0,.86fr) minmax(0,1.14fr) 87px; }
-      #btn-select.endless { gap: 4px; padding-right: 6px; }
-      .endless .badge { font-size: 11px; }
-      .pill { height: 40px; font-size: 15px; }
-      #btn-select i, #weapon i { width: 38px; height: 38px; }
-      #armor .icon { width: 30px; height: 30px; }
-      #score, #progress { height: 38px; }
-      #score { min-width: 87px; padding: 1px 8px; }
-      #points { font-size: 14px; }
-      #score > div { font-size: 10px; }
-      #coach, #boss, #crate-hint { top: calc(var(--top) + 98px); }
-      #btn-fire { width: 76px; height: 76px; }
-      #tray { height: 51px; gap: 10px; padding: 6px 12px; }
-      #rounds { gap: 3px; }
-      #rounds svg { width: 15px; height: 28px; }
-      #ammo { font-size: 16px; }
-      .deck { gap: 10px; }
-      .deck .coin { width: 48px; height: 48px; }
+      #driving { --row: 37px; --gap: 6px; }
+      #dash { width: min(405px, calc(100vw - 220px)); grid-template-columns: 130px 62px 1fr 88px; }
+      #armor .icon { width: 28px; height: 28px; }
+      .pill { font-size: 13px; }
+      #btn-select .flow-tag { font-size: 8px; min-height: 15px; padding: 1px 5px; border-width: 1px; }
+      #score { padding: 0 8px; }
+      #points { font-size: 11px; }
+      #combo { font-size: 8px; }
+      .weapon-tier { gap: 4px; padding-right: 8px; }
+      .drive-label { font-size: 10px; }
       #title h1 { top: calc(var(--top) + var(--key) + 10px); width: min(70vw, 53vh); }
     }
     @media (max-width: 640px) {
@@ -428,61 +529,41 @@
       #btn-play { grid-area: 1/1/2/3; justify-self: center; width: 78%; height: 68px; font-size: 29px; }
       #btn-endless { grid-area: auto; }
       .launch .action { min-height: 48px; font-size: 16px; padding: 8px 14px; }
+      #driving {
+        --row: clamp(31px, 9vw, 37px); --gap: 6px;
+        --callout: calc(var(--top) + var(--key) + var(--row) + 54px);
+      }
       #dash {
         width: auto; right: calc(var(--edge) + env(safe-area-inset-right));
-        grid-template-columns: minmax(0, .91fr) minmax(0, 1.09fr) calc(4 * var(--key) + 15px);
-        grid-template-areas: "level weapon ." "armor track track";
-        gap: 9px 5px;
+        grid-template-columns: minmax(0,1fr) minmax(48px,15vw) calc(4 * var(--key) - 80px) 90px;
+        grid-template-rows: var(--key) var(--row) 30px;
+        grid-template-areas: "level armor . ." "loadout loadout loadout loadout" "track track track score";
       }
-      .pill { height: var(--key); font-size: clamp(11px, 3.3vw, 15px); border-width: 2px; }
-      #btn-select, #weapon { gap: 3px; padding-right: 5px; justify-content: start; }
-      #btn-select.special { flex-direction: column; justify-content: center; padding: 0 3px; gap: 1px; }
-      #btn-select.special .caret { display: none; }
-      #btn-select.special #level { flex: none; }
-      #btn-select.special .badge { flex-direction: row; gap: 4px; }
-      #btn-select.special #level .copy:last-child { font-size: 11px; }
-      #btn-select .flow-tag { font-size: 8px; min-height: 15px; padding: 1px 5px; border-width: 1px; }
-      #btn-select i, #weapon i { width: calc(var(--key) - 11px); height: calc(var(--key) - 11px); border-width: 1.5px; margin-left: 1px; }
-      .badge, #instruction { flex-direction: column; gap: 2px; }
-      .badge { font-size: 11px; flex: 1; }
-      .badge .copy:first-child { color: #794021; font-size: 10px; }
-      #btn-select.endless .caret { display: none; }
-      #btn-select.endless { gap: 1px; padding-right: 4px; }
-      #btn-select.endless i { width: 22px; height: 22px; }
-      #level .badge .copy:last-child { font-size: 13px; }
-      #level { flex: 1; justify-content: center; }
-      #btn-select .icon { width: 83%; height: 83%; }
-      .caret { border-width: 3px; border-top-width: 5px; margin-top: 4px; }
-      #armor, #progress, #score { height: 36px; }
-      #armor { padding: 0 5px; gap: 3px; }
-      #armor .icon { width: 27px; height: 27px; }
-      #score { grid-area: 2/3; justify-self: end; width: 92px; }
-      #progress { margin-right: 98px; padding: 0 22px; }
-      .track { height: 11px; }
-      .track .icon { width: 33px; height: 33px; }
-      #track-car .icon { width: 38px; height: 38px; }
-      #coach, #boss, #crate-hint { top: calc(var(--top) + var(--key) + 56px); }
-      #coach, #boss { height: 50px; gap: 5px; padding: 4px; font-size: 12px; max-width: calc(100% - 14px); }
-      #step, #boss b { padding: 8px 5px; font-size: 11px; }
+      #btn-select { padding: 0 6px; gap: 4px; }
+      #btn-select.special { flex-direction: column; justify-content: center; gap: 1px; font-size: 11px; }
+      #btn-select.special #level { max-width: 100%; }
+      #btn-select .caret { display: none; }
+      #loadout { grid-template-columns: minmax(0,1.52fr) .75fr 1fr; gap: 4px; }
+      .pill { font-size: clamp(11px, 3vw, 14px); }
+      #power { padding: 0 4px; }
+      #drive { padding: 0 6px; gap: 3px; }
+      #score { padding: 0 7px; }
+      #points { font-size: 11px; }
+      .track { height: 10px; margin-top: 2px; }
+      .track .icon { width: 26px; height: 26px; }
+      #track-car .icon { width: 32px; height: 32px; }
+      #coach, #boss { gap: 5px; padding: 4px; border-width: 2px; border-radius: 17px; }
+      #instruction { font-size: 14px; }
+      #sub-hint { font-size: 11px; }
+      #step { font-size: 11px; padding: 7px 4px; }
       #btn-skip-tutorial { padding: 0 8px; font-size: 12px; }
-      #hand { width: 37px; height: 33px; }
-      #instruction i { display: none; }
-      #instruction .copy:first-child { color: #8a3817; font-size: 13px; }
-      #boss div { width: 73px; }
-      #boss-phase em { width: 8px; }
-      #spotlight .reticle { width: 64px; height: 64px; left: -32px; top: -32px; }
-      #lanes .icon { width: 32px; height: 32px; top: -16px; left: -16px; }
-      .deck {
-        left: calc(var(--edge) + env(safe-area-inset-left)); right: calc(var(--edge) + 86px + env(safe-area-inset-right));
-        bottom: calc(var(--bottom) + 16px); gap: 9px; transform: none; justify-content: center;
-      }
-      #btn-fire { bottom: calc(var(--bottom) + 5px); }
-      .deck .coin { flex: none; width: clamp(42px, 12vw, 52px); height: clamp(42px, 12vw, 52px); }
-      #tray { min-width: 0; gap: 6px; padding: 4px 8px; border-radius: 14px; height: 44px; border-width: 2px; }
-      #rounds { gap: 2px; min-width: 0; }
-      #rounds svg { width: 13px; height: 25px; min-width: 0; border-radius: 4px; }
-      #ammo { font-size: 14px; flex: none; }
-      #empty { font-size: 11px; }
+      #boss { height: 39px; }
+      #boss .icon { width: 28px; height: 28px; }
+      #boss-hp { font-size: 11px; padding-right: 4px; }
+      #boss-phase em { font-size: 9px; padding: 2px; }
+      #boss-aim { font-size: 10px; }
+      .boss-live #coach { transform: translate(-50%, 51px); }
+      #slide-rail { font-size: 12px; }
       .parchment { padding: 19px 13px 22px; border-radius: 20px; }
       h2 { font-size: 23px; }
       #chapter-tabs { gap: 4px; padding: 4px; }
@@ -508,51 +589,57 @@
       .rule-card h3 { font-size: 14px; margin-bottom: 3px; }
       .rule-card b { width: 20px; height: 20px; font-size: 11px; }
       .illustration { width: auto; max-width: 100%; height: clamp(67px, 9.6vh, 101px); }
-      .illustration:has([href="#weapon-chest"]) { width: 100%; height: auto; max-height: 108px; }
       .rule-card .caption { margin: 4px 0 3px; font-size: 12px; }
       .detail { font-size: 11px; gap: 3px; }
       #rules-modal .actions { margin-top: 9px; }
       #rules-modal .action { font-size: 13px; gap: .35em; min-height: 45px; }
     }
     @media (max-width: 360px) {
-      #btn-select .caret { display: none; }
-      #btn-select.endless i { width: 17px; height: 17px; }
-      #btn-select.endless, #weapon { gap: 1px; padding-right: 3px; }
-      #btn-select i, #weapon i { width: 24px; height: 24px; margin-left: 2px; }
       #armor .icon { width: 22px; height: 22px; }
-      #tray { flex-direction: column; height: 53px; gap: 3px; }
-      #rounds { width: 100%; }
-      #ammo { font-size: 11px; }
-      .deck { bottom: calc(var(--bottom) + 13px); }
       #rules-modal .action .icon { display: none; }
-    }
-    @media (max-width: 350px) {
-      #btn-select.endless i { position: absolute; left: 3px; bottom: 1px; width: 15px; height: 15px; }
-      #btn-select.endless { padding: 0 2px; }
-      #btn-select.endless .copy:last-child { margin-left: 10px; font-size: 11px; }
-      #weapon i { width: 20px; height: 20px; }
+      #dash { grid-template-columns: minmax(0,1fr) 46px calc(4 * var(--key) - 70px) 80px; }
+      #points { font-size: 10px; }
     }
     @media (max-height: 580px) and (orientation: landscape) {
       #title h1 { top: 2%; width: min(43vw, 74vh); }
       .launch { gap: 10px; grid-template-columns: 116px 150px 116px; }
       .launch .action, #btn-play { min-height: 0; padding: 7px; font-size: 14px; height: 41px; }
       #btn-play { font-size: 20px; height: 47px; }
-      #coach, #boss { top: calc(var(--top) + 96px); font-size: 11px; height: 40px; }
-      #btn-skip-tutorial { min-height: 29px; font-size: 10px; }
-      #step { padding: 6px; }
-      #hand { height: 31px; }
+      #driving { --row: 32px; --gap: 6px; --callout: calc(var(--top) + 80px); }
+      #coach, #boss { gap: 5px; padding: 3px 6px; border-width: 2px; }
+      #instruction { font-size: 12px; }
+      #sub-hint { font-size: 9px; }
+      #btn-skip-tutorial { min-height: 32px; font-size: 10px; }
+      #step { padding: 6px; font-size: 11px; }
+      #slide-rail { padding: 2px 10px 7px; bottom: var(--bottom); font-size: 10px; }
+      .gesture-coach { --hand: 45px; bottom: calc(var(--bottom) + 36px); }
+      #boss { height: 38px; }
+      .boss-live #coach { transform: translate(-50%, 49px); }
       #curtain { padding-top: 14px; }
       #rules-modal { max-height: calc(100% - 30px); }
+    }
+    @media (max-height: 580px) and (min-width: 680px) {
+      #coach, .boss-live #coach { top: calc(var(--top) + 52px); left: auto; right: var(--edge); width: min(345px, 100vw - 444px); transform: none; }
+      #boss { width: 330px; left: var(--edge); transform: none; }
+      .gesture-coach { bottom: 17%; }
+    }
+    /* A two-phase boss also announces its phase in the sky below the HP bar. */
+    @media (max-width: 1159px) and (min-height: 581px), (max-width: 679px) {
+      .boss-live #coach {
+        transform: translate(-50%, calc(100vh - var(--callout) - 100% - 13px - env(safe-area-inset-bottom)));
+      }
+      .boss-live #tutorial.live ~ #slide-rail { opacity: 0; }
+      .boss-live .gesture-coach { --lift: -16px; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition: none !important; }
     }
   </style>
-  <script type="module" crossorigin src="./assets/index-ChDqNPnA.js"></script>
+  <script type="module" crossorigin src="./assets/index-BiNFTQyk.js"></script>
 </head>
 <body>
   <main id="app">
-    <canvas id="game-canvas" aria-label="Dead-Track Reload. Swipe to dodge, tap to fire."></canvas>
+    <canvas id="game-canvas" aria-label="Dead-Track Reload. Drag sideways or tap a lane to steer. The gun fires automatically."></canvas>
     <div id="hud"></div>
   </main>
 </body>
