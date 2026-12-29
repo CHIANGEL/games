@@ -12,6 +12,7 @@
   "playtest_status": "PLAYTEST_CERTIFIED",
   "playtest_round": "v3_round2",
   "playtest_mean_score": 8.7964,
+  "playtest_score": 8.80,
   "playtest_min_score": 8.5,
   "playtest_passing_cells": "28/28",
   "rule9_compliant": true,
