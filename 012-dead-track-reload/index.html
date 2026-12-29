@@ -137,6 +137,19 @@
       flex: none; margin-left: -2px; box-shadow: inset 0 0 0 2px #fff5cdab;
     }
     #btn-select .icon { width: 84%; height: 84%; filter: drop-shadow(0 2px #ad551f); }
+    #btn-select.special { gap: 5px; padding: 0 7px 0 10px; }
+    #btn-select.special i { display: none; }
+    #flow-badge { display: flex; min-width: 0; flex: none; }
+    .flow-tag {
+      display: inline-flex; align-items: center; justify-content: center; gap: 3px;
+      min-width: 0; max-width: 100%; min-height: 19px; padding: 3px 6px; border-radius: 10px;
+      font-size: 10px; color: #fffbea; border: 1.5px solid #572510;
+      box-shadow: inset 0 1px #ffffff59, 0 1px #fff4c27a;
+    }
+    .flow-tag.hard { background: linear-gradient(#ed4818, #a50922); }
+    .flow-tag.relief { background: linear-gradient(#009a66, #005943); border-color: #003e2e; }
+    .flow-tag.boss { background: var(--gold); color: #462315; }
+    #btn-select .flow-tag .icon, .flow-tag .icon { width: 1.3em; height: 1.3em; filter: none; }
     #level, #points, #ammo, #step, #instruction { min-width: 0; display: flex; }
     .badge, #instruction { display: flex; align-items: center; gap: .32em; min-width: 0; }
     .endless .badge { flex-direction: column; font-size: 13px; gap: 1px; }
@@ -147,6 +160,8 @@
       background: linear-gradient(#fff8eced, #ddebdef7 48%, #a9c8ddf2 51%, #ddecf4ed);
     }
     #weapon i { background: linear-gradient(#fff9e6, #b0bcc9); }
+    .weapon-tier { display: flex; align-items: center; gap: inherit; min-width: 0; width: 100%; }
+    .weapon-tier[hidden] { display: none; }
     #weapon .icon { width: 100%; height: 100%; }
     #weapon.evolved .icon { animation: upgrade .6s ease-out; }
     #armor { grid-area: armor; padding: 0 10px; }
@@ -159,14 +174,15 @@
       position: relative; margin-top: 5px;
     }
     #distance {
-      height: 100%; position: relative; min-width: 2px; border-radius: 10px;
+      height: 100%; border-radius: 10px; transform-origin: left; will-change: transform;
       background: linear-gradient(#b6fbff, #46dfff 35%, #1399e9);
     }
     .track .icon {
       width: 39px; height: 39px; position: absolute; right: 0; top: 50%;
       transform: translate(50%, -63%); filter: drop-shadow(0 1px 0 #ffffffc2);
     }
-    #distance .icon { width: 49px; height: 49px; z-index: 1; transform: translate(43%, -54%); }
+    #track-car { position: absolute; inset: 0; z-index: 1; will-change: transform; }
+    #track-car .icon { width: 49px; height: 49px; transform: translate(43%, -54%); }
     #score { grid-area: score; min-width: 109px; height: 43px; padding: 1px 12px 2px; flex-direction: column; gap: 2px; }
     #score > div { display: flex; align-items: center; gap: 6px; font-size: 12px; max-width: 100%; }
     #points { font-size: 17px; }
@@ -191,7 +207,8 @@
       width: 20px; height: 36px; border-radius: 6px;
       background: #311b12; box-shadow: inset 0 3px 3px #0009, 0 1px 1px #ffca5d;
     }
-    #rounds svg:has(use) { filter: drop-shadow(0 0 3px #ffb91f80); }
+    #rounds svg:not(.loaded) use { visibility: hidden; }
+    #rounds svg.loaded { filter: drop-shadow(0 0 3px #ffb91f80); }
     #ammo { font-size: 20px; filter: drop-shadow(0 2px 0 #261015); }
     #empty {
       position: absolute; bottom: calc(100% + 9px); background: #a52611; color: #fff3b4;
@@ -256,8 +273,15 @@
     [data-target=barricade] .reticle path { display: none; }
     #boss { padding: 4px 10px; }
     #boss .icon { width: 38px; height: 38px; }
+    #boss-phase, #boss-call { display: flex; align-items: center; flex-direction: column; min-width: 0; gap: 3px; }
+    #boss-phase { flex: none; font-size: .86em; }
+    #boss-phase > span:last-child { display: flex; gap: 3px; }
+    #boss-phase em { border: 1px solid #65220e; width: 11px; height: 7px; border-radius: 2px; background: #572114; }
+    #boss-phase em.lit { background: #ffe763; box-shadow: inset 0 1px #fffedc; }
+    #boss-prompt, #boss-aim { display: flex; min-width: 0; max-width: 100%; }
+    #boss-aim { background: #4d1f0a; color: #fff79c; border-radius: 10px; font-size: .86em; padding: 2px 9px; }
     #boss div { width: 100px; background: #491c14; border-radius: 10px; padding: 3px; }
-    #boss i { display: block; height: 12px; background: linear-gradient(#ff9466, #ec2915); border-radius: inherit; }
+    #boss i { display: block; height: 12px; background: linear-gradient(#ff9466, #ec2915); border-radius: inherit; transform-origin: left; }
 
     /* Parchment screens and the native, focus-contained rule book. */
     #curtain, #rules-modal::backdrop { background: #301a15a1; }
@@ -278,20 +302,40 @@
       display: flex; align-items: center; justify-content: center; gap: 12px;
     }
     h2 { font-size: 29px; color: #612b17; filter: drop-shadow(0 2px 0 #ffb851); }
-    .divider { font-size: 14px; color: #733914; margin: 20px 0 11px; }
+    .divider { font-size: 14px; color: #733914; margin: 14px 0 12px; }
     .divider::before, .divider::after { content: ""; background: #b26b32; height: 2px; flex: 1; }
     .actions { margin-top: 17px; }
     .actions .action { flex: 1; padding: .55em; min-height: 51px; font-size: 15px; }
-    #level-grid { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 8px; }
+    #menu { width: min(540px, 100%); }
+    #chapter-tabs {
+      display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 6px;
+      margin-top: 20px; padding: 5px; background: #643819; border: 2px solid var(--ink);
+      border-radius: 18px; box-shadow: inset 0 2px #261207, 0 2px #fffcce;
+    }
+    #chapter-tabs button {
+      border-radius: 11px; background: #864b27; color: #fff0c9; font-size: 16px;
+      flex-direction: column; gap: 5px; min-height: 58px; box-shadow: inset 0 2px #bc7944;
+    }
+    #chapter-tabs button[aria-selected=true] {
+      background: var(--gold); color: #492214;
+      box-shadow: inset 0 0 0 2px #fff5b8, inset 0 -5px #e3610f, 0 1px 4px #281200;
+    }
+    .chapter-stars, .tile-number, .tile-stars { display: flex; align-items: center; justify-content: center; }
+    .chapter-stars { gap: 4px; font-size: 11px; }
+    .chapter-stars .icon { width: 16px; height: 16px; }
+    #level-grid { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 10px 8px; }
     #level-grid button {
-      border-width: 2px; border-radius: 12px; height: 50px; gap: 4px;
-      font-size: 17px; box-shadow: inset 0 -4px #d79147, 0 2px 0 var(--ink);
+      border-width: 2px; border-radius: 12px; height: 82px; gap: 3px;
+      flex-direction: column; padding-bottom: 4px; font-size: 19px; animation: appear .16s ease-out;
+      box-shadow: inset 0 -4px #d79147, 0 2px 0 var(--ink);
     }
     #level-grid button[aria-current=true]:enabled { background: var(--gold); }
-    #level-grid button:disabled { color: #735440; border-color: #ad7743; box-shadow: none; background: #dcb583ad; }
-    #level-grid button .icon { width: 16px; height: 16px; }
-    #level-grid button:has(.copy + span) { flex-direction: column; gap: 1px; }
-    #level-grid button .copy + span { display: flex; }
+    #level-grid button:disabled { color: #71482e; border-color: #ad7743; box-shadow: inset 0 2px #a9753c39; background: #dcb583ad; }
+    .tile-number { gap: 5px; }
+    .tile-number .icon { width: .84em; height: .84em; }
+    .tile-stars .icon { width: 17px; height: 17px; }
+    .tile-stars i:not(.earned) { filter: grayscale(1) brightness(.43); opacity: .38; }
+    .tile-stars i.earned { filter: drop-shadow(0 1px #733914); }
     #rating { height: 88px; margin: 12px 0; gap: 0; }
     #rating span {
       opacity: .36; filter: grayscale(1); transform: rotate(-12deg);
@@ -301,6 +345,13 @@
     #rating span:nth-child(3) { transform: rotate(12deg); animation-delay: .22s; }
     #rating .earned { opacity: 1; filter: drop-shadow(0 3px #aa4d17); animation: earn .38s backwards; }
     #tip { margin: 20px 0; font-size: 14px; color: #7e2914; }
+    #fail-tip {
+      display: flex; flex-direction: column; align-items: center; gap: 5px;
+      border: 2px solid #391708; border-radius: 17px; padding: 13px 12px;
+      background: linear-gradient(#823315, #512013); color: #fffbe4;
+      box-shadow: inset 0 2px #c76526, 0 2px #fffcbc;
+    }
+    #fail-tip .copy:first-child { font-size: 17px; color: #ffdf57; margin-bottom: 3px; }
     .stats { font-size: 18px; color: var(--ink); gap: 20px; margin-bottom: 15px; }
     .awards .copy { background: #863715; color: #fff2bb; border-radius: 14px; padding: 6px 12px; font-size: 13px; }
     #btn-try-endless { margin-top: 16px; }
@@ -331,12 +382,13 @@
     }
     .illustration { width: 100%; max-height: 95px; margin: auto; border-radius: 9px; }
     .rule-card .caption { color: #914018; margin: 7px 0 5px; font-size: 13px; }
-    .detail { font-size: 11.5px; }
+    .detail { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11.5px; }
     #rules-modal .actions { margin-top: 14px; }
     #rules-modal .action { font-size: 17px; }
     @keyframes glint { 35%, 100% { left: 140%; } }
+    @keyframes appear { from { opacity: .5; translate: 0 3px; } }
     @keyframes crack { 25%, 75% { transform: rotate(-16deg) translateX(-4px); } 50% { transform: rotate(17deg) translateX(4px); } }
-    @keyframes upgrade { 45% { transform: scale(1.28); filter: drop-shadow(0 0 10px #ffb700) brightness(1.45); } }
+    @keyframes upgrade { 45% { transform: scale(1.26); } }
     @keyframes dry { to { border-color: #f25821; background: #a22f12; } }
     @keyframes pulse { to { filter: drop-shadow(0 0 9px #ffdc06) brightness(1.22); } }
     @keyframes swipe { from { transform: translateX(-12px); } to { transform: translateX(13px); } }
@@ -384,6 +436,12 @@
       }
       .pill { height: var(--key); font-size: clamp(11px, 3.3vw, 15px); border-width: 2px; }
       #btn-select, #weapon { gap: 3px; padding-right: 5px; justify-content: start; }
+      #btn-select.special { flex-direction: column; justify-content: center; padding: 0 3px; gap: 1px; }
+      #btn-select.special .caret { display: none; }
+      #btn-select.special #level { flex: none; }
+      #btn-select.special .badge { flex-direction: row; gap: 4px; }
+      #btn-select.special #level .copy:last-child { font-size: 11px; }
+      #btn-select .flow-tag { font-size: 8px; min-height: 15px; padding: 1px 5px; border-width: 1px; }
       #btn-select i, #weapon i { width: calc(var(--key) - 11px); height: calc(var(--key) - 11px); border-width: 1.5px; margin-left: 1px; }
       .badge, #instruction { flex-direction: column; gap: 2px; }
       .badge { font-size: 11px; flex: 1; }
@@ -402,7 +460,7 @@
       #progress { margin-right: 98px; padding: 0 22px; }
       .track { height: 11px; }
       .track .icon { width: 33px; height: 33px; }
-      #distance .icon { width: 38px; height: 38px; }
+      #track-car .icon { width: 38px; height: 38px; }
       #coach, #boss, #crate-hint { top: calc(var(--top) + var(--key) + 56px); }
       #coach, #boss { height: 50px; gap: 5px; padding: 4px; font-size: 12px; max-width: calc(100% - 14px); }
       #step, #boss b { padding: 8px 5px; font-size: 11px; }
@@ -411,6 +469,7 @@
       #instruction i { display: none; }
       #instruction .copy:first-child { color: #8a3817; font-size: 13px; }
       #boss div { width: 73px; }
+      #boss-phase em { width: 8px; }
       #spotlight .reticle { width: 64px; height: 64px; left: -32px; top: -32px; }
       #lanes .icon { width: 32px; height: 32px; top: -16px; left: -16px; }
       .deck {
@@ -426,8 +485,16 @@
       #empty { font-size: 11px; }
       .parchment { padding: 19px 13px 22px; border-radius: 20px; }
       h2 { font-size: 23px; }
-      #level-grid { gap: 6px; }
-      #level-grid button { font-size: 15px; }
+      #chapter-tabs { gap: 4px; padding: 4px; }
+      #chapter-tabs button { min-height: 54px; font-size: 14px; }
+      .chapter-stars { font-size: 10px; gap: 2px; }
+      #chapter-title { font-size: 12px; }
+      #level-grid { gap: 9px 5px; }
+      #level-grid button { font-size: 16px; height: 75px; }
+      #level-grid .flow-tag { font-size: clamp(8px, 2.35vw, 10px); padding: 1px 4px; min-height: 17px; gap: 2px; }
+      .tile-stars .icon { width: min(4vw, 16px); height: min(4vw, 16px); }
+      #fail-tip { font-size: 13px; }
+      #fail-tip .copy:first-child { font-size: 15px; }
       .actions { gap: 7px; }
       .actions .action { font-size: 13px; min-height: 48px; }
       .stats { font-size: 15px; }
@@ -440,10 +507,10 @@
       .rule-card { padding: 4px 6px 6px; border-radius: 12px; }
       .rule-card h3 { font-size: 14px; margin-bottom: 3px; }
       .rule-card b { width: 20px; height: 20px; font-size: 11px; }
-      .illustration { width: auto; max-width: 100%; height: clamp(79px, 10.4vh, 101px); }
+      .illustration { width: auto; max-width: 100%; height: clamp(67px, 9.6vh, 101px); }
       .illustration:has([href="#weapon-chest"]) { width: 100%; height: auto; max-height: 108px; }
       .rule-card .caption { margin: 4px 0 3px; font-size: 12px; }
-      .detail { font-size: 11px; }
+      .detail { font-size: 11px; gap: 3px; }
       #rules-modal .actions { margin-top: 9px; }
       #rules-modal .action { font-size: 13px; gap: .35em; min-height: 45px; }
     }
@@ -481,7 +548,7 @@
       *, *::before, *::after { animation: none !important; transition: none !important; }
     }
   </style>
-  <script type="module" crossorigin src="./assets/index-DjLw050p.js"></script>
+  <script type="module" crossorigin src="./assets/index-ChDqNPnA.js"></script>
 </head>
 <body>
   <main id="app">
