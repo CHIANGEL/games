@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 -4 200 200">
+  <defs>
+    <radialGradient id="gum" cx=".41" cy=".26" r=".76">
+      <stop stop-color="#ffb4c5"/>
+      <stop offset=".38" stop-color="#ff80aa"/>
+      <stop offset=".69" stop-color="#fc4799"/>
+      <stop offset=".9" stop-color="#d92780"/>
+      <stop offset="1" stop-color="#ac226e"/>
+    </radialGradient>
+    <linearGradient id="shell" x2=".15" y2="1">
+      <stop stop-color="#fff4ed"/>
+      <stop offset=".45" stop-color="#ff99c7"/>
+      <stop offset=".77" stop-color="#ff75b3"/>
+      <stop offset="1" stop-color="#ffc2e2"/>
+    </linearGradient>
+    <linearGradient id="white" x2="0" y2="1">
+      <stop stop-color="#ffdbeb"/>
+      <stop offset=".25" stop-color="#fffdf5"/>
+      <stop offset=".78" stop-color="#fff8fa"/>
+      <stop offset="1" stop-color="#ffcae2"/>
+    </linearGradient>
+    <linearGradient id="ink" x2="0" y2="1">
+      <stop stop-color="#301133"/>
+      <stop offset=".64" stop-color="#491138"/>
+      <stop offset="1" stop-color="#9e2461"/>
+    </linearGradient>
+    <g id="eye">
+      <ellipse cy="2" rx="23" ry="27" fill="#ffafc8"/>
+      <ellipse rx="22" ry="26" fill="url(#white)" stroke="#711544" stroke-width="3.8"/>
+      <ellipse cx="-5" cy="10.6" rx="11.5" ry="14.1" fill="url(#ink)"/>
+      <path d="M-12 17Q-6 23 2 17Q-3 27-12 17" fill="#f65a8e"/>
+      <circle cx="-.8" cy="5" r="4.1" fill="white"/>
+      <circle cx="-11" cy="12" r="2" fill="white"/>
+    </g>
+    <path id="blob" d="M7 124C6 78 38 28 91 24C119 21 135 34 145 37C152 39 160 28 167 34C174 40 165 51 169 58C179 78 194 91 193 119C192 161 145 182 92 185C42 188 8 170 7 124Z"/>
+  </defs>
+  <g stroke="#771344" stroke-width="5" stroke-linejoin="round">
+    <use href="#blob" fill="url(#shell)"/>
+    <path d="M149 23C142 17 155 4 164 5C177 8 168 21 149 23Z" fill="url(#gum)" stroke-width="3.5"/>
+    <ellipse cx="186" cy="31" rx="7" ry="5.6" transform="rotate(-24 186 31)" fill="url(#gum)" stroke-width="3.5"/>
+  </g>
+  <path d="M14 122C15 76 47 33 93 31C123 30 137 45 147 44C154 44 161 37 163 39C166 42 158 49 163 61C172 81 188 97 186 120C184 156 141 176 92 178C45 180 13 163 14 122" fill="url(#gum)"/>
+  <path d="M15 136C23 155 45 164 78 163C136 161 174 126 164 69C175 89 189 102 185 127C179 158 138 175 91 178C47 179 22 164 15 136" fill="#b6136b" opacity=".35"/>
+  <path d="M25 81C36 49 72 26 105 31C74 34 49 49 25 81" fill="#fff6ee" opacity=".65"/>
+  <g fill="#fff8fc">
+    <ellipse cx="64" cy="51" rx="22" ry="10" transform="rotate(-30 64 51)" opacity=".85"/>
+    <ellipse cx="103" cy="45" rx="7.5" ry="5" transform="rotate(12 103 45)" opacity=".69"/>
+    <path d="M150 17Q155 6 164 9Q163 13 150 17"/>
+    <ellipse cx="184" cy="29" rx="2.6" ry="1.6"/>
+    <path d="M165 141Q175 132 176 121Q176 113 170 116Q163 120 159 133Q157 144 165 141" opacity=".37"/>
+    <circle cx="151" cy="147" r="4.6" opacity=".39"/>
+    <ellipse cx="32" cy="155" rx="7" ry="3" transform="rotate(33 32 155)" opacity=".48"/>
+  </g>
+  <g fill="#ff366a">
+    <ellipse cx="30" cy="139" rx="9" ry="5" transform="rotate(22 30 139)"/>
+    <ellipse cx="128" cy="126" rx="14" ry="7" transform="rotate(-12 128 126)"/>
+  </g>
+  <use href="#eye" transform="translate(43 109) rotate(-10) scale(.84 .93)"/>
+  <use href="#eye" transform="translate(101 101) rotate(-8)"/>
+  <g transform="translate(75 144) rotate(-8)">
+    <path d="M-18-4C-16-13-8-8 0-8S20-13 19-2C18 15-14 17-18-4Z" fill="#ffb0c4" transform="translate(0 3)"/>
+    <path d="M-18-4C-16-13-8-8 0-8S20-13 19-2C18 15-14 17-18-4Z" fill="#641336" stroke="#681439" stroke-width="3.8"/>
+    <path d="M-13 1Q-1-6 13 3C8 11-8 12-13 1" fill="#ff708c"/>
+  </g>
+</svg>

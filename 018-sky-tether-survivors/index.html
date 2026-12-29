@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#215aaa">
   <link rel="icon" href="./assets/anchor-Sm6nacuS.svg">
   <title>Sky Tether Survivors</title>
-  <script type="module" crossorigin src="./assets/index-BlCHUFB8.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-FMUOagIh.css">
+  <script type="module" crossorigin src="./assets/index-DlXYKmTy.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BAnUnOW4.css">
 </head>
 <body>
   <canvas id="game-canvas" aria-label="Sky Tether Survivors. Drag to glide, release from a sun anchor to dash."></canvas>
@@ -15,15 +15,17 @@
     <div id="progress"><div id="xp"></div><div id="spark"></div><strong id="rank" class="ink">LV 1</strong></div>
     <div id="vitals"><div id="hearts"></div><div id="loot" class="ink"></div></div>
     <div id="timer" class="ink">00:00</div>
+    <div id="mission"><span id="flight"></span><span id="link" hidden></span></div>
     <div id="loadout"></div>
     <nav>
       <button id="audio" aria-label="Mute sound"></button>
       <button id="help" aria-label="How to play">?</button>
       <button id="pause" aria-label="Pause"></button>
     </nav>
-    <div id="boss" hidden><div></div><span class="ink">BUBBLE KING</span></div>
+    <div id="boss" hidden><div></div><span id="boss-name" class="ink">BUBBLE KING</span></div>
   </header>
   <div id="notice" class="ink" hidden></div>
+  <div id="gate" hidden></div>
   <div id="coach" hidden><div><span id="hint"></span><small id="goal"></small></div><button id="skip">Skip</button></div>
   <div id="overlay" hidden></div>
 </body>
