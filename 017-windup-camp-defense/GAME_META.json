@@ -6,15 +6,18 @@
   "brief": "ideation/pitches/017-windup-camp-defense/PITCH.md",
   "verdict": "PLAYTEST_CERTIFIED",
   "internal_playtest_score": 8.8,
-  "playtest_rounds": 2,
-  "bundle_kb": 194.738,
+  "playtest_rounds": 1,
+  "bundle_kb": 205.413,
   "playtest_score": 8.8,
-  "bundle_bytes": 194738,
+  "bundle_bytes": 205413,
   "live_url": "https://linjianghao.com/games/017-windup-camp-defense/",
-  "updated_at": "2026-12-29T13:55:04Z",
+  "updated_at": "2026-12-29T18:48:37Z",
   "cover": "cover.jpg",
   "cn_title": "发条露营：骰位背包守卫",
   "genre": "背包骰位塔防",
   "tagline": "合成发条炮，掷骰引爆整包火力",
-  "levels": 40
+  "levels": 40,
+  "open_beta_verdict": "OPEN_BETA_CERTIFIED",
+  "open_beta_score": 8.8,
+  "open_beta_rounds": 3
 }
