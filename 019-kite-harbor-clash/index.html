@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#39b7ff">
   <link rel="icon" href="data:,">
   <title>Kite Harbor Clash</title>
-  <script type="module" crossorigin src="./assets/index-DuMT_v-y.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-C7FQbcJM.css">
+  <script type="module" crossorigin src="./assets/index-BG-WhD8I.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BM8Oti-u.css">
 </head>
 <body class="loading">
   <button id="map" aria-label="Choose stage" title="Choose stage"></button>
@@ -71,10 +71,10 @@
             <path d="M64 48Q84 45 95 37" fill="none" stroke="#a6f8ff" stroke-width="5"/>
           </svg>
           <h2>Auto gust &amp; whale</h2>
-          Untangle to auto-sweep threats. 5 boosts refill gusts. 3 rings call a whale.
+          Untangle to auto-sweep threats. 5 boosts refill gusts. Quick swaps in stages 1–2 call whales. From stage 8, collect 3 rings.
         </div>
       </section>
-      <p id="guide">Tap STAGE for the map. <b>HARD</b> winds punish late swaps. <strong>BONUS</strong> adds fish and forgives repeat knots. For 3 stars, keep 68% HP and allow at most one counter.</p>
+      <p id="guide">Tap STAGE for the map. <b>HARD</b> punishes late swaps. <strong>BONUS</strong> adds fish and forgives repeat knots.<span>3 stars · Keep 68% HP with at most one counter.</span></p>
       <footer><button id="replay"  class="secondary">Replay Tutorial</button><button id="resume" class="primary">Resume</button></footer>
     </article>
   </dialog>
@@ -82,6 +82,10 @@
     <article>
       <h1 id="result"></h1>
       <div id="stars"></div>
+      <button id="save-card" hidden title="Save challenge card">
+        <canvas id="trophy" width="1080" height="540"></canvas>
+        <span><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3V16M6 10L12 16L18 10M4 16V21H20V16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" fill="none"/></svg> Save card</span>
+      </button>
       <p id="stats"></p><p id="goal"></p>
       <footer><button class="secondary" id="again">Retry</button><button class="primary" id="next">Next Stage</button></footer>
     </article>
