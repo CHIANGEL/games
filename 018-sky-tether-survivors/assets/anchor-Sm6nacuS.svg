@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="-7 -5 430 430">
+  <title>Daystar • brass orbital anchor</title>
+  <defs>
+    <radialGradient id="sun" cx=".38" cy=".48" r=".65">
+      <stop stop-color="#fffef0"/><stop offset=".21" stop-color="#fffca4"/><stop offset=".51" stop-color="#ffdf3a"/><stop offset=".76" stop-color="#ffb21e"/><stop offset=".92" stop-color="#d66b13"/><stop offset="1" stop-color="#934016"/>
+    </radialGradient>
+    <radialGradient id="underside" cx=".38" cy="1.15" r="1.05">
+      <stop stop-color="#fff7a1"/><stop offset=".26" stop-color="#ffbd39"/><stop offset=".54" stop-color="#df7216"/><stop offset=".8" stop-color="#a34313"/><stop offset="1" stop-color="#622321"/>
+    </radialGradient>
+    <linearGradient id="brass">
+      <stop stop-color="#af4911"/><stop offset=".045" stop-color="#ffe258"/><stop offset=".14" stop-color="#ffab16"/><stop offset=".31" stop-color="#ffda39"/><stop offset=".39" stop-color="#fff88a"/><stop offset=".49" stop-color="#ffc324"/><stop offset=".7" stop-color="#e6750c"/><stop offset=".87" stop-color="#b64b0e"/><stop offset=".96" stop-color="#ffac2e"/><stop offset="1" stop-color="#ffef82"/>
+    </linearGradient>
+    <linearGradient id="socket" x1=".34" y1=".1" x2=".6" y2=".97">
+      <stop stop-color="#78340e"/><stop offset=".45" stop-color="#c4590c"/><stop offset="1" stop-color="#ffaf22"/>
+    </linearGradient>
+    <linearGradient id="rim" x2=".88" y2=".4">
+      <stop stop-color="#ffa10a"/><stop offset=".22" stop-color="#fff772"/><stop offset=".42" stop-color="#fffef0"/><stop offset=".62" stop-color="#fffda3"/><stop offset=".8" stop-color="#ffdc39"/><stop offset="1" stop-color="#ff9e14"/>
+    </linearGradient>
+    <linearGradient id="loop" x2=".24" y2="1">
+      <stop stop-color="#fffeba"/><stop offset=".24" stop-color="#ffe956"/><stop offset=".55" stop-color="#ffbc1a"/><stop offset=".85" stop-color="#c75810"/><stop offset="1" stop-color="#ff9423"/>
+    </linearGradient>
+    <linearGradient id="rib" x2="1" y2=".6">
+      <stop stop-color="#d2560b"/><stop offset=".24" stop-color="#ffcf22"/><stop offset=".52" stop-color="#fff790"/><stop offset=".76" stop-color="#ffb31a"/><stop offset="1" stop-color="#e06a0c"/>
+    </linearGradient>
+    <path id="eye" fill-rule="evenodd" d="M210 4a49 49 0 1 1 0 98 49 49 0 1 1 0-98Zm0 25a24 24 0 1 0 0 48 24 24 0 1 0 0-48Z"/>
+    <g id="bolt" stroke-width="2.3">
+      <circle r="8" fill="#b35514"/><circle r="6" cy="-1.5" fill="url(#rim)"/>
+      <path fill="#fff" stroke="none" d="M-5-2Q-3-8 3-6Q-2-5-5-2"/>
+    </g>
+  </defs>
+  <g transform="rotate(9 210 210)" stroke="#6c2e16" stroke-width="5.5" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Rear swivel -->
+    <use href="#eye" transform="translate(25 319) scale(.88 .97)" fill="url(#brass)"/>
+    <path d="M174 379Q189 419 241 393Q201 424 174 379" fill="#fff382" stroke="none"/>
+    <path d="M190 382Q199 398 222 395" stroke="#ffb62f" stroke-width="3" fill="none"/>
+    <path fill="url(#underside)" d="M53 235C71 315 129 366 210 366C291 366 352 311 367 234Z"/>
+    <g stroke="none">
+      <path fill="#9a3d0d" d="M93 264Q125 343 171 356Q141 353 122 337L76 272Z"/>
+      <path fill="#ffcf53" d="M71 266Q109 347 194 361Q120 349 92 269ZM351 267Q320 344 241 360Q305 339 327 273Z"/>
+      <path fill="#91340d" d="M298 292Q288 333 254 351Q275 335 284 296Z"/>
+      <path fill="#ffbb29" d="M301 296Q289 337 257 350Q283 331 289 301Z"/>
+      <path fill="#6f260c" opacity=".55" d="M64 258Q133 299 354 261L332 294Q220 341 85 291Z"/>
+    </g>
+    <!-- Equatorial armour and its rolled top edge -->
+    <path fill="url(#brass)" d="M5 204V244C5 326 415 326 415 244V204Z"/>
+    <path fill="#9b3a0a" opacity=".41" stroke="none" d="M8 207Q211 293 412 207V223C367 301 52 301 8 223Z"/>
+    <path fill="#fff8ac" opacity=".68" stroke="none" d="M70 249L61 281L82 288L92 254ZM99 255L89 288L95 289L105 256ZM346 249L339 288L354 284L362 245ZM369 241L359 282L364 280L375 239Z"/>
+    <path fill="#fff289" opacity=".49" stroke="none" d="M192 264L184 296L214 297L221 264ZM227 264L219 297L226 297L234 264Z"/>
+    <path d="M9 243C15 313 398 324 411 242C382 313 44 305 9 243" stroke="none" fill="#ffdc65"/>
+    <ellipse cx="210" cy="204" rx="205" ry="63" fill="url(#rim)" stroke-width="4.5"/>
+    <path d="M10 203C14 279 407 282 410 203C389 272 35 267 10 203" fill="#fffde3" stroke="none"/>
+    <path d="M15 195Q19 180 58 167M368 171Q394 179 401 192" fill="none" stroke="#fffdac" stroke-width="5"/>
+    <use href="#bolt" x="40" y="260"/><use href="#bolt" x="383" y="260"/>
+    <!-- Enamel dome -->
+    <path d="M54 205C65 121 134 68 210 68S357 122 366 205C343 255 80 255 54 205Z" fill="url(#sun)" stroke-width="4"/>
+    <g stroke="none">
+      <path d="M61 205C104 238 314 243 361 203C341 248 92 252 61 205" fill="#ffe965"/>
+      <path d="M105 192C106 168 135 139 157 141C166 146 150 154 139 163Q122 177 113 197Q104 205 105 192" fill="#fff" opacity=".81"/>
+      <ellipse cx="166" cy="154" rx="7" ry="5" fill="#fff" transform="rotate(-29 166 154)"/>
+      <ellipse cx="174" cy="201" rx="23" ry="17" fill="#fffef2" transform="rotate(14 174 201)"/>
+      <path d="M123 105Q211 168 291 129L273 94L185 81Z" fill="#b4430a" opacity=".37"/>
+      <path d="M244 132Q273 177 268 238L294 233L262 118M71 207Q87 163 149 122L132 116L60 186Z" fill="#bc450a" opacity=".54"/>
+    </g>
+    <!-- Forged meridians -->
+    <g stroke-width="4" stroke="#924511">
+      <path fill="url(#rib)" d="M142 81C91 97 45 150 39 191L66 198C80 162 103 132 152 111Z"/>
+      <path fill="url(#rib)" d="M276 82C322 94 368 144 377 188L357 196Q343 145 272 111Z"/>
+      <path fill="none" stroke="#fff2a1" stroke-width="6" d="M48 185Q70 119 138 92M287 95Q345 120 367 179"/>
+      <path fill="none" d="M55 195Q84 123 144 106M364 192Q344 131 280 106" stroke-width="2.5"/>
+      <path fill="url(#brass)" d="M137 85V112C140 144 282 144 283 112V85Z"/>
+      <ellipse cx="210" cy="85" rx="73" ry="24" fill="url(#rim)"/>
+      <ellipse cx="210" cy="82" rx="52" ry="15" fill="url(#socket)" stroke-width="2.5"/>
+      <path d="M156 101Q176 110 215 112L205 130Q176 130 150 117ZM221 112H230L220 130H212Z" fill="#fffca2" stroke="none" opacity=".65"/>
+      <path d="M242 115C269 141 277 193 274 237L307 233C307 188 292 134 266 108Z" fill="url(#rib)"/>
+      <path d="M249 117Q284 152 283 233" fill="none" stroke="#fffaac" stroke-width="5"/>
+      <path d="M260 111Q300 158 294 233" fill="none" stroke-width="2.8"/>
+    </g>
+    <!-- Recessed upper eye and front tether lug -->
+    <path fill="url(#loop)" d="M174 86C143 53 165 4 210 4S277 54 246 86Q238 93 226 86Q220 81 225 74C245 51 231 29 210 29S175 51 195 74Q200 83 193 87Q182 92 174 86Z"/>
+    <path d="M170 48Q174 13 210 12Q237 12 248 36Q234 18 210 20Q182 21 170 48" fill="#fff" stroke="none"/>
+    <path d="M179 76Q166 53 182 37Q174 54 188 75Z" fill="#ffbc2a" stroke="none"/>
+    <path d="M178 67L182 75M249 57L246 67" stroke="#ffec6a" stroke-width="5"/>
+    <path d="M130 265Q156 235 177 254L171 297L158 308L127 305Z" fill="url(#socket)" stroke-width="3"/>
+    <path d="M154 277L174 277L169 293L139 301Z" fill="#f8a517" stroke="none"/>
+    <path fill="url(#brass)" d="M151 308L174 302C184 313 184 333 160 338C128 344 113 316 113 282C113 254 132 231 154 231Q175 231 178 247L175 258C155 254 142 262 142 287Q142 302 151 308Z"/>
+    <path d="M161 237C124 237 116 289 136 318Q142 328 155 330C135 331 119 316 119 281Q123 234 161 237" fill="#fffbd4" stroke="none"/>
+    <path d="M128 283Q129 243 166 243" stroke="#fffac2" stroke-width="7" fill="none"/>
+    <path d="M151 308Q162 309 170 298L175 303Q164 320 151 316L147 313Z" fill="url(#rim)" stroke-width="3"/>
+  </g>
+</svg>
