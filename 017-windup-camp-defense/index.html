@@ -11,10 +11,10 @@
     <link
       rel="icon"
       type="image/svg+xml"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='2' width='60' height='60' rx='15' fill='%23ff9e1c' stroke='%23653914' stroke-width='4'/%3E%3Cpath d='M19 16v1M45 16v1M19 32v1M45 32v1M19 48v1M45 48v1' stroke='white' stroke-width='10' stroke-linecap='round'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg' viewBox='0 0 64 64'%3E%3Crect x='2' y='2' width='60' height='60' rx='15' fill='%23ff9e1c' stroke='%23653914' stroke-width='4'/%3E%3Cpath d='M19 16v1M45 16v1M19 32v1M45 32v1M19 48v1M45 48v1' stroke='white' stroke-width='10' stroke-linecap='round'/%3E%3C/svg%3E"
     />
-    <script type="module" crossorigin src="./assets/index-COqAMb5j.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-D9M0_Drx.css">
+    <script type="module" crossorigin src="./assets/index-BODpFZx0.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-7CYca3-l.css">
   </head>
   <body>
     <canvas id="game" aria-label="Windup Camp. Drag toys and a die into the pack. Press H for help."></canvas>
@@ -36,7 +36,7 @@
             <path d="M27 28Q39 2 72 19M66 8l7 12-13 2" fill="none" stroke-width="5" />
           </svg>
           <h2>Pack your toys</h2>
-          <p>Drag or tap to pack. Stack identical toys to upgrade. Unpacked toys leave after each wave.</p>
+          <p>Tap or drag to pack. Stack identical toys to merge. Loose toys leave after each wave.</p>
         </article>
         <article>
           <svg viewBox="0 0 154 69" aria-hidden="true">
@@ -45,10 +45,9 @@
             <path fill="#ffdf26" d="M57 29H44v-6L30 34l14 11v-6h13zM97 29h13v-6l14 11-14 11v-6H97z" />
             <path d="M68 24v1m18-1v1M68 34v1m18-1v1M68 44v1m18-1v1" stroke="#fffef3" stroke-width="7" />
           </svg>
-          <h2>Pick a die</h2>
+          <h2>Aim the arrows</h2>
           <p>
-            Aim arrows at toys for speed, critical hits or splash. More dots hit harder. Link two dice on rank 3
-            for resonance.
+            Link weapons to boost them. Match the marked die for extra damage. Lv 21+ double-link a rank 3.
           </p>
         </article>
         <article>
@@ -57,8 +56,10 @@
             <path d="M83 8L61 37h12l-6 23 25-33H79z" fill="#be86ff" />
             <path d="M124 13v43m-19-33 38 22m0-22-38 22" stroke="#1897c7" stroke-width="8" />
           </svg>
-          <h2>Build a defense</h2>
-          <p>Shields block hits. Coils zap groups. Frost slows bugs. Magnets earn coins for shop toys.</p>
+          <h2>Counter the wave</h2>
+          <p>
+            SPEED stops rushes. CRIT breaks armor. PULSE hits split pairs. Shields block hits except kings.
+          </p>
         </article>
         <article>
           <svg viewBox="0 0 154 69" aria-hidden="true">
@@ -73,11 +74,13 @@
           </svg>
           <h2>Last 8 waves</h2>
           <p>
-            Tap FIGHT! Toys fire automatically. Escapes and spit cost hearts. Bosses bypass shields. Lose all
-            hearts and retry.
+            FIGHT fires your toys. Escapes and spit cost hearts. Lose three, retry. Open MAP for 40 camps.
           </p>
         </article>
       </main>
+      <p class="trail-tip">
+        HARD peaks · BONUS coins · Boss every 10<br />Stars for clearing, 6 perfect waves and 6 counters
+      </p>
       <footer>
         <button id="replay">Replay Tutorial</button><button id="restart">Restart level</button
         ><button id="resume">Resume</button>
