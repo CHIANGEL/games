@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"/>
+  <meta name="theme-color" content="#ffdfaa"/>
+  <title>Bolt Drop!</title>
+  <script type="module" crossorigin src="./assets/index-Bt-eOtU5.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CddqGvCd.css">
+</head>
+<body>
+  <main id="app">
+    <canvas id="game-canvas" aria-label="Tap the exposed bolts to drop all the glass"></canvas>
+    <nav aria-label="Game controls">
+      <button id="speed" aria-label="Speed" title="Speed">1×</button>
+      <button id="reset" aria-label="Restart level" title="Restart">
+        <svg viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2 6M4 4v7h7"/></svg>
+      </button>
+      <button id="sound" aria-label="Sound" title="Sound">
+        <svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3Z" fill="currentColor"/><path class="on" d="M16 8q4 4 0 8m3-11q7 7 0 14"/></svg>
+      </button>
+      <button id="haptics" aria-label="Vibration" title="Vibration">
+        <svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 17h2"/><path class="on" d="M3 7q-3 5 0 10M21 7q3 5 0 10"/></svg>
+      </button>
+      <button id="help" aria-label="How to play" title="How to play">?</button>
+    </nav>
+    <div id="guide" hidden><span id="hint"></span><button id="skip">SKIP</button></div>
+    <div id="warning" role="status" hidden></div>
+    <div id="full" class="overlay" role="dialog" aria-modal="true" aria-labelledby="fullTitle" hidden>
+      <section id="review">
+        <h1 id="fullTitle">All five holes filled!</h1>
+        <div id="step"></div>
+        <canvas id="fork" width="640" height="430" aria-label="Earlier board with a better move circled"></canvas>
+        <p id="advice"></p>
+        <button id="retry" class="primary">Try again</button>
+      </section>
+    </div>
+    <div id="rules" class="overlay" role="dialog" aria-modal="true" aria-labelledby="how" hidden>
+      <section>
+        <button id="close" aria-label="Close">×</button>
+        <h1 id="how">How to play</h1>
+        <article>
+          <svg viewBox="0 0 120 78"><g transform="rotate(-10 60 39)"><rect x="4" y="16" width="112" height="48" rx="12" fill="#66d4f8" stroke="#119ce4" stroke-width="3"/><path d="M18 21h78" stroke="#fff" stroke-width="4"/>
+          <use href="#screw" x="28" y="40"/><use href="#screw" x="92" y="40"/></g>
+          <path d="M35 62V43q5-7 10 0v8q18-1 18 6l-2 16H39L26 61q-1-8 9 1" fill="white" stroke="#633924" stroke-width="3"/></svg>
+          <div><b>Tap exposed bolts</b>Drop the covering glass to raise dim bolts.</div>
+        </article>
+        <article>
+          <svg viewBox="0 0 120 78"><rect x="5" y="9" width="110" height="43" rx="10" fill="#258dff" stroke="#194aba" stroke-width="3"/>
+          <use href="#screw" x="26" y="30"/><use href="#screw" x="60" y="30"/><use href="#screw" x="94" y="30"/>
+          <path d="M22 67h77" stroke="#db9c5b" stroke-width="19" stroke-linecap="round"/>
+          <path d="M20 67h81" stroke="#975729" stroke-width="11" stroke-linecap="round" stroke-dasharray=".1 20"/></svg>
+          <div><b>Three fill a box</b>Match a box to clear spares. Fill all five holes and you retry.</div>
+        </article>
+        <article>
+          <svg viewBox="0 0 120 78"><g transform="rotate(28 60 39)"><rect x="12" y="19" width="96" height="40" rx="12" fill="#ff9099" stroke="#eb3b60" stroke-width="3"/><circle cx="33" cy="39" r="10" fill="#fff3d9"/><circle cx="87" cy="39" r="10" fill="#fff3d9"/></g>
+          <path d="M13 43v21m-8-8 8 9 8-9M102 9v21m-8-8 8 9 8-9" fill="none" stroke="#e09a30" stroke-width="5" stroke-linecap="round"/></svg>
+          <div><b>Drop every piece</b>Check NEXT before you tap. Drop the last bolt to clear each piece!</div>
+        </article>
+        <button id="tutorial" class="primary">Replay tutorial</button>
+      </section>
+    </div>
+    <div id="win" class="overlay" role="dialog" aria-label="Level complete" hidden>
+      <section id="result">
+        <canvas id="card" width="840" height="670" aria-label="Your result"></canvas>
+        <button id="next" class="primary">Next level</button>
+        <div class="row"><button id="again">Replay</button><button id="share">Save PNG</button></div>
+      </section>
+    </div>
+    <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+      <g id="screw"><path d="M0-16 14-8 14 8 0 16-14 8-14-8Z" fill="#49c2ff" stroke="white" stroke-width="2.5"/>
+        <path d="M0-7V7M-7 0H7" stroke="#1152aa" stroke-width="5" stroke-linecap="round"/></g>
+    </defs></svg>
+  </main>
+</body>
+</html>

@@ -1,0 +1,35 @@
+{
+  "slug": "024-bolt-drop",
+  "title": "Bolt Drop!",
+  "cover": "cover.jpg",
+  "cn_title": "拧螺丝掉玻璃",
+  "tagline": "单指拧彩钉集三打包，玻璃板重力哐啷砸落",
+  "genre": "纯解压物理拆螺丝",
+  "status": "merge_ready",
+  "created_at": "2026-12-30",
+  "brief": "ideation/pitches/024-bolt-drop/PITCH.md",
+  "verdict": "PLAYTEST_CERTIFIED",
+  "levels": 30,
+  "open_beta_score": 8.93,
+  "open_beta_verdict": "OPEN_BETA_CERTIFIED",
+  "open_beta_rounds": 3,
+  "bundle_bytes": 119999,
+  "crazygames_bundle_bytes": 120074,
+  "time_to_first_dopamine_hit_ms": {
+    "desktop": 2155,
+    "mobile": 2167
+  },
+  "js_sha256": "a356a5213d5e31e123fc6297ec86fa2dd611f78f849e657a3edfff8482d68860",
+  "waveReversals": 24,
+  "lv2_10_weak_avg": 0.379778,
+  "waveTierCounts": {
+    "intro": 1,
+    "peaked": 13,
+    "threshold": 10,
+    "breather": 6
+  },
+  "playtest_score": 8.9,
+  "internal_playtest_score": 8.9,
+  "playtest_rounds": 3,
+  "updated_at": "2026-12-30T17:34:49Z"
+}
