@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#51dbe3">
+  <title>Sand Slide!</title>
+  <script type="module" crossorigin src="./assets/index-CTL7yFlS.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BSmljTX7.css">
+</head>
+<body>
+  <canvas id="game" aria-label="Slide the blocks to the matching sand drains"></canvas>
+  <header>
+    <div>
+      <button id="sound" aria-label="Sound" aria-pressed="true"><svg viewBox="0 0 32 32"><path d="M4 12h5l7-6v20l-7-6H4z" fill="currentColor"/><path d="M21 11q5 5 0 10m4-15q9 10 0 20"/></svg></button>
+      <button id="buzz" aria-label="Vibration" aria-pressed="true"><svg viewBox="0 0 32 32"><rect x="10" y="5" width="12" height="22" rx="3"/><path d="M5 11q-3 5 0 10m22-10q3 5 0 10M15 23h2"/></svg></button>
+    </div>
+    <div>
+      <button id="reset" aria-label="Restart level"><svg viewBox="0 0 32 32"><path d="M7 12a10.5 10.5 0 1 1 1 11M6 5v8h8" stroke-width="4"/></svg></button>
+      <button id="speed" aria-label="Speed">1×</button>
+      <button id="help" aria-label="How to play">?</button>
+    </div>
+  </header>
+  <div id="tip"><span></span><button id="skip">SKIP</button></div>
+  <dialog id="rules">
+    <button aria-label="Close" id="close">×</button>
+    <h1>How to play</h1>
+    <section>
+      <svg viewBox="0 0 110 76"><rect x="5" y="15" width="47" height="46" rx="10" fill="#cf2a56"/><rect x="5" y="11" width="47" height="45" rx="10" fill="#ff6074"/><path d="M28 44 Q7 26 22 24 Q26 23 28 27 Q35 19 40 27 Q44 32 28 44" fill="#ffb2bd"/><path d="M61 35h36m-11-11 12 11-12 11" stroke="#007f9a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+      <p>Slide a block<span>Drag with one finger. Move blocks aside to open a path.</span></p>
+    </section>
+    <section>
+      <svg viewBox="0 0 110 76"><rect x="84" y="6" width="22" height="64" rx="9" fill="#ff6074"/><rect x="88" y="11" width="11" height="54" rx="5" fill="#ba2450"/><path d="M7 19Q7 13 13 13H49L37 22 48 30 41 35 47 46 37 52 45 60H13Q7 60 7 54Z" fill="#ff6074"/><g fill="#ff6074"><circle cx="58" cy="30" r="6"/><circle cx="61" cy="48" r="4"/><circle cx="75" cy="36" r="5"/><circle cx="73" cy="22" r="3"/><circle cx="82" cy="44" r="3"/><circle cx="55" cy="17" r="3"/></g></svg>
+      <p>Match the color<span>Touch the matching slot to turn the block into sand.</span></p>
+    </section>
+    <section>
+      <svg viewBox="0 0 110 76"><rect x="18" y="6" width="72" height="64" rx="13" fill="#ffcb79"/><rect x="26" y="14" width="56" height="48" rx="9" fill="#fff4d5"/><path d="m36 37 13 13 23-25" stroke="#17be87" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+      <p>Clear the tray<span>Chain slides for a golden streak, or take your time.</span></p>
+    </section>
+    <button class="primary" id="replay">Replay tutorial</button>
+  </dialog>
+  <dialog id="win">
+    <canvas id="card" width="900" height="900" aria-label="Your sand art and best streak"></canvas>
+    <button class="primary" id="next">Next level</button>
+    <div class="actions"><button id="again">Replay</button><button id="share">Save PNG</button></div>
+  </dialog>
+</body>
+</html>
