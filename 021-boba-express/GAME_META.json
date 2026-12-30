@@ -1,0 +1,31 @@
+{
+  "slug": "021-boba-express",
+  "title": "Boba Express!",
+  "cover": "cover.jpg",
+  "cn_title": "奶茶打包快递",
+  "tagline": "单指点托盘，啵啵满杯咔嚓封口飞走",
+  "genre": "纯解压排队装杯",
+  "status": "merge_ready",
+  "created_at": "2026-12-30",
+  "brief": "ideation/pitches/021-boba-express/PITCH.md",
+  "verdict": "PLAYTEST_CERTIFIED",
+  "levels": 30,
+  "open_beta_verdict": "OPEN_BETA_CERTIFIED",
+  "open_beta_rounds": 4,
+  "gameId": "021-boba-express",
+  "build_sha256": "98fa26964bf1b9184c5469b04730ccf679d81bb002008a317fc86b2c977cdc36",
+  "open_beta_score": 9.0,
+  "time_to_first_dopamine_hit_ms": {
+    "desktop": 2237,
+    "mobile": 2520
+  },
+  "playtest_score": 8.92,
+  "internal_playtest_score": 8.92,
+  "playtest_rounds": 3,
+  "bundle_bytes": 263389,
+  "crazygames_bundle_bytes": 263466,
+  "bundle_kb": 257.22,
+  "waveReversals": 24,
+  "lv2_10_weak_avg": 0.3731111111111111,
+  "updated_at": "2026-12-30T17:31:14Z"
+}

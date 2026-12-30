@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+    <title>Boba Express!</title>
+    <link rel="icon" href="data:,">
+    <script type="module" crossorigin src="./assets/index-8igjGB1N.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-tCV0lZ57.css">
+  </head>
+  <body>
+    <main id="app">
+      <canvas id="game" aria-label="Tap the trays with bright arrows to serve boba"></canvas>
+      <header>
+        <div id="brand" aria-label="Boba Express!">
+          <canvas id="mascot" width="170" height="190"></canvas>
+          <div>Boba<span>Express!</span></div>
+        </div>
+        <div id="progress">
+          <b id="level">Level 1</b>
+          <div id="track"><i id="fill"></i><span id="served"></span></div>
+        </div>
+        <nav>
+          <button id="restart" title="Restart level" aria-label="Restart level">
+            <svg viewBox="0 0 24 24"><path d="M4 9a8.5 8.5 0 1 1 .6 8 M4 3v6h6"/></svg>
+          </button>
+          <button id="sound" title="Sound" aria-label="Sound">
+            <svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3z" fill="currentColor"/><path d="M16 8q4 4 0 8M19 5q7 7 0 14"/></svg>
+          </button>
+          <button id="vibration" title="Vibration" aria-label="Vibration">
+            <svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M3 8l-1 4 1 4M21 8l1 4-1 4M12 17h.1"/></svg>
+          </button>
+          <button id="speed" aria-label="Double speed">1×</button>
+          <button id="help" aria-label="How to play">?</button>
+        </nav>
+      </header>
+      <button id="skip" hidden>SKIP</button>
+      <div id="overlay" hidden>
+        <section id="rules" role="dialog" aria-modal="true" aria-label="How to play" hidden>
+          <button id="close" aria-label="Close">×</button>
+          <h1>How to play</h1>
+          <article><canvas width="232" height="136"></canvas><div>Tap a bright arrow<small>Clear paths light up. Keep a slot open for a match.</small></div></article>
+          <article><canvas width="232" height="136"></canvas><div>Match the leftmost boba<small>Level 2+ • Match either rail. Five stuck cups? Retry!</small></div></article>
+          <article><canvas width="232" height="136"></canvas><div>Serve every cup<small>Full cups fly! Three in a row starts a 5s Rush ×2.</small></div></article>
+          <button class="cta" id="resume">Keep playing</button>
+          <button class="text" id="tutorial">Replay tutorial</button>
+        </section>
+        <section id="jam" role="dialog" aria-modal="true" aria-label="Slots full" hidden>
+          <h1>Slots full!</h1>
+          <canvas width="504" height="152" id="tipPic"></canvas>
+          <div id="tip"></div>
+          <button class="cta" id="retry">Try again</button>
+        </section>
+        <section id="win" role="dialog" aria-modal="true" aria-label="Level complete" hidden>
+          <canvas width="840" height="686" id="postcard"></canvas>
+          <button class="cta" id="next">Next level</button>
+          <div id="choices">
+            <button class="text" id="replay">Play again</button>
+            <button class="text" id="download">Save card ↓</button>
+          </div>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>
