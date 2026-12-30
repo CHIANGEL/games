@@ -3,25 +3,28 @@
   "title": "Hexa Cascade!",
   "cover": "cover.jpg",
   "cn_title": "彩虹六角连翻",
-  "tagline": "拖一摞放手看多米诺连翻，叠满10片叮铃清零",
+  "tagline": "一拖连翻，十片叮铃清零。看准桥接格，两步引爆五连！",
   "genre": "纯解压六角叠牌",
   "status": "merge_ready",
   "created_at": "2026-12-30",
   "brief": "ideation/pitches/026-hexa-cascade/PITCH.md",
   "verdict": "PLAYTEST_CERTIFIED",
   "levels": 30,
-  "bundle_bytes": 84010,
-  "bundle_kb": 82.04,
-  "open_beta_score": 9.0,
+  "bundle_bytes": 98216,
+  "bundle_kb": 95.91,
+  "open_beta_score": 9.1,
   "open_beta_verdict": "OPEN_BETA_CERTIFIED",
   "open_beta_rounds": 1,
   "time_to_first_dopamine_hit_ms": {
-    "desktop": 2479,
-    "mobile": 2501
+    "desktop": 3021,
+    "mobile": 2702
   },
-  "js_sha256": "82ff7e0a88075ebe95ef1be9b99a37d0cdaced89d5f55783026fa5468f2fbb6c",
-  "crazygames_bundle_bytes": 84085,
+  "js_sha256": "3e9abdd781b1e15db68c5f0a356dd8711701d2310a6e6fa1fe3439fc5090a367",
+  "crazygames_bundle_bytes": 98291,
   "playtest_score": 8.83,
   "internal_playtest_score": 8.83,
-  "playtest_rounds": 2
+  "playtest_rounds": 1,
+  "version": "1.1.0",
+  "wave_reversals": 23,
+  "lv2_10_weak_avg": 0.38978
 }
