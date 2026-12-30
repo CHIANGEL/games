@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"/>
+  <title>Pixel Car Peel!</title>
+  <script type="module" crossorigin src="./assets/index-CI6m_e8Z.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-jCDpewOx.css">
+</head>
+<body>
+  <canvas id="game-canvas" aria-label="Tap a front car to peel the picture"></canvas>
+  <div id="ui">
+    <div id="brand"><span>PIXEL</span><br>CAR PEEL!</div>
+    <header>
+      <div id="level"></div>
+      <div id="progress"><div id="fill"></div><b id="percent"></b></div>
+    </header>
+    <nav>
+      <button id="restart" aria-label="Restart level"><svg viewBox="0 0 24 24"><path d="M4 11a8.2 8.2 0 1 1 1 5 M4 4v7h6"/></svg></button>
+      <button id="sound" aria-label="Sound"><svg viewBox="0 0 24 24"><path class="solid" d="M2 9H6L12 4V20L6 15H2Z"/><path d="M16 8Q19 12 16 16M19 5Q25 12 19 19"/></svg></button>
+      <button id="buzz" aria-label="Vibration"><svg viewBox="0 0 24 24"><rect x="7" y="4" width="10" height="16" rx="2"/><path d="M3 8L2 10L4 14L3 16 M21 8L22 10L20 14L21 16 M12 16h.1"/></svg></button>
+      <button id="help" aria-label="How to play">?</button>
+    </nav>
+    <button id="speed" class="gold" aria-label="Double speed"><svg viewBox="0 0 26 20"><path class="solid" d="M2 2L12 10L2 18ZM14 2L24 10L14 18Z"/></svg><span>×2</span></button>
+    <div id="tip"><span></span><button id="skip">SKIP</button></div>
+    <div id="chain" hidden></div>
+    <div id="notice" hidden></div>
+    <div id="rules" class="shade" hidden>
+      <section role="dialog" aria-label="How to play">
+        <button id="close" aria-label="Close rules">×</button>
+        <h1>How to play</h1>
+        <article><canvas width="240" height="184"></canvas><div><strong>Tap any front car</strong>Numbers show ammo. Check the cars behind it, too.</div></article>
+        <article><canvas width="240" height="184"></canvas><div><strong>Match & peel</strong>Shoot matching colors to clear all layers. Gold arrows fire all ammo, white arrows fire some.</div></article>
+        <article><canvas width="240" height="184"></canvas><div><strong>Five auto bays</strong>Blocked cars return automatically. From level 2, five stuck cars end the run.</div></article>
+        <button id="tutorial">Replay tutorial</button>
+        <button id="resume" class="primary">Keep playing</button>
+      </section>
+    </div>
+    <div id="loss" class="shade" hidden>
+      <section role="dialog" aria-label="All bays full">
+        <h1>All 5 bays full!</h1>
+        <canvas id="hint-car" width="960" height="252"></canvas>
+        <div id="recap"></div>
+        <button class="primary" id="retry">Try again</button>
+      </section>
+    </div>
+    <div id="win" class="shade" hidden>
+      <section role="dialog" aria-label="Level complete">
+        <canvas width="960" height="900" id="prize"></canvas>
+        <button id="next" class="primary"></button>
+        <div class="row"><button id="again">Retry</button><button id="export">Save card</button></div>
+      </section>
+    </div>
+  </div>
+</body>
+</html>
