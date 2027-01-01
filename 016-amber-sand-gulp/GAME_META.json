@@ -1,7 +1,7 @@
 {
   "slug": "016-amber-sand-gulp",
   "title": "Amber Sand Gulp",
-  "status": "published",
+  "status": "archived_failed",
   "created_at": "2026-12-29",
   "brief": "ideation/pitches/016-amber-sand-gulp/PITCH.md",
   "verdict": "PLAYTEST_CERTIFIED",
@@ -23,5 +23,7 @@
   "timeToFirstDopamineHitMs": {
     "desktop": 4209,
     "mobile": 3641
-  }
+  },
+  "portal_section": "failed",
+  "archived_at": "2027-01-01"
 }

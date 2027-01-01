@@ -8,7 +8,7 @@
   "levels": 40,
   "chapters": 4,
   "version": "3.1-rule12",
-  "status": "dual_certified",
+  "status": "archived_failed",
   "playtest_status": "PLAYTEST_CERTIFIED",
   "playtest_score": 8.83,
   "playtest_round": "v3_rule12_regression",
@@ -24,8 +24,16 @@
     "mobile": 4380
   },
   "open_defects": {
-    "playtest": { "P0": 0, "P1": 0, "P2": 1 },
-    "open_beta": { "P0": 0, "P1": 0, "P2": 0 }
+    "playtest": {
+      "P0": 0,
+      "P1": 0,
+      "P2": 1
+    },
+    "open_beta": {
+      "P0": 0,
+      "P1": 0,
+      "P2": 0
+    }
   },
   "rule9_compliant": true,
   "rule11_compliant": true,
@@ -53,5 +61,7 @@
   "created_at": "2026-12-28",
   "updated_at": "2026-12-29",
   "brief": "ideation/pitches/005-firefly-canals/PITCH.md",
-  "verdict": "DUAL_CERTIFIED"
+  "verdict": "DUAL_CERTIFIED",
+  "portal_section": "failed",
+  "archived_at": "2027-01-01"
 }

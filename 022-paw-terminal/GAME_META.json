@@ -5,7 +5,7 @@
   "cn_title": "萌宠登机口",
   "tagline": "单指派小飞机，柴犬猫咪排队登机拉彩虹起飞",
   "genre": "纯解压萌宠登机",
-  "status": "merge_ready",
+  "status": "archived_failed",
   "created_at": "2026-12-30",
   "brief": "ideation/pitches/022-paw-terminal/PITCH.md",
   "verdict": "PLAYTEST_CERTIFIED",
@@ -25,5 +25,7 @@
   "playtest_score": 8.84,
   "internal_playtest_score": 8.84,
   "playtest_rounds": 2,
-  "updated_at": "2026-12-30T18:00:27Z"
+  "updated_at": "2026-12-30T18:00:27Z",
+  "portal_section": "failed",
+  "archived_at": "2027-01-01"
 }

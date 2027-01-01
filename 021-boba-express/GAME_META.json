@@ -5,7 +5,7 @@
   "cn_title": "奶茶打包快递",
   "tagline": "单指点托盘，啵啵满杯咔嚓封口飞走",
   "genre": "纯解压排队装杯",
-  "status": "merge_ready",
+  "status": "archived_failed",
   "created_at": "2026-12-30",
   "brief": "ideation/pitches/021-boba-express/PITCH.md",
   "verdict": "PLAYTEST_CERTIFIED",
@@ -27,5 +27,7 @@
   "bundle_kb": 257.22,
   "waveReversals": 24,
   "lv2_10_weak_avg": 0.3731111111111111,
-  "updated_at": "2026-12-30T17:31:14Z"
+  "updated_at": "2026-12-30T17:31:14Z",
+  "portal_section": "failed",
+  "archived_at": "2027-01-01"
 }

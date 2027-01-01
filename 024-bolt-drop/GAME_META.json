@@ -5,7 +5,7 @@
   "cn_title": "拧螺丝掉玻璃",
   "tagline": "单指拧彩钉集三打包，玻璃板重力哐啷砸落",
   "genre": "纯解压物理拆螺丝",
-  "status": "merge_ready",
+  "status": "archived_failed",
   "created_at": "2026-12-30",
   "brief": "ideation/pitches/024-bolt-drop/PITCH.md",
   "verdict": "PLAYTEST_CERTIFIED",
@@ -31,5 +31,7 @@
   "playtest_score": 8.9,
   "internal_playtest_score": 8.9,
   "playtest_rounds": 3,
-  "updated_at": "2026-12-30T17:34:49Z"
+  "updated_at": "2026-12-30T17:34:49Z",
+  "portal_section": "failed",
+  "archived_at": "2027-01-01"
 }

@@ -133,6 +133,41 @@ h2 { font-size: clamp(17px, 1.58vw, 20px); letter-spacing: -.5px; margin: 0; fon
   *, .card, .cover img { transition: none }
   .card:hover, .card:hover .cover > img:not(.backdrop) { transform: none }
 }
+.zone { margin-top: 8px }
+.zone-head {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+  margin: 4px 0 18px; padding-bottom: 12px; border-bottom: 1px solid #ffffff16;
+}
+.zone-head-failed { margin-top: 12px; border-bottom-color: #ff6b7a38 }
+.zone-pill {
+  display: inline-flex; align-items: center; padding: 5px 13px; border-radius: 999px;
+  font-size: 13px; font-weight: 800; letter-spacing: .2px;
+}
+.zone-pill-active { background: linear-gradient(90deg, #ffe265, #ffc933); color: #1f1727 }
+.zone-pill-failed { background: #362230; color: #ff98a4; box-shadow: inset 0 0 0 1px #ff7b8b44 }
+.zone-note { font-size: 13px; color: #9c9ab5 }
+.zone-count {
+  margin-left: auto; font-size: 12px; font-weight: 800; color: #b9b7d4;
+  background: #23233a; padding: 4px 10px; border-radius: 999px;
+}
+.grid-featured { grid-template-columns: minmax(0, 560px); padding-bottom: 34px }
+.zone-failed .grid { padding-bottom: 64px }
+.failed-card {
+  background: #171726; opacity: .84;
+  box-shadow: 0 0 0 1px #ffffff10, 0 4px 14px #05050d40;
+}
+.failed-card .cover img { filter: saturate(.62) brightness(.9) }
+.failed-card:hover { opacity: 1; box-shadow: 0 0 0 2px #ff829299, 0 10px 28px #0004 }
+.failed-card:hover .cover img { filter: saturate(.95) brightness(1) }
+.failed-badge {
+  position: absolute; right: 12px; top: 12px; z-index: 2;
+  padding: 4px 9px; border-radius: 8px; font-size: 11px; font-weight: 800;
+  background: #331926e6; color: #ffa0ac; box-shadow: inset 0 0 0 1px #ff7a8a55;
+}
+.failed-card .play {
+  background: #2d2d46; color: #e2e0f5; box-shadow: 0 3px 0 #1b1b2d; font-size: 13px;
+}
+.failed-card:hover .play { background: #3b3b5a }
 
   .g1{--tone:#96dcff}body:has(.g1 input:checked) .card:not(.g1){display:none}.g2{--tone:#96dcff}body:has(.g2 input:checked) .card:not(.g2){display:none}.g3{--tone:#96dcff}body:has(.g3 input:checked) .card:not(.g3){display:none}.g4{--tone:#96dcff}body:has(.g4 input:checked) .card:not(.g4){display:none}.g5{--tone:#96dcff}body:has(.g5 input:checked) .card:not(.g5){display:none}.g6{--tone:#96dcff}body:has(.g6 input:checked) .card:not(.g6){display:none}.g7{--tone:#96dcff}body:has(.g7 input:checked) .card:not(.g7){display:none}.g8{--tone:#96dcff}body:has(.g8 input:checked) .card:not(.g8){display:none}.g9{--tone:#96dcff}body:has(.g9 input:checked) .card:not(.g9){display:none}.g10{--tone:#96dcff}body:has(.g10 input:checked) .card:not(.g10){display:none}.g11{--tone:#96dcff}body:has(.g11 input:checked) .card:not(.g11){display:none}.g12{--tone:#96dcff}body:has(.g12 input:checked) .card:not(.g12){display:none}.g13{--tone:#96dcff}body:has(.g13 input:checked) .card:not(.g13){display:none}.g14{--tone:#96dcff}body:has(.g14 input:checked) .card:not(.g14){display:none}.g15{--tone:#96dcff}body:has(.g15 input:checked) .card:not(.g15){display:none}.g16{--tone:#96dcff}body:has(.g16 input:checked) .card:not(.g16){display:none}</style>
 </head>
@@ -147,188 +182,203 @@ h2 { font-size: clamp(17px, 1.58vw, 20px); letter-spacing: -.5px; margin: 0; fon
 <path fill="#1a1432" d="M17 13h6v6h-3v14h3v6h-6v-5h-3V19h3Zm13 9h4v6h-4Zm13 0h4v6h-4Zm-8 8h7v3h-7Z"/>
 <path fill="#ff8f51" d="M26 29h6v3h-6Zm19 0h5v3h-5Z"/>
 <path fill="#ffe564" d="M2 15h5v3H2Zm2 18h5v3H4Z"/></svg><span>Game<b>Swarm</b></span></h1>
-    <div class="library"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-gamepad"/></svg>16 games</div>
+    <div class="library"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-gamepad"/></svg>1 active · 15 archived</div>
     <label class="sort"><input type="checkbox" id="rated"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-star"/></svg>Top rated</label>
   </div></header>
   <main class="wrap">
     <div class="filters" role="radiogroup" aria-label="Game category"><label class="chip g0"><input type="radio" name="genre" value="0" checked><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-All"/></svg>All games</label><label class="chip g1"><input type="radio" name="genre" value="1"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-gamepad"/></svg>3D 旋转解谜射击</label><label class="chip g2"><input type="radio" name="genre" value="2"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-gamepad"/></svg>一笔画策略</label><label class="chip g3"><input type="radio" name="genre" value="3"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-gamepad"/></svg>3D 跑酷射击</label><label class="chip g4"><input type="radio" name="genre" value="4"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-gamepad"/></svg>3D 翻门射击</label><label class="chip g5"><input type="radio" name="genre" value="5"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-gamepad"/></svg>物理翻堆装箱</label><label class="chip g6"><input type="radio" name="genre" value="6"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-gamepad"/></svg>物理挖沙吞噬</label><label class="chip g7"><input type="radio" name="genre" value="7"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-gamepad"/></svg>背包骰位塔防</label><label class="chip g8"><input type="radio" name="genre" value="8"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-gamepad"/></svg>360° 割草肉鸽</label><label class="chip g9"><input type="radio" name="genre" value="9"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-gamepad"/></svg>解线兵潮攻防</label><label class="chip g10"><input type="radio" name="genre" value="10"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-gamepad"/></svg>弹射音画街机</label><label class="chip g11"><input type="radio" name="genre" value="11"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-gamepad"/></svg>纯解压排队装杯</label><label class="chip g12"><input type="radio" name="genre" value="12"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-gamepad"/></svg>纯解压萌宠登机</label><label class="chip g13"><input type="radio" name="genre" value="13"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-gamepad"/></svg>纯解压像素流射击</label><label class="chip g14"><input type="radio" name="genre" value="14"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-gamepad"/></svg>纯解压物理拆螺丝</label><label class="chip g15"><input type="radio" name="genre" value="15"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-gamepad"/></svg>纯解压流沙滑块</label><label class="chip g16"><input type="radio" name="genre" value="16"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-gamepad"/></svg>纯解压六角叠牌</label></div>
-    <div class="grid">
-    <a class="card g1" href="./001-alchemy-cannon-jam/" style="--rank:3">
-      <div class="cover"><img alt="" src="./001-alchemy-cannon-jam/cover.jpg" loading="lazy" decoding="async"><span class="rating" title="Playtest score"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-star"/></svg>8.89</span><span class="levels"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-levels"/></svg>50 levels</span></div>
-      <div class="details">
-        <div class="titles"><h2>Juicy Critter Jam</h2><span class="cn-title" lang="zh-CN">鲜果萌宠3D体素炮</span></div>
-        <p class="tagline" lang="zh-CN">360°转雕剥层，1格4弹狂轰解压</p>
-        <div class="actions">
-          <span class="genre"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-gamepad"/></svg>3D 旋转解谜射击</span>
-          <span class="play"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-play"/></svg>Play</span>
-        </div>
+    
+    <section class="zone zone-active" aria-label="Active Flagship">
+      <div class="zone-head">
+        <span class="zone-pill zone-pill-active" lang="zh-CN">主力保留 · ACTIVE</span>
+        <span class="zone-count">1</span>
       </div>
-    </a>
-    <a class="card g2" href="./005-firefly-canals/" style="--rank:9">
-      <div class="cover"><img alt="" src="./005-firefly-canals/cover.jpg" loading="lazy" decoding="async"><span class="rating" title="Playtest score"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-star"/></svg>8.83</span><span class="levels"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-levels"/></svg>40 levels</span></div>
-      <div class="details">
-        <div class="titles"><h2>Firefly Canals</h2><span class="cn-title" lang="zh-CN">萤河灯市：四则一笔画</span></div>
-        <p class="tagline" lang="zh-CN">一笔串起加减乘除，点亮40夜萤火水乡</p>
-        <div class="actions">
-          <span class="genre"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-gamepad"/></svg>一笔画策略</span>
-          <span class="play"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-play"/></svg>Play</span>
-        </div>
-      </div>
-    </a>
-    <a class="card g3" href="./012-dead-track-reload/" style="--rank:14">
-      <div class="cover"><img alt="" src="./012-dead-track-reload/cover.jpg" loading="lazy" decoding="async"><span class="rating" title="Playtest score"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-star"/></svg>8.79</span><span class="levels"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-levels"/></svg>40 levels</span></div>
-      <div class="details">
-        <div class="titles"><h2>Dead-Track Reload</h2><span class="cn-title" lang="zh-CN">三道突围：卡通越野弹雨</span></div>
-        <p class="tagline" lang="zh-CN">单指丝滑变道，4秒首滑爆桶，全自动弹雨翻门狂轰 Boss！</p>
-        <div class="actions">
-          <span class="genre"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-gamepad"/></svg>3D 跑酷射击</span>
-          <span class="play"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-play"/></svg>Play</span>
-        </div>
-      </div>
-    </a>
-    <a class="card g4" href="./013-voxel-gate-blitz/" style="--rank:15">
-      <div class="cover"><img alt="" src="./013-voxel-gate-blitz/cover.jpg" loading="lazy" decoding="async"><span class="rating" title="Playtest score"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-star"/></svg>8.77</span><span class="levels"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-levels"/></svg>40 levels</span></div>
-      <div class="details">
-        <div class="titles"><h2>Voxel Gate Blitz</h2><span class="cn-title" lang="zh-CN">汽水突击：体素翻门</span></div>
-        <p class="tagline" lang="zh-CN">射红门翻蓝爆桶换枪，3D体素爽碎巨型Boss</p>
-        <div class="actions">
-          <span class="genre"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-gamepad"/></svg>3D 翻门射击</span>
-          <span class="play"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-play"/></svg>Play</span>
-        </div>
-      </div>
-    </a>
-    <a class="card g5" href="./015-pinwheel-pack-jam/" style="--rank:11">
-      <div class="cover"><img alt="" src="./015-pinwheel-pack-jam/cover.jpg" loading="lazy" decoding="async"><span class="rating" title="Playtest score"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-star"/></svg>8.82</span><span class="levels"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-levels"/></svg>50 levels</span></div>
-      <div class="details">
-        <div class="titles"><h2>Pinwheel Pack Jam</h2><span class="cn-title" lang="zh-CN">翻堆彩扣箱</span></div>
-        <p class="tagline" lang="zh-CN">翻出彩扣，腾一格连发三盒</p>
-        <div class="actions">
-          <span class="genre"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-gamepad"/></svg>物理翻堆装箱</span>
-          <span class="play"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-play"/></svg>Play</span>
-        </div>
-      </div>
-    </a>
-    <a class="card g6" href="./016-amber-sand-gulp/" style="--rank:5">
-      <div class="cover"><img alt="" src="./016-amber-sand-gulp/cover.jpg" loading="lazy" decoding="async"><span class="rating" title="Playtest score"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-star"/></svg>8.87</span><span class="levels"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-levels"/></svg>50 levels</span></div>
-      <div class="details">
-        <div class="titles"><h2>Amber Sand Gulp</h2><span class="cn-title" lang="zh-CN">晴湾挖沙大嘴龙</span></div>
-        <p class="tagline" lang="zh-CN">划开沙道连吞金珠，喂大翼龙吞巨蛋</p>
-        <div class="actions">
-          <span class="genre"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-gamepad"/></svg>物理挖沙吞噬</span>
-          <span class="play"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-play"/></svg>Play</span>
-        </div>
-      </div>
-    </a>
-    <a class="card g7" href="./017-windup-camp-defense/" style="--rank:13">
-      <div class="cover"><img alt="" src="./017-windup-camp-defense/cover.jpg" loading="lazy" decoding="async"><span class="rating" title="Playtest score"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-star"/></svg>8.80</span><span class="levels"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-levels"/></svg>40 levels</span></div>
-      <div class="details">
-        <div class="titles"><h2>Windup Camp</h2><span class="cn-title" lang="zh-CN">发条露营：骰位背包守卫</span></div>
-        <p class="tagline" lang="zh-CN">合成发条炮，掷骰引爆整包火力</p>
-        <div class="actions">
-          <span class="genre"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-gamepad"/></svg>背包骰位塔防</span>
-          <span class="play"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-play"/></svg>Play</span>
-        </div>
-      </div>
-    </a>
-    <a class="card g8" href="./018-sky-tether-survivors/" style="--rank:7">
-      <div class="cover"><img alt="" src="./018-sky-tether-survivors/cover.jpg" loading="lazy" decoding="async"><span class="rating" title="Playtest score"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-star"/></svg>8.84</span><span class="levels"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-levels"/></svg>40 levels</span></div>
-      <div class="details">
-        <div class="titles"><h2>Sky Tether Survivors</h2><span class="cn-title" lang="zh-CN">追日滑翔：星锚割草</span></div>
-        <p class="tagline" lang="zh-CN">连锚弹射破重围，吸星进化超武</p>
-        <div class="actions">
-          <span class="genre"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-gamepad"/></svg>360° 割草肉鸽</span>
-          <span class="play"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-play"/></svg>Play</span>
-        </div>
-      </div>
-    </a>
-    <a class="card g9" href="./019-kite-harbor-clash/" style="--rank:6">
-      <div class="cover"><img alt="" src="./019-kite-harbor-clash/cover.jpg" loading="lazy" decoding="async"><span class="rating" title="Playtest score"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-star"/></svg>8.85</span><span class="levels"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-levels"/></svg>50 levels</span></div>
-      <div class="details">
-        <div class="titles"><h2>Kite Harbor Clash</h2><span class="cn-title" lang="zh-CN">风筝港：解线兵潮</span></div>
-        <p class="tagline" lang="zh-CN">一拖解结，三倍鱼潮攻破红塔</p>
-        <div class="actions">
-          <span class="genre"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-gamepad"/></svg>解线兵潮攻防</span>
-          <span class="play"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-play"/></svg>Play</span>
-        </div>
-      </div>
-    </a>
-    <a class="card g10" href="./020-jelly-jukebox-ricochet/" style="--rank:0">
-      <div class="cover"><img alt="" src="./020-jelly-jukebox-ricochet/cover.jpg" loading="lazy" decoding="async"><span class="rating" title="Playtest score"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-star"/></svg>8.92</span><span class="levels"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-levels"/></svg>50 levels</span></div>
-      <div class="details">
-        <div class="titles"><h2>Jelly Jukebox</h2><span class="cn-title" lang="zh-CN">果冻唱机：千珠补钉</span></div>
-        <p class="tagline" lang="zh-CN">弹珠绕背补星钉，连击爆碎果冻墙</p>
-        <div class="actions">
-          <span class="genre"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-gamepad"/></svg>弹射音画街机</span>
-          <span class="play"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-play"/></svg>Play</span>
-        </div>
-      </div>
-    </a>
-    <a class="card g11" href="./021-boba-express/" style="--rank:1">
-      <div class="cover"><img alt="" src="./021-boba-express/cover.jpg" loading="lazy" decoding="async"><span class="rating" title="Playtest score"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-star"/></svg>8.92</span><span class="levels"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-levels"/></svg>30 levels</span></div>
-      <div class="details">
-        <div class="titles"><h2>Boba Express!</h2><span class="cn-title" lang="zh-CN">奶茶打包快递</span></div>
-        <p class="tagline" lang="zh-CN">单指点托盘，啵啵满杯咔嚓封口飞走</p>
-        <div class="actions">
-          <span class="genre"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-gamepad"/></svg>纯解压排队装杯</span>
-          <span class="play"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-play"/></svg>Play</span>
-        </div>
-      </div>
-    </a>
-    <a class="card g12" href="./022-paw-terminal/" style="--rank:8">
-      <div class="cover"><img alt="" src="./022-paw-terminal/cover.jpg" loading="lazy" decoding="async"><span class="rating" title="Playtest score"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-star"/></svg>8.84</span><span class="levels"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-levels"/></svg>30 levels</span></div>
-      <div class="details">
-        <div class="titles"><h2>Paw Terminal!</h2><span class="cn-title" lang="zh-CN">萌宠登机口</span></div>
-        <p class="tagline" lang="zh-CN">单指派小飞机，柴犬猫咪排队登机拉彩虹起飞</p>
-        <div class="actions">
-          <span class="genre"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-gamepad"/></svg>纯解压萌宠登机</span>
-          <span class="play"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-play"/></svg>Play</span>
-        </div>
-      </div>
-    </a>
-    <a class="card g13" href="./023-pixel-car-peel/" style="--rank:4">
-      <div class="cover"><img alt="" src="./023-pixel-car-peel/cover.jpg" loading="lazy" decoding="async"><span class="rating" title="Playtest score"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-star"/></svg>8.88</span><span class="levels"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-levels"/></svg>30 levels</span></div>
-      <div class="details">
-        <div class="titles"><h2>Pixel Car Peel!</h2><span class="cn-title" lang="zh-CN">车车削像素</span></div>
-        <p class="tagline" lang="zh-CN">点彩色小车绕图狂射，把精致像素画层层削光</p>
-        <div class="actions">
-          <span class="genre"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-gamepad"/></svg>纯解压像素流射击</span>
-          <span class="play"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-play"/></svg>Play</span>
-        </div>
-      </div>
-    </a>
-    <a class="card g14" href="./024-bolt-drop/" style="--rank:2">
-      <div class="cover"><img alt="" src="./024-bolt-drop/cover.jpg" loading="lazy" decoding="async"><span class="rating" title="Playtest score"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-star"/></svg>8.90</span><span class="levels"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-levels"/></svg>30 levels</span></div>
-      <div class="details">
-        <div class="titles"><h2>Bolt Drop!</h2><span class="cn-title" lang="zh-CN">拧螺丝掉玻璃</span></div>
-        <p class="tagline" lang="zh-CN">单指拧彩钉集三打包，玻璃板重力哐啷砸落</p>
-        <div class="actions">
-          <span class="genre"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-gamepad"/></svg>纯解压物理拆螺丝</span>
-          <span class="play"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-play"/></svg>Play</span>
-        </div>
-      </div>
-    </a>
-    <a class="card g15" href="./025-sand-slide/" style="--rank:12">
-      <div class="cover"><img alt="" src="./025-sand-slide/cover.jpg" loading="lazy" decoding="async"><span class="rating" title="Playtest score"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-star"/></svg>8.81</span><span class="levels"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-levels"/></svg>30 levels</span></div>
-      <div class="details">
-        <div class="titles"><h2>Sand Slide!</h2><span class="cn-title" lang="zh-CN">流沙积木抽干</span></div>
-        <p class="tagline" lang="zh-CN">单指推积木贴同色门，融成细沙沙沙抽空</p>
-        <div class="actions">
-          <span class="genre"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-gamepad"/></svg>纯解压流沙滑块</span>
-          <span class="play"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-play"/></svg>Play</span>
-        </div>
-      </div>
-    </a>
-    <a class="card g16" href="./026-hexa-cascade/" style="--rank:10">
-      <div class="cover"><img alt="" src="./026-hexa-cascade/cover.jpg" loading="lazy" decoding="async"><span class="rating" title="Playtest score"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-star"/></svg>8.83</span><span class="levels"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-levels"/></svg>30 levels</span></div>
+      <div class="grid grid-featured">
+    <a class="card g16" href="./026-hexa-cascade/" style="--rank:2">
+      <div class="cover"><img alt="" src="./026-hexa-cascade/cover.jpg" loading="lazy" decoding="async"><span class="rating" title="Playtest score"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-star"/></svg>8.92</span><span class="levels"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-levels"/></svg>30 levels</span></div>
       <div class="details">
         <div class="titles"><h2>Hexa Cascade!</h2><span class="cn-title" lang="zh-CN">彩虹六角连翻</span></div>
-        <p class="tagline" lang="zh-CN">一拖连翻，十片叮铃清零。看准桥接格，两步引爆五连！</p>
+        <p class="tagline" lang="zh-CN">一拖连翻，十片一爆！边消边放，把整盘清到零。</p>
         <div class="actions">
           <span class="genre"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-gamepad"/></svg>纯解压六角叠牌</span>
           <span class="play"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-play"/></svg>Play</span>
         </div>
       </div>
     </a></div>
+    </section>
+    <section class="zone zone-failed" aria-label="Failed Experiments Archive">
+      <div class="zone-head zone-head-failed">
+        <span class="zone-pill zone-pill-failed" lang="zh-CN">失败区 · 历史实验归档</span>
+        <span class="zone-note" lang="zh-CN">已终止迭代，源码与试玩构建完整保留供复盘</span>
+        <span class="zone-count">15</span>
+      </div>
+      <div class="grid">
+    <a class="card g1 failed-card" href="./001-alchemy-cannon-jam/" style="--rank:4">
+      <div class="cover"><img alt="" src="./001-alchemy-cannon-jam/cover.jpg" loading="lazy" decoding="async"><span class="failed-badge" lang="zh-CN">失败归档</span><span class="rating" title="Playtest score"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-star"/></svg>8.89</span><span class="levels"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-levels"/></svg>50 levels</span></div>
+      <div class="details">
+        <div class="titles"><h2>Juicy Critter Jam</h2><span class="cn-title" lang="zh-CN">鲜果萌宠3D体素炮</span></div>
+        <p class="tagline" lang="zh-CN">360°转雕剥层，1格4弹狂轰解压</p>
+        <div class="actions">
+          <span class="genre"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-gamepad"/></svg>3D 旋转解谜射击</span>
+          <span class="play"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-play"/></svg>试玩归档</span>
+        </div>
+      </div>
+    </a>
+    <a class="card g2 failed-card" href="./005-firefly-canals/" style="--rank:10">
+      <div class="cover"><img alt="" src="./005-firefly-canals/cover.jpg" loading="lazy" decoding="async"><span class="failed-badge" lang="zh-CN">失败归档</span><span class="rating" title="Playtest score"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-star"/></svg>8.83</span><span class="levels"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-levels"/></svg>40 levels</span></div>
+      <div class="details">
+        <div class="titles"><h2>Firefly Canals</h2><span class="cn-title" lang="zh-CN">萤河灯市：四则一笔画</span></div>
+        <p class="tagline" lang="zh-CN">一笔串起加减乘除，点亮40夜萤火水乡</p>
+        <div class="actions">
+          <span class="genre"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-gamepad"/></svg>一笔画策略</span>
+          <span class="play"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-play"/></svg>试玩归档</span>
+        </div>
+      </div>
+    </a>
+    <a class="card g3 failed-card" href="./012-dead-track-reload/" style="--rank:14">
+      <div class="cover"><img alt="" src="./012-dead-track-reload/cover.jpg" loading="lazy" decoding="async"><span class="failed-badge" lang="zh-CN">失败归档</span><span class="rating" title="Playtest score"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-star"/></svg>8.79</span><span class="levels"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-levels"/></svg>40 levels</span></div>
+      <div class="details">
+        <div class="titles"><h2>Dead-Track Reload</h2><span class="cn-title" lang="zh-CN">三道突围：卡通越野弹雨</span></div>
+        <p class="tagline" lang="zh-CN">单指丝滑变道，4秒首滑爆桶，全自动弹雨翻门狂轰 Boss！</p>
+        <div class="actions">
+          <span class="genre"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-gamepad"/></svg>3D 跑酷射击</span>
+          <span class="play"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-play"/></svg>试玩归档</span>
+        </div>
+      </div>
+    </a>
+    <a class="card g4 failed-card" href="./013-voxel-gate-blitz/" style="--rank:15">
+      <div class="cover"><img alt="" src="./013-voxel-gate-blitz/cover.jpg" loading="lazy" decoding="async"><span class="failed-badge" lang="zh-CN">失败归档</span><span class="rating" title="Playtest score"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-star"/></svg>8.77</span><span class="levels"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-levels"/></svg>40 levels</span></div>
+      <div class="details">
+        <div class="titles"><h2>Voxel Gate Blitz</h2><span class="cn-title" lang="zh-CN">汽水突击：体素翻门</span></div>
+        <p class="tagline" lang="zh-CN">射红门翻蓝爆桶换枪，3D体素爽碎巨型Boss</p>
+        <div class="actions">
+          <span class="genre"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-gamepad"/></svg>3D 翻门射击</span>
+          <span class="play"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-play"/></svg>试玩归档</span>
+        </div>
+      </div>
+    </a>
+    <a class="card g5 failed-card" href="./015-pinwheel-pack-jam/" style="--rank:11">
+      <div class="cover"><img alt="" src="./015-pinwheel-pack-jam/cover.jpg" loading="lazy" decoding="async"><span class="failed-badge" lang="zh-CN">失败归档</span><span class="rating" title="Playtest score"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-star"/></svg>8.82</span><span class="levels"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-levels"/></svg>50 levels</span></div>
+      <div class="details">
+        <div class="titles"><h2>Pinwheel Pack Jam</h2><span class="cn-title" lang="zh-CN">翻堆彩扣箱</span></div>
+        <p class="tagline" lang="zh-CN">翻出彩扣，腾一格连发三盒</p>
+        <div class="actions">
+          <span class="genre"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-gamepad"/></svg>物理翻堆装箱</span>
+          <span class="play"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-play"/></svg>试玩归档</span>
+        </div>
+      </div>
+    </a>
+    <a class="card g6 failed-card" href="./016-amber-sand-gulp/" style="--rank:6">
+      <div class="cover"><img alt="" src="./016-amber-sand-gulp/cover.jpg" loading="lazy" decoding="async"><span class="failed-badge" lang="zh-CN">失败归档</span><span class="rating" title="Playtest score"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-star"/></svg>8.87</span><span class="levels"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-levels"/></svg>50 levels</span></div>
+      <div class="details">
+        <div class="titles"><h2>Amber Sand Gulp</h2><span class="cn-title" lang="zh-CN">晴湾挖沙大嘴龙</span></div>
+        <p class="tagline" lang="zh-CN">划开沙道连吞金珠，喂大翼龙吞巨蛋</p>
+        <div class="actions">
+          <span class="genre"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-gamepad"/></svg>物理挖沙吞噬</span>
+          <span class="play"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-play"/></svg>试玩归档</span>
+        </div>
+      </div>
+    </a>
+    <a class="card g7 failed-card" href="./017-windup-camp-defense/" style="--rank:13">
+      <div class="cover"><img alt="" src="./017-windup-camp-defense/cover.jpg" loading="lazy" decoding="async"><span class="failed-badge" lang="zh-CN">失败归档</span><span class="rating" title="Playtest score"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-star"/></svg>8.80</span><span class="levels"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-levels"/></svg>40 levels</span></div>
+      <div class="details">
+        <div class="titles"><h2>Windup Camp</h2><span class="cn-title" lang="zh-CN">发条露营：骰位背包守卫</span></div>
+        <p class="tagline" lang="zh-CN">合成发条炮，掷骰引爆整包火力</p>
+        <div class="actions">
+          <span class="genre"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-gamepad"/></svg>背包骰位塔防</span>
+          <span class="play"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-play"/></svg>试玩归档</span>
+        </div>
+      </div>
+    </a>
+    <a class="card g8 failed-card" href="./018-sky-tether-survivors/" style="--rank:8">
+      <div class="cover"><img alt="" src="./018-sky-tether-survivors/cover.jpg" loading="lazy" decoding="async"><span class="failed-badge" lang="zh-CN">失败归档</span><span class="rating" title="Playtest score"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-star"/></svg>8.84</span><span class="levels"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-levels"/></svg>40 levels</span></div>
+      <div class="details">
+        <div class="titles"><h2>Sky Tether Survivors</h2><span class="cn-title" lang="zh-CN">追日滑翔：星锚割草</span></div>
+        <p class="tagline" lang="zh-CN">连锚弹射破重围，吸星进化超武</p>
+        <div class="actions">
+          <span class="genre"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-gamepad"/></svg>360° 割草肉鸽</span>
+          <span class="play"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-play"/></svg>试玩归档</span>
+        </div>
+      </div>
+    </a>
+    <a class="card g9 failed-card" href="./019-kite-harbor-clash/" style="--rank:7">
+      <div class="cover"><img alt="" src="./019-kite-harbor-clash/cover.jpg" loading="lazy" decoding="async"><span class="failed-badge" lang="zh-CN">失败归档</span><span class="rating" title="Playtest score"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-star"/></svg>8.85</span><span class="levels"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-levels"/></svg>50 levels</span></div>
+      <div class="details">
+        <div class="titles"><h2>Kite Harbor Clash</h2><span class="cn-title" lang="zh-CN">风筝港：解线兵潮</span></div>
+        <p class="tagline" lang="zh-CN">一拖解结，三倍鱼潮攻破红塔</p>
+        <div class="actions">
+          <span class="genre"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-gamepad"/></svg>解线兵潮攻防</span>
+          <span class="play"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-play"/></svg>试玩归档</span>
+        </div>
+      </div>
+    </a>
+    <a class="card g10 failed-card" href="./020-jelly-jukebox-ricochet/" style="--rank:0">
+      <div class="cover"><img alt="" src="./020-jelly-jukebox-ricochet/cover.jpg" loading="lazy" decoding="async"><span class="failed-badge" lang="zh-CN">失败归档</span><span class="rating" title="Playtest score"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-star"/></svg>8.92</span><span class="levels"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-levels"/></svg>50 levels</span></div>
+      <div class="details">
+        <div class="titles"><h2>Jelly Jukebox</h2><span class="cn-title" lang="zh-CN">果冻唱机：千珠补钉</span></div>
+        <p class="tagline" lang="zh-CN">弹珠绕背补星钉，连击爆碎果冻墙</p>
+        <div class="actions">
+          <span class="genre"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-gamepad"/></svg>弹射音画街机</span>
+          <span class="play"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-play"/></svg>试玩归档</span>
+        </div>
+      </div>
+    </a>
+    <a class="card g11 failed-card" href="./021-boba-express/" style="--rank:1">
+      <div class="cover"><img alt="" src="./021-boba-express/cover.jpg" loading="lazy" decoding="async"><span class="failed-badge" lang="zh-CN">失败归档</span><span class="rating" title="Playtest score"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-star"/></svg>8.92</span><span class="levels"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-levels"/></svg>30 levels</span></div>
+      <div class="details">
+        <div class="titles"><h2>Boba Express!</h2><span class="cn-title" lang="zh-CN">奶茶打包快递</span></div>
+        <p class="tagline" lang="zh-CN">单指点托盘，啵啵满杯咔嚓封口飞走</p>
+        <div class="actions">
+          <span class="genre"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-gamepad"/></svg>纯解压排队装杯</span>
+          <span class="play"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-play"/></svg>试玩归档</span>
+        </div>
+      </div>
+    </a>
+    <a class="card g12 failed-card" href="./022-paw-terminal/" style="--rank:9">
+      <div class="cover"><img alt="" src="./022-paw-terminal/cover.jpg" loading="lazy" decoding="async"><span class="failed-badge" lang="zh-CN">失败归档</span><span class="rating" title="Playtest score"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-star"/></svg>8.84</span><span class="levels"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-levels"/></svg>30 levels</span></div>
+      <div class="details">
+        <div class="titles"><h2>Paw Terminal!</h2><span class="cn-title" lang="zh-CN">萌宠登机口</span></div>
+        <p class="tagline" lang="zh-CN">单指派小飞机，柴犬猫咪排队登机拉彩虹起飞</p>
+        <div class="actions">
+          <span class="genre"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-gamepad"/></svg>纯解压萌宠登机</span>
+          <span class="play"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-play"/></svg>试玩归档</span>
+        </div>
+      </div>
+    </a>
+    <a class="card g13 failed-card" href="./023-pixel-car-peel/" style="--rank:5">
+      <div class="cover"><img alt="" src="./023-pixel-car-peel/cover.jpg" loading="lazy" decoding="async"><span class="failed-badge" lang="zh-CN">失败归档</span><span class="rating" title="Playtest score"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-star"/></svg>8.88</span><span class="levels"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-levels"/></svg>30 levels</span></div>
+      <div class="details">
+        <div class="titles"><h2>Pixel Car Peel!</h2><span class="cn-title" lang="zh-CN">车车削像素</span></div>
+        <p class="tagline" lang="zh-CN">点彩色小车绕图狂射，把精致像素画层层削光</p>
+        <div class="actions">
+          <span class="genre"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-gamepad"/></svg>纯解压像素流射击</span>
+          <span class="play"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-play"/></svg>试玩归档</span>
+        </div>
+      </div>
+    </a>
+    <a class="card g14 failed-card" href="./024-bolt-drop/" style="--rank:3">
+      <div class="cover"><img alt="" src="./024-bolt-drop/cover.jpg" loading="lazy" decoding="async"><span class="failed-badge" lang="zh-CN">失败归档</span><span class="rating" title="Playtest score"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-star"/></svg>8.90</span><span class="levels"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-levels"/></svg>30 levels</span></div>
+      <div class="details">
+        <div class="titles"><h2>Bolt Drop!</h2><span class="cn-title" lang="zh-CN">拧螺丝掉玻璃</span></div>
+        <p class="tagline" lang="zh-CN">单指拧彩钉集三打包，玻璃板重力哐啷砸落</p>
+        <div class="actions">
+          <span class="genre"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-gamepad"/></svg>纯解压物理拆螺丝</span>
+          <span class="play"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-play"/></svg>试玩归档</span>
+        </div>
+      </div>
+    </a>
+    <a class="card g15 failed-card" href="./025-sand-slide/" style="--rank:12">
+      <div class="cover"><img alt="" src="./025-sand-slide/cover.jpg" loading="lazy" decoding="async"><span class="failed-badge" lang="zh-CN">失败归档</span><span class="rating" title="Playtest score"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-star"/></svg>8.81</span><span class="levels"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-levels"/></svg>30 levels</span></div>
+      <div class="details">
+        <div class="titles"><h2>Sand Slide!</h2><span class="cn-title" lang="zh-CN">流沙积木抽干</span></div>
+        <p class="tagline" lang="zh-CN">单指推积木贴同色门，融成细沙沙沙抽空</p>
+        <div class="actions">
+          <span class="genre"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-gamepad"/></svg>纯解压流沙滑块</span>
+          <span class="play"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-play"/></svg>试玩归档</span>
+        </div>
+      </div>
+    </a></div>
+    </section>
   </main>
 </body>
 </html>

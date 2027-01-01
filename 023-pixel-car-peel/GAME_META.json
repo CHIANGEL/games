@@ -5,7 +5,7 @@
   "cn_title": "车车削像素",
   "tagline": "点彩色小车绕图狂射，把精致像素画层层削光",
   "genre": "纯解压像素流射击",
-  "status": "merge_ready",
+  "status": "archived_failed",
   "created_at": "2026-12-30",
   "brief": "ideation/pitches/023-pixel-car-peel/PITCH.md",
   "verdict": "PLAYTEST_CERTIFIED",
@@ -23,5 +23,7 @@
   "js_sha256": "b007fae4d634e6438b52ba9d080578545671e66efd6c7e2496eeacd6f31479f7",
   "playtest_score": 8.875,
   "internal_playtest_score": 8.875,
-  "playtest_verdict": "PLAYTEST_CERTIFIED"
+  "playtest_verdict": "PLAYTEST_CERTIFIED",
+  "portal_section": "failed",
+  "archived_at": "2027-01-01"
 }

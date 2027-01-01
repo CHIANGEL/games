@@ -5,7 +5,7 @@
   "cn_title": "流沙积木抽干",
   "tagline": "单指推积木贴同色门，融成细沙沙沙抽空",
   "genre": "纯解压流沙滑块",
-  "status": "merge_ready",
+  "status": "archived_failed",
   "created_at": "2026-12-30",
   "brief": "ideation/pitches/025-sand-slide/PITCH.md",
   "verdict": "PLAYTEST_CERTIFIED",
@@ -24,5 +24,7 @@
   "playtest_verdict": "PLAYTEST_CERTIFIED",
   "playtest_score": 8.81,
   "internal_playtest_score": 8.81,
-  "playtest_rounds": 3
+  "playtest_rounds": 3,
+  "portal_section": "failed",
+  "archived_at": "2027-01-01"
 }
